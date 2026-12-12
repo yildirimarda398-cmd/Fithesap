@@ -1,0 +1,29 @@
+{
+"id": "app.vercel.fithesap",
+"name": "FitHesap - Kalori, Makro & Antrenman",
+"short_name": "FitHesap",
+"description": "Ücretsiz günlük kalori, protein, makro, su ihtiyacı hesaplama ve haftalık PPL / Upper-Lower antrenman programı uygulaması.",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#020617",
+"theme_color": "#020617",
+"lang": "tr",
+"dir": "ltr",
+"categories": ["health", "fitness", "sports"],
+"icons": [
+{
+"src": "/favicon.svg",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any"
+},
+{
+"src": "/favicon.svg",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "maskable"
+}
+]
+}
