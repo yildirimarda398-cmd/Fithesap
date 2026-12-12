@@ -31,8 +31,8 @@
 
     <!-- Google Arama Sonuçları (SEO Title, Description & Canonical) -->
     <title>FitHesap | Günlük Kalori, Protein, Su İhtiyacı Hesaplama ve Antrenman Programı</title>
-    <meta name="description" content="FitHesap ile ücretsiz günlük kalori, protein, karbonhidrat, yağ, su, kreatin, yağ oranı ve 1RM gücünü saniyeler içinde hesapla; hedefine özel 7 günlük antrenman programını takip et.">
-    <meta name="keywords" content="fithesap, fit hesap, kalori hesaplama, günlük protein ihtiyacı, makro hesaplama, su ihtiyacı hesaplama, vücut yağ oranı hesaplama, 1rm hesaplama, kreatin dozu, antrenman programı">
+    <meta name="description" content="FitHesap ile ücretsiz günlük kalori, protein, karbonhidrat, yağ, su, kreatin, yağ oranı ve 1RM gücünü saniyeler içinde hesapla; PPL, Upper/Lower ve 4 günlük antrenman programını takip et.">
+    <meta name="keywords" content="fithesap, fit hesap, kalori hesaplama, günlük protein ihtiyacı, makro hesaplama, su ihtiyacı hesaplama, ppl antrenman programı, upper lower program, vücut yağ oranı hesaplama, 1rm hesaplama">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://fithesap.vercel.app/">
     <meta name="theme-color" content="#020617">
@@ -41,14 +41,14 @@
     <!-- Sosyal Medya & Paylaşım (Open Graph & Twitter Card) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="FitHesap | Akıllı Spor, Makro & Beslenme Asistanı">
-    <meta property="og:description" content="Günlük kalori, makro, su ihtiyacını saniyeler içinde hesapla ve 7 günlük kişisel antrenman programını takip et.">
+    <meta property="og:description" content="Günlük kalori, makro, su ihtiyacını saniyeler içinde hesapla ve PPL / Upper-Lower antrenman programını takip et.">
     <meta property="og:url" content="https://fithesap.vercel.app/">
     <meta property="og:site_name" content="FitHesap">
     <meta property="og:locale" content="tr_TR">
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="FitHesap | Akıllı Spor, Makro & Beslenme Asistanı">
-    <meta name="twitter:description" content="Günlük kalori, makro, su ihtiyacını saniyeler içinde hesapla ve 7 günlük kişisel antrenman programını takip et.">
+    <meta name="twitter:description" content="Günlük kalori, makro, su ihtiyacını saniyeler içinde hesapla ve PPL / Upper-Lower antrenman programını takip et.">
 
     <!-- Google Yapısal Veri (Rich Snippets) -->
     <script type="application/ld+json">
@@ -58,7 +58,7 @@
       "name": "FitHesap",
       "alternateName": "Fit Hesap",
       "url": "https://fithesap.vercel.app/",
-      "description": "Ücretsiz günlük kalori, makro besin, su ihtiyacı hesaplama ve haftalık antrenman takip uygulaması.",
+      "description": "Ücretsiz günlük kalori, makro besin, su ihtiyacı hesaplama ve PPL / Upper-Lower haftalık antrenman takip uygulaması.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "inLanguage": "tr",
@@ -389,7 +389,7 @@
         <!-- ========================================================= -->
         <div id="page2View" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Sol: 7 Günlük Antrenman Programı -->
+                <!-- Sol: Haftalık Antrenman Programı -->
                 <section class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
@@ -397,13 +397,19 @@
                                 <span class="text-xl">🏋️‍♂️</span>
                                 <h2 class="text-base sm:text-lg font-extrabold text-white" id="workoutPlanTitle">Haftalık Antrenman Programı</h2>
                             </div>
-                            <p class="text-xs text-slate-400 mt-0.5" id="workoutPlanDesc">Günü seç ve tamamladığın hareketlerin üzerine dokun!</p>
+                            <p class="text-xs text-slate-400 mt-0.5" id="workoutPlanDesc">Split sistemini seç, gününü işaretle ve tamamladığın hareketlere dokun!</p>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <select id="programGoalSwitch" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-emerald-400 focus:outline-none">
-                                <option value="maintain">Atletik Form</option>
-                                <option value="lose">Yağ Yakımı</option>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="splitTypeSwitch" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-xs font-extrabold text-emerald-400 focus:outline-none">
+                                <option value="ppl">İtiş / Çekiş / Bacak (PPL)</option>
+                                <option value="upperLower">Üst Vücut / Alt Vücut (4 Gün)</option>
+                                <option value="hybrid4">4 Gün Hibrit (Üst/Alt + İtiş/Çekiş)</option>
+                                <option value="fullBody">Tüm Vücut (3 Gün Full Body)</option>
+                            </select>
+                            <select id="programGoalSwitch" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200 focus:outline-none">
                                 <option value="gain">Kas &amp; Hacim</option>
+                                <option value="lose">Yağ Yakımı</option>
+                                <option value="maintain">Atletik Form</option>
                             </select>
                             <span id="workoutProgressBadge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400">0 / 4</span>
                             <button type="button" id="resetWorkoutBtn"
@@ -428,9 +434,9 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <span id="selectedDayName" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">PAZARTESİ</span>
                             <span class="text-slate-600">•</span>
-                            <span id="selectedDayFocus" class="text-sm font-bold text-white">Göğüs &amp; Ön Kol</span>
+                            <span id="selectedDayFocus" class="text-sm font-bold text-white">İtiş (Push)</span>
                         </div>
-                        <span id="selectedDayNote" class="text-xs text-slate-400">Set arası 60-90 sn dinlen</span>
+                        <span id="selectedDayNote" class="text-xs text-slate-400">Set arası 90-120 sn dinlen</span>
                     </div>
 
                     <div id="workoutExercisesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -910,7 +916,7 @@
                     Günlük Kalori, Protein, Karbonhidrat ve Makro Hesaplama Nasıl Yapılır?
                 </h2>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                    Sağlıklı ve kalıcı bir şekilde <strong class="text-slate-200">kilo vermek (yağ yakımı / definasyon)</strong>, <strong class="text-slate-200">temiz kas kütlesi kazanmak (clean bulk)</strong> veya mevcut formunu korumak için günlük alman gereken enerji ve besin değerlerini bilmek spor gelişiminin en önemli adımıdır. <strong class="text-emerald-400">FitHesap</strong>; boy, kilo, yaş, cinsiyet ve hareket seviyene göre <strong class="text-slate-200">bazal metabolizma hızını (BMR)</strong>, günlük kalori ihtiyacını, makro dağılımını ve 7 günlük fitness antrenman programını ücretsiz olarak hesaplar.
+                    Sağlıklı ve kalıcı bir şekilde <strong class="text-slate-200">kilo vermek (yağ yakımı / definasyon)</strong>, <strong class="text-slate-200">temiz kas kütlesi kazanmak (clean bulk)</strong> veya mevcut formunu korumak için günlük alman gereken enerji ve besin değerlerini bilmek spor gelişiminin en önemli adımıdır. <strong class="text-emerald-400">FitHesap</strong>; boy, kilo, yaş, cinsiyet ve hareket seviyene göre <strong class="text-slate-200">bazal metabolizma hızını (BMR)</strong>, günlük kalori ihtiyacını, makro dağılımını ve PPL / Upper-Lower fitness antrenman programını ücretsiz olarak hesaplar.
                 </p>
             </div>
 
@@ -939,7 +945,7 @@
                 <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
                     <h3 class="text-base font-extrabold text-cyan-400">💧 Günlük Su Tüketimi &amp; Progressive Overload</h3>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Kas dokusunun yaklaşık %75'i sudan oluşur. Metabolizmayı canlı tutmak için kilonun yaklaşık <strong>0.035 katı litre</strong> su içmelisin. Antrenmanlarda kas gelişimi için ağırlığı veya tekrar sayısını kademeli olarak artırmak (Progressive Overload) gelişimin anahtarıdır.
+                        Kas dokusunun yaklaşık %75'i sudan oluşur. Metabolizmayı canlı tutmak için kilonun yaklaşık <strong>0.033 katı litre</strong> baz su miktarına antrenman ter kaybını ekleyerek içmelisin. Antrenmanlarda kas gelişimi için ağırlığı veya tekrar sayısını kademeli olarak artırmak (Progressive Overload) gelişimin anahtarıdır.
                     </p>
                 </article>
             </div>
@@ -1064,6 +1070,7 @@
             const goToPage2Btn = document.getElementById('goToPage2Btn');
             const goToPage3Btn = document.getElementById('goToPage3Btn');
             const backToPage1Btn = document.getElementById('backToPage1Btn');
+            const splitTypeSwitch = document.getElementById('splitTypeSwitch');
             const programGoalSwitch = document.getElementById('programGoalSwitch');
 
             const form = document.getElementById('calcForm');
@@ -1088,7 +1095,7 @@
             const timerResetBtn = document.getElementById('timerResetBtn');
             const timerPresetBtns = document.querySelectorAll('.timer-preset-btn');
 
-            const STORAGE_KEY = 'fithesap_2page_v1';
+            const STORAGE_KEY = 'fithesap_2page_v2';
             const jsDay = new Date().getDay();
             const initialDayIndex = jsDay === 0 ? 6 : jsDay - 1;
 
@@ -1098,7 +1105,8 @@
                 weight: 75,
                 height: 178,
                 age: 25,
-                goal: 'maintain',
+                goal: 'gain',
+                splitType: 'ppl',
                 activity: 1.55,
                 targetCalories: 2400,
                 targetProtein: 140,
@@ -1116,212 +1124,271 @@
 
             const DAY_NAMES = ['PAZARTESİ', 'SALI', 'ÇARŞAMBA', 'PERŞEMBE', 'CUMA', 'CUMARTESİ', 'PAZAR'];
 
-            const WORKOUT_PLANS = {
-                lose: {
-                    title: 'Yağ Yakımı & Kondisyon (7 Günlük Plan)',
-                    desc: 'Yüksek kalori yakımı ve kas koruma odaklı haftalık split program.',
+            const SPLIT_PLANS = {
+                ppl: {
+                    title: 'İtiş / Çekiş / Bacak (PPL Split)',
+                    desc: 'Haftada her kas grubunu 2 kez uyaran en etkili hipertrofi ve güç spliti.',
                     days: [
                         {
-                            focus: 'Üst Vücut İtiş + Kardiyo',
-                            note: 'Set arası 45-60 sn dinlen',
+                            focus: 'İtiş (Push) — Göğüs, Omuz, Arka Kol',
+                            note: 'Bileşik hareketlerde 90-120 sn dinlen',
                             exercises: [
-                                { id: 'l0_1', name: 'Incline Dambıl Press', sets: '4 Set x 12-15 Tekrar', note: 'Üst göğüs ve ön omuz' },
-                                { id: 'l0_2', name: 'Şınav (Push-Up)', sets: '3 Set x Maksimum', note: 'Göğüs ve merkez bölge' },
-                                { id: 'l0_3', name: 'Dambıl Lateral Raise', sets: '4 Set x 15 Tekrar', note: 'Yan omuz sıkılaştırma' },
-                                { id: 'l0_4', name: 'Eğimli Tempolu Yürüyüş', sets: '20 Dakika', note: '12 Eğim / 5.5 Hız yağ yakımı' }
+                                { id: 'ppl0_1', name: 'Flat Barbell / Dambıl Bench Press', sets: '4 Set x 6-8 Tekrar', note: 'Ana göğüs kuvvet hareketi' },
+                                { id: 'ppl0_2', name: 'Incline Dambıl Press', sets: '3 Set x 10 Tekrar', note: 'Üst göğüs hacmi' },
+                                { id: 'ppl0_3', name: 'Overhead Dambıl / Barbell Press', sets: '3 Set x 8-10 Tekrar', note: 'Ön ve yan omuz gelişimi' },
+                                { id: 'ppl0_4', name: 'Lateral Raise + Rope Pushdown', sets: '4 Set x 12-15 Tekrar', note: 'Yan omuz ve arka kol' }
                             ]
                         },
                         {
-                            focus: 'Alt Vücut (Bacak & Kalça)',
-                            note: 'Büyük kas grupları ile yüksek kalori yakımı',
+                            focus: 'Çekiş (Pull) — Sırt, Arka Omuz, Ön Kol',
+                            note: 'Kürek kemiklerini tam sıkıştır',
                             exercises: [
-                                { id: 'l1_1', name: 'Goblet Squat', sets: '4 Set x 15 Tekrar', note: 'Derin çömelme ve kontrollü kalkış' },
-                                { id: 'l1_2', name: 'Walking Lunges (İleri Adım)', sets: '3 Set x 20 Adım', note: 'Bacak ve kalça şekillendirme' },
-                                { id: 'l1_3', name: 'Leg Curl (Arka Bacak)', sets: '3 Set x 15 Tekrar', note: 'Arka bacak izolasyonu' },
-                                { id: 'l1_4', name: 'Plank + Mountain Climber', sets: '3 Set x 45 Saniye', note: 'Karın sıkılaştırma süper set' }
+                                { id: 'ppl1_1', name: 'Lat Pulldown / Ağırlıklı Barfiks', sets: '4 Set x 8-10 Tekrar', note: 'Sırt genişliği' },
+                                { id: 'ppl1_2', name: 'Barbell veya Seated Cable Row', sets: '4 Set x 8-10 Tekrar', note: 'Sırt kalınlığı' },
+                                { id: 'ppl1_3', name: 'Face Pull (Arka Omuz)', sets: '3 Set x 15 Tekrar', note: 'Omuz sağlığı ve postür' },
+                                { id: 'ppl1_4', name: 'Barbell Curl + Hammer Curl', sets: '4 Set x 10-12 Tekrar', note: 'Ön kol hacim odaklı' }
+                            ]
+                        },
+                        {
+                            focus: 'Bacak (Legs) — Ön/Arka Bacak, Kalça, Kalf',
+                            note: 'Derin ve kontrollü tekrarlar',
+                            exercises: [
+                                { id: 'ppl2_1', name: 'Barbell Squat veya Hack Squat', sets: '4 Set x 6-8 Tekrar', note: 'Ana alt vücut kuvvet hareketi' },
+                                { id: 'ppl2_2', name: 'Romanian Deadlift (RDL)', sets: '3 Set x 8-10 Tekrar', note: 'Arka bacak ve kalça' },
+                                { id: 'ppl2_3', name: 'Leg Extension & Seated Leg Curl', sets: '3 Set x 12 Tekrar', note: 'Ön ve arka bacak izolasyonu' },
+                                { id: 'ppl2_4', name: 'Standing Calf Raise + Plank', sets: '4 Set x 15 Tekrar', note: 'Kalf ve merkez bölge' }
                             ]
                         },
                         {
                             focus: 'Aktif Dinlenme & Mobilite',
-                            note: 'Kas toparlanması ve adım hedefi günü',
+                            note: 'Kas onarımı ve sinir sistemi toparlanması',
                             exercises: [
-                                { id: 'l2_1', name: 'Açık Hava veya Bant Yürüyüşü', sets: '40 Dakika', note: 'Günlük adım hedefine odaklan' },
-                                { id: 'l2_2', name: 'Tüm Vücut Esneme (Stretching)', sets: '15 Dakika', note: 'Bel, kalça ve omuz mobilitesi' }
+                                { id: 'ppl3_1', name: 'Hafif Tempolu Yürüyüş & Esneme', sets: '30 Dakika', note: 'Günlük adım hedefine ulaş, kasları gevşet' }
                             ]
                         },
                         {
-                            focus: 'Sırt & Arka Kol + HIIT',
-                            note: 'Set arası 45-60 sn dinlen',
+                            focus: 'İtiş 2 (Push) — Üst Göğüs & Omuz Odaklı',
+                            note: 'Set arası 60-90 sn dinlen',
                             exercises: [
-                                { id: 'l3_1', name: 'Lat Pulldown (Geniş Tutuş)', sets: '4 Set x 12-15 Tekrar', note: 'Sırt ve kanat gelişimi' },
-                                { id: 'l3_2', name: 'Seated Cable Row', sets: '4 Set x 12 Tekrar', note: 'Kürek kemiklerini geriye sıkıştır' },
-                                { id: 'l3_3', name: 'Rope Triceps Pushdown', sets: '3 Set x 15 Tekrar', note: 'Arka kol sıkılaştırma' },
-                                { id: 'l3_4', name: 'Bisiklet / Kürek HIIT', sets: '12 Dakika', note: '30 sn hızlı / 30 sn yavaş tempo' }
+                                { id: 'ppl4_1', name: 'Incline Barbell / Smith Press', sets: '4 Set x 8-10 Tekrar', note: 'Üst göğüs vurgulu' },
+                                { id: 'ppl4_2', name: 'Cable Crossover / Pec Deck Fly', sets: '3 Set x 12-15 Tekrar', note: 'Göğüs iç hat sıkıştırma' },
+                                { id: 'ppl4_3', name: 'Dambıl Lateral Raise (Drop Set)', sets: '4 Set x 15 Tekrar', note: 'Omuz genişliği' },
+                                { id: 'ppl4_4', name: 'Skull Crusher / Overhead Extension', sets: '4 Set x 10-12 Tekrar', note: 'Arka kol uzun baş' }
                             ]
                         },
                         {
-                            focus: 'Full Body Metabolik Antrenman',
-                            note: 'Haftanın son yağ yakım yüklemesi',
+                            focus: 'Çekiş 2 (Pull) & Bacak Tamamlayıcı',
+                            note: 'Haftalık toplam hacmi tamamla',
                             exercises: [
-                                { id: 'l4_1', name: 'Dambıl Thruster (Squat + Press)', sets: '4 Set x 12 Tekrar', note: 'Tüm vücut nabız yükseltici' },
-                                { id: 'l4_2', name: 'Barfiks veya Assisted Pull-Up', sets: '3 Set x 10 Tekrar', note: 'Üst vücut çekiş kuvveti' },
-                                { id: 'l4_3', name: 'Dambıl Biceps Curl', sets: '3 Set x 15 Tekrar', note: 'Ön kol dayanıklılığı' },
-                                { id: 'l4_4', name: 'Rus Dönüşü (Russian Twist)', sets: '3 Set x 20 Tekrar', note: 'Yan karın kasları' }
-                            ]
-                        },
-                        {
-                            focus: 'Kardiyo & Core (Karın)',
-                            note: 'Ter atma ve core güçlendirme',
-                            exercises: [
-                                { id: 'l5_1', name: 'Eliptik Bisiklet veya Koşu', sets: '25 Dakika', note: 'Orta-yüksek tempo kardiyo' },
-                                { id: 'l5_2', name: 'Hanging Leg Raise / Ters Mekik', sets: '4 Set x 15 Tekrar', note: 'Alt karın odaklı' },
-                                { id: 'l5_3', name: 'Side Plank (Yan Plank)', sets: '3 Set x 30 Saniye', note: 'Her iki taraf için' }
-                            ]
-                        },
-                        {
-                            focus: 'Tam Dinlenme & Toparlanma',
-                            note: 'Vücudunu dinlendir, su ve protein hedefine uy',
-                            exercises: [
-                                { id: 'l6_1', name: 'Hafif Tempolu Pazar Yürüyüşü', sets: '30 Dakika', note: 'Zihinsel ve fiziksel yenilenme' }
-                            ]
-                        }
-                    ]
-                },
-                gain: {
-                    title: 'Kas Kütlesi & Güç (7 Günlük Hipertrofi Planı)',
-                    desc: 'Ağır ve kontrollü tekrarlar. Set aralarında 90-120 sn dinlen.',
-                    days: [
-                        {
-                            focus: 'Göğüs & Ön Kol (Biceps)',
-                            note: 'Set arası 90-120 sn dinlen',
-                            exercises: [
-                                { id: 'g0_1', name: 'Flat Barbell / Dambıl Bench Press', sets: '4 Set x 8-10 Tekrar', note: 'Ana göğüs güç hareketi' },
-                                { id: 'g0_2', name: 'Incline Dambıl Press', sets: '4 Set x 10 Tekrar', note: 'Üst göğüs hacmi için' },
-                                { id: 'g0_3', name: 'Cable Crossover / Dambıl Fly', sets: '3 Set x 12 Tekrar', note: 'Göğüs iç hat izolasyonu' },
-                                { id: 'g0_4', name: 'Barbell Curl + Hammer Curl', sets: '4 Set x 10 Tekrar', note: 'Ön kol hacim odaklı' }
-                            ]
-                        },
-                        {
-                            focus: 'Sırt & Arka Kol (Triceps)',
-                            note: 'Negatif inişleri 2 saniyede kontrollü yap',
-                            exercises: [
-                                { id: 'g1_1', name: 'Lat Pulldown veya Ağırlıklı Barfiks', sets: '4 Set x 8-10 Tekrar', note: 'Sırt genişliği için temel' },
-                                { id: 'g1_2', name: 'Barbell Bent-Over Row', sets: '4 Set x 8-10 Tekrar', note: 'Sırt kalınlığı ve merkez güç' },
-                                { id: 'g1_3', name: 'Single Arm Dambıl Row', sets: '3 Set x 10 Tekrar', note: 'Her iki kanadı ayrı sıkıştır' },
-                                { id: 'g1_4', name: 'Skull Crusher + Triceps Pushdown', sets: '4 Set x 10-12 Tekrar', note: 'Arka kolun 3 başını çalıştır' }
-                            ]
-                        },
-                        {
-                            focus: 'Aktif Dinlenme (Büyüme Günü)',
-                            note: 'Kaslar dinlenirken büyür; karbonhidrat ve proteini aksatma',
-                            exercises: [
-                                { id: 'g2_1', name: 'Hafif Yürüyüş & Eklem Mobilitesi', sets: '25 Dakika', note: 'Kan dolaşımını hızlandırıp toparlanmayı artır' }
-                            ]
-                        },
-                        {
-                            focus: 'Bacak & Karın',
-                            note: 'Haftanın en yüksek güç antrenmanı',
-                            exercises: [
-                                { id: 'g3_1', name: 'Barbell Squat veya Hack Squat', sets: '4 Set x 8-10 Tekrar', note: 'Tam derinlikte kontrollü form' },
-                                { id: 'g3_2', name: 'Leg Press', sets: '4 Set x 10-12 Tekrar', note: 'Ön bacak hacim yüklemesi' },
-                                { id: 'g3_3', name: 'Romanian Deadlift (RDL)', sets: '3 Set x 10 Tekrar', note: 'Arka bacak ve kalça gelişimi' },
-                                { id: 'g3_4', name: 'Ağırlıklı Mekik (Cable Crunch)', sets: '4 Set x 12-15 Tekrar', note: 'Belirgin karın kasları için dirençli çalış' }
-                            ]
-                        },
-                        {
-                            focus: 'Omuz & Üst Göğüs Detay',
-                            note: 'Geniş omuz görünümü için kontrollü tekrarlar',
-                            exercises: [
-                                { id: 'g4_1', name: 'Overhead Barbell / Dambıl Press', sets: '4 Set x 8-10 Tekrar', note: 'Ana omuz kütle hareketi' },
-                                { id: 'g4_2', name: 'Dambıl Lateral Raise', sets: '4 Set x 12-15 Tekrar', note: 'Yan omuz genişliği' },
-                                { id: 'g4_3', name: 'Rear Delt Fly (Arka Omuz)', sets: '3 Set x 15 Tekrar', note: '3 boyutlu omuz görünümü' },
-                                { id: 'g4_4', name: 'Dambıl Shrug (Trapez)', sets: '3 Set x 12 Tekrar', note: 'Üst sırt ve boyun hattı' }
-                            ]
-                        },
-                        {
-                            focus: 'Kollar (Biceps & Triceps) + Core',
-                            note: 'Pump ve kas-zihin bağlantısı odaklı',
-                            exercises: [
-                                { id: 'g5_1', name: 'Incline Dambıl Curl', sets: '3 Set x 12 Tekrar', note: 'Uzun baş biceps esnemesi' },
-                                { id: 'g5_2', name: 'Close Grip Bench Press / Dips', sets: '3 Set x 10 Tekrar', note: 'Ağır arka kol hareketi' },
-                                { id: 'g5_3', name: 'Preacher Curl + Rope Extension', sets: '3 Set x 12 Tekrar', note: 'Süper set ile maksimum kan akışı' },
-                                { id: 'g5_4', name: 'Hanging Leg Raise', sets: '3 Set x 12 Tekrar', note: 'Core ve alt karın' }
+                                { id: 'ppl5_1', name: 'Single Arm Dambıl Row', sets: '4 Set x 10 Tekrar', note: 'Kanat izolasyonu' },
+                                { id: 'ppl5_2', name: 'Leg Press veya Bulgarian Split Squat', sets: '4 Set x 10 Tekrar', note: '2. bacak uyarımı' },
+                                { id: 'ppl5_3', name: 'Incline Dambıl Curl', sets: '3 Set x 12 Tekrar', note: 'Biceps zirve hareketi' },
+                                { id: 'ppl5_4', name: 'Hanging Leg Raise / Cable Crunch', sets: '3 Set x 15 Tekrar', note: 'Karın kasları' }
                             ]
                         },
                         {
                             focus: 'Tam Dinlenme Günü',
-                            note: 'Pazartesi antrenmanına %100 enerjiyle hazırlan',
+                            note: 'Yeni haftaya %100 enerjiyle başla',
                             exercises: [
-                                { id: 'g6_1', name: 'Dinlenme & Esneme', sets: '15 Dakika', note: 'Uyku ve beslenmene odaklan' }
+                                { id: 'ppl6_1', name: 'Tam Dinlenme & Toparlanma', sets: 'Serbest', note: 'Su ve protein hedefine sadık kal' }
                             ]
                         }
                     ]
                 },
-                maintain: {
-                    title: 'Atletik Form & Dengeli Güç (7 Günlük Plan)',
-                    desc: 'Güç, kondisyon ve estetik görünümü bir arada tutan haftalık düzen.',
+                upperLower: {
+                    title: 'Üst Vücut / Alt Vücut (4 Günlük Upper/Lower)',
+                    desc: 'Haftada 4 gün antrenman, 3 gün dinlenme ile maksimum toparlanma ve güç artışı.',
                     days: [
                         {
-                            focus: 'Üst Vücut Kuvvet',
-                            note: 'Set arası 60-90 sn dinlen',
+                            focus: 'Üst Vücut A (Upper — Kuvvet Odaklı)',
+                            note: 'Set arası 90-120 sn dinlen',
                             exercises: [
-                                { id: 'm0_1', name: 'Flat Dambıl Bench Press', sets: '4 Set x 10-12 Tekrar', note: 'Göğüs ve ön omuz kuvveti' },
-                                { id: 'm0_2', name: 'Lat Pulldown (Sırt Çekiş)', sets: '4 Set x 10-12 Tekrar', note: 'Üst sırt dengesi' },
-                                { id: 'm0_3', name: 'Dambıl Shoulder Press', sets: '3 Set x 12 Tekrar', note: 'Omuz stabilizasyonu' },
-                                { id: 'm0_4', name: 'Biceps Curl & Triceps Pushdown', sets: '3 Set x 12 Tekrar', note: 'Kol dengesi süper set' }
+                                { id: 'ul0_1', name: 'Flat Barbell Bench Press', sets: '4 Set x 6-8 Tekrar', note: 'Göğüs temel itiş' },
+                                { id: 'ul0_2', name: 'Barbell Bent-Over Row', sets: '4 Set x 6-8 Tekrar', note: 'Sırt temel çekiş' },
+                                { id: 'ul0_3', name: 'Overhead Dambıl Press', sets: '3 Set x 8-10 Tekrar', note: 'Omuz kuvveti' },
+                                { id: 'ul0_4', name: 'Barbell Curl + Triceps Pushdown', sets: '3 Set x 10-12 Tekrar', note: 'Kol süper set' }
                             ]
                         },
                         {
-                            focus: 'Alt Vücut & Core',
-                            note: 'Denge ve merkez bölge kuvveti',
+                            focus: 'Alt Vücut A (Lower — Squat Odaklı)',
+                            note: 'Bacak ve merkez bölge kuvvet günü',
                             exercises: [
-                                { id: 'm1_1', name: 'Barbell veya Goblet Squat', sets: '4 Set x 10-12 Tekrar', note: 'Temel bacak kuvveti' },
-                                { id: 'm1_2', name: 'Dambıl Lunges (İleri Adım)', sets: '3 Set x 12 Tekrar', note: 'Her bacak için denge' },
-                                { id: 'm1_3', name: 'Leg Extension & Leg Curl', sets: '3 Set x 12 Tekrar', note: 'Ön ve arka bacak uyumu' },
-                                { id: 'm1_4', name: 'Plank Tutuşu', sets: '3 Set x 45 Saniye', note: 'Merkez bölge sıkılaştırma' }
+                                { id: 'ul1_1', name: 'Barbell Squat', sets: '4 Set x 6-8 Tekrar', note: 'Ana bacak hareketi' },
+                                { id: 'ul1_2', name: 'Romanian Deadlift (RDL)', sets: '3 Set x 8-10 Tekrar', note: 'Arka bacak & kalça' },
+                                { id: 'ul1_3', name: 'Leg Extension & Leg Curl', sets: '3 Set x 12 Tekrar', note: 'İzolasyon' },
+                                { id: 'ul1_4', name: 'Standing Calf Raise + Plank', sets: '4 Set x 15 Tekrar', note: 'Kalf & Core' }
+                            ]
+                        },
+                        {
+                            focus: 'Dinlenme & Aktif Toparlanma',
+                            note: 'Üst ve alt vücut arası dinlenme',
+                            exercises: [
+                                { id: 'ul2_1', name: 'Hafif Yürüyüş & Mobilite', sets: '30 Dakika', note: 'Günlük adım hedefine odaklan' }
+                            ]
+                        },
+                        {
+                            focus: 'Üst Vücut B (Upper — Hipertrofi Odaklı)',
+                            note: 'Set arası 60-90 sn dinlen',
+                            exercises: [
+                                { id: 'ul3_1', name: 'Incline Dambıl Press', sets: '4 Set x 8-12 Tekrar', note: 'Üst göğüs hacmi' },
+                                { id: 'ul3_2', name: 'Lat Pulldown (Geniş Tutuş)', sets: '4 Set x 10-12 Tekrar', note: 'Sırt genişliği' },
+                                { id: 'ul3_3', name: 'Dambıl Lateral Raise + Face Pull', sets: '4 Set x 15 Tekrar', note: 'Yan ve arka omuz' },
+                                { id: 'ul3_4', name: 'Hammer Curl + Overhead Extension', sets: '3 Set x 12 Tekrar', note: 'Ön & arka kol' }
+                            ]
+                        },
+                        {
+                            focus: 'Alt Vücut B (Lower — Hinge & Tek Bacak)',
+                            note: 'Denge, güç ve arka zincir odaklı',
+                            exercises: [
+                                { id: 'ul4_1', name: 'Conventional / Trap Bar Deadlift', sets: '3 Set x 5-6 Tekrar', note: 'Tüm arka zincir kuvveti' },
+                                { id: 'ul4_2', name: 'Bulgarian Split Squat / Leg Press', sets: '3 Set x 10 Tekrar', note: 'Ön bacak hacmi' },
+                                { id: 'ul4_3', name: 'Lying Leg Curl', sets: '3 Set x 12 Tekrar', note: 'Hamstring izolasyonu' },
+                                { id: 'ul4_4', name: 'Cable Crunch + Calf Raise', sets: '4 Set x 15 Tekrar', note: 'Karın & Kalf' }
+                            ]
+                        },
+                        {
+                            focus: 'Hafta Sonu Dinlenme & Kardiyo',
+                            note: 'İsteğe bağlı hafif kardiyo',
+                            exercises: [
+                                { id: 'ul5_1', name: 'Açık Hava Yürüyüşü / Esneme', sets: '35 Dakika', note: 'Aktif dinlenme' }
+                            ]
+                        },
+                        {
+                            focus: 'Tam Dinlenme Günü',
+                            note: 'Kas gelişimi için dinlenme',
+                            exercises: [
+                                { id: 'ul6_1', name: 'Tam Dinlenme', sets: 'Serbest', note: 'Yeni haftaya hazırlan' }
+                            ]
+                        }
+                    ]
+                },
+                hybrid4: {
+                    title: '4 Günlük Hibrit (Üst / Alt / İtiş / Çekiş)',
+                    desc: 'Haftada 4 gün salona gidenler için İtiş, Çekiş, Üst Vücut ve Bacak dengesi.',
+                    days: [
+                        {
+                            focus: '1. Gün: Üst Vücut (Upper Body)',
+                            note: 'Göğüs, sırt, omuz ve kol dengeli başlangıç',
+                            exercises: [
+                                { id: 'hy0_1', name: 'Incline Dambıl Press', sets: '4 Set x 8-10 Tekrar', note: 'Üst göğüs' },
+                                { id: 'hy0_2', name: 'Lat Pulldown', sets: '4 Set x 10 Tekrar', note: 'Sırt genişliği' },
+                                { id: 'hy0_3', name: 'Dambıl Shoulder Press', sets: '3 Set x 10 Tekrar', note: 'Omuz kuvveti' },
+                                { id: 'hy0_4', name: 'Biceps Curl + Rope Pushdown', sets: '3 Set x 12 Tekrar', note: 'Kol süper set' }
+                            ]
+                        },
+                        {
+                            focus: '2. Gün: Bacak & Karın (Legs & Core)',
+                            note: 'Haftanın ana alt vücut günü',
+                            exercises: [
+                                { id: 'hy1_1', name: 'Barbell Squat veya Leg Press', sets: '4 Set x 8-10 Tekrar', note: 'Ön bacak & kalça' },
+                                { id: 'hy1_2', name: 'Romanian Deadlift (RDL)', sets: '4 Set x 10 Tekrar', note: 'Arka bacak' },
+                                { id: 'hy1_3', name: 'Leg Extension + Calf Raise', sets: '3 Set x 15 Tekrar', note: 'Detay ve kalf' },
+                                { id: 'hy1_4', name: 'Hanging Leg Raise + Plank', sets: '3 Set x 15 Tekrar', note: 'Merkez bölge' }
+                            ]
+                        },
+                        {
+                            focus: 'Dinlenme Günü',
+                            note: 'Kas onarımı ve adım hedefi',
+                            exercises: [
+                                { id: 'hy2_1', name: 'Tempolu Yürüyüş', sets: '35 Dakika', note: 'Aktif dinlenme' }
+                            ]
+                        },
+                        {
+                            focus: '3. Gün: İtiş (Push — Göğüs, Omuz, Triceps)',
+                            note: 'İtiş kaslarına maksimum odak',
+                            exercises: [
+                                { id: 'hy3_1', name: 'Flat Bench Press', sets: '4 Set x 8 Tekrar', note: 'Ana göğüs hareketi' },
+                                { id: 'hy3_2', name: 'Cable Fly / Dambıl Fly', sets: '3 Set x 12 Tekrar', note: 'Göğüs izolasyonu' },
+                                { id: 'hy3_3', name: 'Dambıl Lateral Raise', sets: '4 Set x 15 Tekrar', note: 'Yan omuz genişliği' },
+                                { id: 'hy3_4', name: 'Skull Crusher / Dips', sets: '4 Set x 10-12 Tekrar', note: 'Arka kol' }
+                            ]
+                        },
+                        {
+                            focus: '4. Gün: Çekiş (Pull — Sırt, Arka Omuz, Biceps)',
+                            note: 'Çekiş kasları ve sırt kalınlığı',
+                            exercises: [
+                                { id: 'hy4_1', name: 'Barbell Row veya Seated Row', sets: '4 Set x 8-10 Tekrar', note: 'Orta sırt kalınlığı' },
+                                { id: 'hy4_2', name: 'Close Grip Lat Pulldown', sets: '3 Set x 10-12 Tekrar', note: 'Alt kanat vurgusu' },
+                                { id: 'hy4_3', name: 'Face Pull / Rear Delt Fly', sets: '3 Set x 15 Tekrar', note: 'Arka omuz' },
+                                { id: 'hy4_4', name: 'Incline Curl + Hammer Curl', sets: '4 Set x 10-12 Tekrar', note: 'Ön kol hacmi' }
                             ]
                         },
                         {
                             focus: 'Aktif Dinlenme & Mobilite',
-                            note: 'Eklemleri rahatlatma ve adım hedefi',
+                            note: 'Esneme ve yürüyüş',
                             exercises: [
-                                { id: 'm2_1', name: 'Tempolu Yürüyüş', sets: '35 Dakika', note: 'Günlük adım hedefine ulaş' },
-                                { id: 'm2_2', name: 'Foam Roller / Esneme', sets: '10 Dakika', note: 'Kas gerginliğini azalt' }
+                                { id: 'hy5_1', name: 'Hafif Yürüyüş & Esneme', sets: '30 Dakika', note: 'Kas gerginliğini azalt' }
                             ]
                         },
                         {
-                            focus: 'İtiş & Omuz Estetiği',
-                            note: 'Üst vücut hatlarını belirginleştirme',
+                            focus: 'Tam Dinlenme Günü',
+                            note: 'Yeni haftaya hazır ol',
                             exercises: [
-                                { id: 'm3_1', name: 'Incline Bench Press', sets: '3 Set x 12 Tekrar', note: 'Üst göğüs formu' },
-                                { id: 'm3_2', name: 'Dambıl Lateral Raise', sets: '4 Set x 15 Tekrar', note: 'Omuz genişliği' },
-                                { id: 'm3_3', name: 'Dips veya Bench Dips', sets: '3 Set x 12 Tekrar', note: 'Arka kol ve alt göğüs' },
-                                { id: 'm3_4', name: 'Bicycle Crunch (Bisiklet Mekik)', sets: '3 Set x 20 Tekrar', note: 'Tüm karın duvarı' }
+                                { id: 'hy6_1', name: 'Tam Dinlenme', sets: 'Serbest', note: 'Uyku ve beslenmeye odaklan' }
+                            ]
+                        }
+                    ]
+                },
+                fullBody: {
+                    title: 'Tüm Vücut (3 Günlük Full Body)',
+                    desc: 'Haftada 3 gün antrenman yapanlar için her antrenmanda tüm ana kas grupları.',
+                    days: [
+                        {
+                            focus: 'Full Body A',
+                            note: 'Bileşik hareketler odaklı',
+                            exercises: [
+                                { id: 'fb0_1', name: 'Barbell Squat', sets: '3 Set x 8-10 Tekrar', note: 'Bacak & kalça' },
+                                { id: 'fb0_2', name: 'Flat Bench Press', sets: '3 Set x 8-10 Tekrar', note: 'Göğüs & ön omuz' },
+                                { id: 'fb0_3', name: 'Lat Pulldown', sets: '3 Set x 10-12 Tekrar', note: 'Sırt genişliği' },
+                                { id: 'fb0_4', name: 'Lateral Raise + Plank', sets: '3 Set x 15 Tekrar', note: 'Omuz & karın' }
                             ]
                         },
                         {
-                            focus: 'Çekiş & Duruş (Postür)',
-                            note: 'Sırt sağlığı ve çekiş kuvveti',
+                            focus: 'Dinlenme & Adım Günü',
+                            note: 'Toparlanma',
                             exercises: [
-                                { id: 'm4_1', name: 'Seated Cable Row', sets: '4 Set x 12 Tekrar', note: 'Dik duruş ve orta sırt' },
-                                { id: 'm4_2', name: 'Face Pull (Arka Omuz)', sets: '3 Set x 15 Tekrar', note: 'Omuz sağlığı ve postür' },
-                                { id: 'm4_3', name: 'Hammer Curl', sets: '3 Set x 12 Tekrar', note: 'Ön kol ve bilek kuvveti' },
-                                { id: 'm4_4', name: 'Farmer Walk (Ağırlık Taşıma)', sets: '3 Set x 30 Metre', note: 'Kavrama gücü ve core' }
+                                { id: 'fb1_1', name: 'Tempolu Yürüyüş', sets: '35 Dakika', note: 'Günlük adım hedefini tamamla' }
                             ]
                         },
                         {
-                            focus: 'Atletik Kondisyon & Kardiyo',
-                            note: 'Kalp sağlığı ve dayanıklılık',
+                            focus: 'Full Body B',
+                            note: 'Arka zincir ve üst göğüs odaklı',
                             exercises: [
-                                { id: 'm5_1', name: 'İp Atlama veya Kürek Çekme', sets: '15 Dakika', note: 'Koordinasyon ve nabız kontrolü' },
-                                { id: 'm5_2', name: 'Eğimli Yürüyüş / Hafif Koşu', sets: '20 Dakika', note: 'Kondisyon artışı' }
+                                { id: 'fb2_1', name: 'Romanian Deadlift (RDL)', sets: '3 Set x 8-10 Tekrar', note: 'Arka bacak & bel' },
+                                { id: 'fb2_2', name: 'Overhead Dambıl Press', sets: '3 Set x 10 Tekrar', note: 'Omuz kuvveti' },
+                                { id: 'fb2_3', name: 'Seated Cable Row', sets: '3 Set x 10-12 Tekrar', note: 'Orta sırt' },
+                                { id: 'fb2_4', name: 'Barbell Curl + Rope Pushdown', sets: '3 Set x 12 Tekrar', note: 'Kollar' }
                             ]
                         },
                         {
-                            focus: 'Haftalık Dinlenme Günü',
-                            note: 'Vücudunu dinlendir, yeni haftaya hazırlan',
+                            focus: 'Dinlenme & Esneme',
+                            note: 'Toparlanma',
                             exercises: [
-                                { id: 'm6_1', name: 'Serbest Dinlenme & Hafif Yürüyüş', sets: '20 Dakika', note: 'Keyifli bir pazar aktivitesi' }
+                                { id: 'fb3_1', name: 'Hafif Yürüyüş & Mobilite', sets: '25 Dakika', note: 'Eklem rahatlatma' }
+                            ]
+                        },
+                        {
+                            focus: 'Full Body C',
+                            note: 'Haftanın son tüm vücut yüklemesi',
+                            exercises: [
+                                { id: 'fb4_1', name: 'Leg Press veya Goblet Squat', sets: '3 Set x 12 Tekrar', note: 'Ön bacak' },
+                                { id: 'fb4_2', name: 'Incline Dambıl Press', sets: '3 Set x 10 Tekrar', note: 'Üst göğüs' },
+                                { id: 'fb4_3', name: 'Barfiks veya Assisted Pull-Up', sets: '3 Set x 8-10 Tekrar', note: 'Sırt & biceps' },
+                                { id: 'fb4_4', name: 'Hanging Leg Raise', sets: '3 Set x 12 Tekrar', note: 'Karın kasları' }
+                            ]
+                        },
+                        {
+                            focus: 'Hafta Sonu Dinlenme',
+                            note: 'Serbest aktivite',
+                            exercises: [
+                                { id: 'fb5_1', name: 'Açık Hava Yürüyüşü', sets: '30 Dakika', note: 'Keyifli yürüyüş' }
+                            ]
+                        },
+                        {
+                            focus: 'Tam Dinlenme Günü',
+                            note: 'Pazartesiye hazır ol',
+                            exercises: [
+                                { id: 'fb6_1', name: 'Tam Dinlenme', sets: 'Serbest', note: 'Dinlenme ve beslenme' }
                             ]
                         }
                     ]
@@ -1345,6 +1412,7 @@
                 });
 
                 if (pageNum === 2) {
+                    if (splitTypeSwitch) splitTypeSwitch.value = state.splitType || 'ppl';
                     if (programGoalSwitch) programGoalSwitch.value = state.goal;
                     renderWorkoutPlan();
                 } else if (pageNum === 3) {
@@ -1361,6 +1429,14 @@
             goToPage2Btn.addEventListener('click', () => switchPage(2));
             goToPage3Btn.addEventListener('click', () => switchPage(3));
             backToPage1Btn.addEventListener('click', () => switchPage(1));
+
+            if (splitTypeSwitch) {
+                splitTypeSwitch.addEventListener('change', () => {
+                    state.splitType = splitTypeSwitch.value;
+                    renderWorkoutPlan();
+                    saveToStorage();
+                });
+            }
 
             if (programGoalSwitch) {
                 programGoalSwitch.addEventListener('change', () => {
@@ -1464,14 +1540,21 @@
             }
 
             function renderWorkoutPlan() {
-                const plan = WORKOUT_PLANS[state.goal] || WORKOUT_PLANS.maintain;
+                const splitKey = state.splitType || 'ppl';
+                const plan = SPLIT_PLANS[splitKey] || SPLIT_PLANS.ppl;
                 if (!state.completedExercises) state.completedExercises = [];
                 if (typeof state.selectedDay !== 'number' || state.selectedDay < 0 || state.selectedDay > 6) {
                     state.selectedDay = initialDayIndex;
                 }
 
+                const goalTempoNote = state.goal === 'lose'
+                    ? 'Yağ yakımı modu: Set aralarını 45-60 sn tutup nabzı yüksek tut.'
+                    : (state.goal === 'gain'
+                        ? 'Kas & hacim modu: Ağır ve kontrollü tekrarlar, set arası 90-120 sn dinlen.'
+                        : 'Atletik form modu: Temiz form ve kontrollü tempo, set arası 60-90 sn dinlen.');
+
                 document.getElementById('workoutPlanTitle').textContent = plan.title;
-                document.getElementById('workoutPlanDesc').textContent = plan.desc;
+                document.getElementById('workoutPlanDesc').textContent = goalTempoNote;
 
                 const dayTabs = document.querySelectorAll('.day-tab-btn');
                 dayTabs.forEach((tab, idx) => {
@@ -1667,7 +1750,10 @@
                 const cPct = Math.round((carbsCalories / totalMacroKcal) * 100);
                 const fPct = Math.max(5, 100 - (pPct + cPct));
 
-                const waterLitersNum = (weight * 0.035) + (activity >= 1.55 ? 0.5 : 0.25);
+                // Bilimsel Su İhtiyacı: Baz (Erkek 33ml/kg, Kadın 30ml/kg) + Aktivite/Ter Kaybı Eki
+                const baseWaterPerKg = gender === 'male' ? 0.033 : 0.030;
+                const activityWaterBonus = activity <= 1.2 ? 0.15 : (activity <= 1.375 ? 0.35 : (activity <= 1.55 ? 0.55 : 0.80));
+                const waterLitersNum = Math.max(1.8, (weight * baseWaterPerKg) + activityWaterBonus);
                 const waterLiters = waterLitersNum.toFixed(1);
                 const targetWaterMl = Math.round((waterLitersNum * 1000) / 50) * 50;
 
@@ -1676,8 +1762,17 @@
                 const minIdealWeight = Math.round(18.5 * heightInMeters * heightInMeters);
                 const maxIdealWeight = Math.round(24.9 * heightInMeters * heightInMeters);
 
-                let targetSteps = goal === 'lose' ? (bmi >= 28 ? 9500 : 11000) : (goal === 'gain' ? 7500 : 9000);
-                const distanceKm = ((targetSteps * 0.75) / 1000).toFixed(1);
+                // Gerçekçi Günlük Adım Hedefi: Mevcut hareket düzeyi ve hedefe göre kademeli NEAT planı
+                let targetSteps = 8000;
+                if (goal === 'lose') {
+                    targetSteps = activity <= 1.2 ? 8500 : (activity <= 1.375 ? 10000 : 11500);
+                    if (bmi >= 30) targetSteps = Math.min(targetSteps, 9000);
+                } else if (goal === 'gain') {
+                    targetSteps = activity <= 1.2 ? 6500 : (activity <= 1.55 ? 7500 : 8500);
+                } else {
+                    targetSteps = activity <= 1.2 ? 7500 : (activity <= 1.55 ? 9000 : 10000);
+                }
+                const distanceKm = ((targetSteps * 0.74) / 1000).toFixed(1);
 
                 state.hasCalculated = true;
                 state.gender = gender;
@@ -1720,9 +1815,9 @@
 
                 document.getElementById('caloriesOut').innerHTML = `${dailyCalories.toLocaleString('tr-TR')} <span class="text-xs font-medium text-slate-400">kcal</span>`;
                 document.getElementById('waterOut').innerHTML = `${waterLiters} <span class="text-xs font-medium text-slate-400">Litre</span>`;
-                document.getElementById('waterGlassesOut').textContent = `Günlük ${targetWaterMl} ml hedef`;
+                document.getElementById('waterGlassesOut').textContent = `Baz (${Math.round(weight * baseWaterPerKg * 1000)} ml) + Spor (${Math.round(activityWaterBonus * 1000)} ml)`;
                 document.getElementById('stepsOut').innerHTML = `${targetSteps.toLocaleString('tr-TR')} <span class="text-xs font-medium text-slate-400">adım</span>`;
-                document.getElementById('distanceOut').textContent = `Yaklaşık ${distanceKm} km yürüyüş`;
+                document.getElementById('distanceOut').textContent = `~${distanceKm} km • ${goal === 'gain' ? 'Kalori koruma odaklı' : 'NEAT yağ yakım desteği'}`;
 
                 document.getElementById('proteinOut').textContent = `${proteinGrams} g`;
                 document.getElementById('proteinKcal').textContent = `${proteinCalories} kcal (%${pPct})`;
@@ -1826,7 +1921,7 @@
             });
 
             document.getElementById('resetWorkoutBtn').addEventListener('click', () => {
-                const plan = WORKOUT_PLANS[state.goal] || WORKOUT_PLANS.maintain;
+                const plan = SPLIT_PLANS[state.splitType || 'ppl'] || SPLIT_PLANS.ppl;
                 const currentDayIds = plan.days[state.selectedDay].exercises.map(ex => ex.id);
                 state.completedExercises = state.completedExercises.filter(id => !currentDayIds.includes(id));
                 renderWorkoutPlan();
@@ -2020,9 +2115,9 @@
                 function calcWater() {
                     const w = Math.max(35, Number(waterWeight.value) || 78);
                     const extra = Number(waterWorkout.value) || 0;
-                    const liters = (w * 0.035) + extra;
+                    const liters = (w * 0.033) + extra;
                     waterResultVal.textContent = `${liters.toFixed(1)} Litre`;
-                    waterGlassVal.textContent = `Yaklaşık ${Math.round((liters * 1000) / 200)} Su Bardağı (200 ml)`;
+                    waterGlassVal.textContent = `Baz (${Math.round(w * 33)} ml) + Spor (${Math.round(extra * 1000)} ml)`;
                 }
                 [waterWeight, waterWorkout].forEach(el => el && el.addEventListener("input", calcWater));
 
