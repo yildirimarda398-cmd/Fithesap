@@ -394,7 +394,11 @@
                     <span class="text-[11px] text-slate-400">Tek tıkla anında sonucu gör</span>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs">
+                    <a href="/?kilo=55&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">55 Kilo Yağ Yakımı</a>
+                    <a href="/?kilo=55&hedef=maintain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">55 Kilo Form Koruma</a>
                     <a href="/?kilo=60&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">60 Kilo Yağ Yakımı</a>
+                    <a href="/?kilo=60&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">60 Kilo Kas Yapma</a>
+                    <a href="/?kilo=65&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">65 Kilo Kilo Verme Kalorisi</a>
                     <a href="/?kilo=65&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">65 Kilo Kas Yapma (Bulk)</a>
                     <a href="/?kilo=70&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">70 Kilo Definasyon Kalori</a>
                     <a href="/?kilo=70&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">70 Kilo Kilo Alma Makro</a>
@@ -940,7 +944,10 @@
             </div>
 
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-                <h3 class="text-base sm:text-lg font-black text-white">📊 Kiloya Göre Ortalama Günlük Kalori ve Protein Tablosu</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-white">📊 Kiloya Göre Ortalama Günlük Kalori ve Protein Tablosu</h3>
+                    <a href="/" class="text-xs font-extrabold text-emerald-400 hover:underline">Kendi Kilonu Hesapla →</a>
+                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
@@ -953,25 +960,31 @@
                         </thead>
                         <tbody class="divide-y divide-slate-800/70 text-slate-200">
                             <tr>
-                                <td class="py-2.5 pr-3 font-extrabold">60 kg</td>
+                                <td class="py-2.5 pr-3 font-extrabold"><a href="/?kilo=55&hedef=lose" class="hover:text-emerald-400 underline decoration-slate-700">55 kg</a></td>
+                                <td class="py-2.5 px-3">1.500 – 1.650 kcal</td>
+                                <td class="py-2.5 px-3">2.250 – 2.500 kcal</td>
+                                <td class="py-2.5 pl-3 font-bold text-emerald-400">100 – 120 g</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 pr-3 font-extrabold"><a href="/?kilo=60&hedef=lose" class="hover:text-emerald-400 underline decoration-slate-700">60 kg</a></td>
                                 <td class="py-2.5 px-3">1.650 – 1.800 kcal</td>
                                 <td class="py-2.5 px-3">2.450 – 2.700 kcal</td>
                                 <td class="py-2.5 pl-3 font-bold text-emerald-400">110 – 130 g</td>
                             </tr>
                             <tr>
-                                <td class="py-2.5 pr-3 font-extrabold">70 kg</td>
+                                <td class="py-2.5 pr-3 font-extrabold"><a href="/?kilo=70&hedef=lose" class="hover:text-emerald-400 underline decoration-slate-700">70 kg</a></td>
                                 <td class="py-2.5 px-3">1.900 – 2.050 kcal</td>
                                 <td class="py-2.5 px-3">2.700 – 2.950 kcal</td>
                                 <td class="py-2.5 pl-3 font-bold text-emerald-400">130 – 150 g</td>
                             </tr>
                             <tr>
-                                <td class="py-2.5 pr-3 font-extrabold">80 kg</td>
+                                <td class="py-2.5 pr-3 font-extrabold"><a href="/?kilo=80&hedef=lose" class="hover:text-emerald-400 underline decoration-slate-700">80 kg</a></td>
                                 <td class="py-2.5 px-3">2.100 – 2.250 kcal</td>
                                 <td class="py-2.5 px-3">2.900 – 3.150 kcal</td>
                                 <td class="py-2.5 pl-3 font-bold text-emerald-400">150 – 175 g</td>
                             </tr>
                             <tr>
-                                <td class="py-2.5 pr-3 font-extrabold">90 kg</td>
+                                <td class="py-2.5 pr-3 font-extrabold"><a href="/?kilo=90&hedef=lose" class="hover:text-emerald-400 underline decoration-slate-700">90 kg</a></td>
                                 <td class="py-2.5 px-3">2.300 – 2.480 kcal</td>
                                 <td class="py-2.5 px-3">3.150 – 3.400 kcal</td>
                                 <td class="py-2.5 pl-3 font-bold text-emerald-400">165 – 195 g</td>
@@ -989,7 +1002,52 @@
                         <span class="text-emerald-400 text-xs font-bold">+</span>
                     </summary>
                     <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        80 kg ağırlığında düzenli ağırlık antrenmanı yapan biri yağ yakımı hedefliyorsa ortalama <strong>2.100 – 2.250 kcal</strong> ve <strong>150 – 175 g protein</strong> almalıdır. Temiz hacim (clean bulk) döneminde ise kalori hedefi <strong>2.900 – 3.150 kcal</strong> bandına çıkarılabilir.
+                        80 kg ağırlığında düzenli ağırlık antrenmanı yapan biri yağ yakımı hedefliyorsa ortalama <strong>2.100 – 2.250 kcal</strong> ve <strong>150 – 175 g protein</strong> almalıdır. Temiz hacim (clean bulk) döneminde ise kalori hedefi <strong>2.900 – 3.150 kcal</strong> bandına çıkarılabilir. <a href="/?kilo=80&hedef=lose" class="text-emerald-400 font-semibold hover:underline">80 kilo yağ yakımı planını hemen aç →</a>
+                    </p>
+                </details>
+                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
+                        <span>Günde kaç litre su içmeliyim?</span>
+                        <span class="text-emerald-400 text-xs font-bold">+</span>
+                    </summary>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Genel formül olarak vücut ağırlığının <strong>0.033 katı litre</strong> (örneğin 75 kg için ~2.5 litre) temel su ihtiyacındır. Antrenman yapılan günlerde ter kaybını telafi etmek için buna <strong>0.5 – 0.8 litre</strong> daha eklemelisin. Kendi su hedefini <strong>Makro</strong> veya <strong>Hesaplar</strong> sekmesinden otomatik çıkarabilirsin.
+                    </p>
+                </details>
+                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
+                        <span>Kreatin günde kaç gram ve ne zaman içilmeli?</span>
+                        <span class="text-emerald-400 text-xs font-bold">+</span>
+                    </summary>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Kreatin monohidrat için yükleme fazı şart değildir; her gün düzenli olarak <strong>kilogram başına 0.05 gram</strong> (yaklaşık 3–5 gram, 1 silme çay kaşığı) almak kas depolarını birkaç hafta içinde tamamen doldurur. Gün içinde istediğin saatte bol suyla içebilirsin.
+                    </p>
+                </details>
+                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
+                        <span>Definasyon (yağ yakımı) için kaç kalori açığı bırakılmalı?</span>
+                        <span class="text-emerald-400 text-xs font-bold">+</span>
+                    </summary>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Kas kaybını önlemek ve halsizlik yaşamamak için günlük bakım kalorinin (TDEE) <strong>350 – 500 kcal altında</strong> kalmak en ideal aralıktır. Bu açık haftada ortalama <strong>0.4 – 0.5 kg</strong> sağlıklı yağ kaybı sağlar. <a href="/?kilo=75&hedef=lose" class="text-emerald-400 font-semibold hover:underline">Örnek 75 kilo definasyon hesabını gör →</a>
+                    </p>
+                </details>
+                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
+                        <span>PPL mi Upper/Lower mı? Haftada kaç gün spor yapılmalı?</span>
+                        <span class="text-emerald-400 text-xs font-bold">+</span>
+                    </summary>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Haftada 3 gün salona gidebiliyorsan <strong>Full Body</strong>, 4 gün gidebiliyorsan <strong>Upper / Lower</strong>, 5–6 gün yoğun antrenman yapabiliyorsan <strong>PPL (İtiş / Çekiş / Bacak)</strong> en yüksek verimi verir. Tüm bu şablonları üst menüdeki <strong>Program</strong> sekmesinden set arası sayacıyla takip edebilirsin.
+                    </p>
+                </details>
+                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
+                        <span>1RM (Maksimum tekrar ağırlığı) nasıl hesaplanır?</span>
+                        <span class="text-emerald-400 text-xs font-bold">+</span>
+                    </summary>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Tek seferde kaldırabileceğin maksimum ağırlığı sakatlanma riskine girmeden bulmak için 6–10 tekrar yapabildiğin ağırlığı Epley formülüne (<code>Ağırlık × (1 + Tekrar / 30)</code>) koyabilirsin. <strong>Hesaplar</strong> sekmesindeki 1RM aracı sana hem rekorunu hem de %75 hipertrofi çalışma ağırlığını otomatik verir.
                     </p>
                 </details>
                 <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
@@ -999,15 +1057,6 @@
                     </summary>
                     <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
                         Hayır. Girdiğiniz kilo, boy, yaş, öğün ve antrenman verileri yalnızca kendi cihazınızın tarayıcı hafızasında (LocalStorage) saklanır.
-                    </p>
-                </details>
-                <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <summary class="flex items-center justify-between cursor-pointer text-sm font-extrabold text-white">
-                        <span>Protein tozu ve kreatin kullanmak şart mı?</span>
-                        <span class="text-emerald-400 text-xs font-bold">+</span>
-                    </summary>
-                    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Hiçbir supplement zorunlu değildir. Günlük protein ihtiyacını tavuk, yumurta, kırmızı et ve süt ürünlerinden karşılayabiliyorsan protein tozuna gerek yoktur. Kreatin monohidrat ise güç artışı için bilimsel olarak en çok desteklenen takviyedir.
                     </p>
                 </details>
             </div>
