@@ -34,7 +34,7 @@
     <meta name="description" content="FitHesap ile ücretsiz günlük kalori, protein, karbonhidrat, yağ, su, kreatin, yağ oranı ve 1RM gücünü saniyeler içinde hesapla; PPL, Upper/Lower ve 4 günlük antrenman programını takip et.">
     <meta name="keywords" content="fithesap, fit hesap, kalori hesaplama, günlük protein ihtiyacı, makro hesaplama, su ihtiyacı hesaplama, ppl antrenman programı, upper lower program, vücut yağ oranı hesaplama, 1rm hesaplama">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://fithesap.vercel.app/">
+    <link rel="canonical" id="canonicalLink" href="https://fithesap.vercel.app/">
     <meta name="theme-color" content="#020617">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%2309090b'/%3E%3Cpolygon points='60,12 102,36 102,84 60,108 18,84 18,36' fill='none' stroke='%23e4e4e7' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='60,20.5 94.5,40.5 94.5,79.5 60,99.5 25.5,79.5 25.5,40.5' fill='none' stroke='%2310b981' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='30' y='50' width='6' height='20' rx='3'/%3E%3Crect x='38.5' y='41' width='8' height='38' rx='4'/%3E%3Crect x='46.5' y='57' width='27' height='6' rx='2.5'/%3E%3Crect x='73.5' y='41' width='8' height='38' rx='4'/%3E%3Crect x='84' y='50' width='6' height='20' rx='3'/%3E%3C/g%3E%3C/svg%3E">
 
@@ -100,8 +100,7 @@
     <!-- Üst Menü / Header & 5 Sekmeli Navigasyon -->
     <header class="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
-            <!-- Marka Logosu -->
-            <div class="w-full lg:w-auto flex items-center justify-between">
+            <a href="/" class="w-full lg:w-auto flex items-center justify-between">
                 <div class="h-11 px-3 rounded-2xl bg-gradient-to-br from-zinc-950 via-zinc-950 to-emerald-950/50 border border-slate-800 flex items-center gap-2.5 shadow-lg shadow-black/40 shrink-0">
                     <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FitHesap Altıgen Dambıl İkonu">
                         <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" stroke="#e4e4e7" stroke-width="5" stroke-linejoin="round"/>
@@ -120,7 +119,7 @@
                     </div>
                 </div>
                 <span class="lg:hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">%100 Ücretsiz</span>
-            </div>
+            </a>
 
             <!-- 5 Sekmeli Üst Menü -->
             <nav aria-label="Ana Bölümler" class="w-full lg:w-auto grid grid-cols-5 gap-1 bg-slate-950 p-1 rounded-2xl border border-slate-800">
@@ -163,10 +162,10 @@
         <!-- ========================================================= -->
         <div id="page1View" class="space-y-6">
             <div class="text-center max-w-2xl mx-auto">
-                <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-1.5">
+                <h1 id="mainPageHeading" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-1.5">
                     Günlük <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Makro, Su ve Adım</span> Planını Oluştur
                 </h1>
-                <p class="text-slate-400 text-xs sm:text-sm">
+                <p id="mainPageSubheading" class="text-slate-400 text-xs sm:text-sm">
                     Bilgilerini gir, günlük kalori ve protein hedefini saniyeler içinde hesapla.
                 </p>
             </div>
@@ -293,182 +292,205 @@
                                     <span id="idealWeightOut" class="text-sm font-bold text-emerald-300">59 - 79 kg</span>
                                 </div>
                             </div>
-                            <button id="copyBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors flex items-center gap-1.5 cursor-pointer">
-                                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                </svg>
-                                <span id="copyText">Programı Kopyala</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="downloadStoryCardBtn" type="button" class="text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors flex items-center gap-1.5 cursor-pointer shadow-md shadow-emerald-500/20">
+                                    <span>📸</span>
+                                    <span id="storyBtnText">Story Kartı İndir</span>
+                                </button>
+                                <button id="whatsappShareBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-green-500/15 hover:bg-green-500/25 border border-green-500/30 text-green-400 transition-colors flex items-center gap-1 cursor-pointer">
+                                    <span>📲 WhatsApp</span>
+                                </button>
+                                <button id="copyBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors flex items-center gap-1.5 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span id="copyText">Kopyala</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                            <div class="bg-gradient-to-br from-amber-500/15 to-orange-600/5 border border-amber-500/30 rounded-3xl p-4">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Günlük Enerji</span>
-                                    <span class="text-lg">🔥</span>
-                                </div>
-                                <div class="text-2xl font-extrabold text-white" id="caloriesOut">0 <span class="text-xs font-medium text-slate-400">kcal</span></div>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Hedefine uygun kalori</p>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Günlük Enerji</span>
+                                <div id="caloriesOut" class="text-2xl font-extrabold text-white mt-1">2.450 <span class="text-xs font-medium text-slate-400">kcal</span></div>
+                                <p class="text-[11px] text-slate-400 mt-1">Hedefine uygun kalori</p>
                             </div>
 
-                            <div class="bg-gradient-to-br from-cyan-500/15 to-blue-600/5 border border-cyan-500/30 rounded-3xl p-4">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Su Hedefi</span>
-                                    <span class="text-lg">💧</span>
-                                </div>
-                                <div class="text-2xl font-extrabold text-white" id="waterOut">0 <span class="text-xs font-medium text-slate-400">Litre</span></div>
-                                <p class="text-[11px] text-slate-400 mt-0.5" id="waterGlassesOut">Günlük 0 ml hedef</p>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Günlük Su</span>
+                                <div id="waterOut" class="text-2xl font-extrabold text-white mt-1">2.8 <span class="text-xs font-medium text-slate-400">Litre</span></div>
+                                <p id="waterGlassesOut" class="text-[11px] text-slate-400 mt-1">Yaklaşık 14 su bardağı</p>
                             </div>
 
-                            <div class="bg-gradient-to-br from-emerald-500/15 to-teal-600/5 border border-emerald-500/30 rounded-3xl p-4">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Adım Hedefi</span>
-                                    <span class="text-lg">👟</span>
-                                </div>
-                                <div class="text-2xl font-extrabold text-white" id="stepsOut">0 <span class="text-xs font-medium text-slate-400">adım</span></div>
-                                <p class="text-[11px] text-slate-400 mt-0.5" id="distanceOut">Yaklaşık 0 km yürüyüş</p>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Adım Hedefi</span>
+                                <div id="stepsOut" class="text-2xl font-extrabold text-white mt-1">9.000 <span class="text-xs font-medium text-slate-400">adım</span></div>
+                                <p id="distanceOut" class="text-[11px] text-slate-400 mt-1">Ortalama 6.7 km yürüyüş</p>
                             </div>
                         </div>
 
-                        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
-                            <h4 class="text-sm font-bold text-white mb-3">Günlük Makro Besin İhtiyacı</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-bold text-rose-400 uppercase">Protein</span>
-                                        <span class="text-[11px] text-slate-500" id="proteinKcal">0 kcal</span>
-                                    </div>
-                                    <div class="text-xl font-extrabold text-white mb-1.5" id="proteinOut">0 g</div>
-                                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                        <div id="proteinBar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 30%"></div>
-                                    </div>
-                                </div>
-
-                                <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-bold text-sky-400 uppercase">Karbonhidrat</span>
-                                        <span class="text-[11px] text-slate-500" id="carbsKcal">0 kcal</span>
-                                    </div>
-                                    <div class="text-xl font-extrabold text-white mb-1.5" id="carbsOut">0 g</div>
-                                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                        <div id="carbsBar" class="bg-sky-500 h-full rounded-full transition-all duration-500" style="width: 45%"></div>
-                                    </div>
-                                </div>
-
-                                <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-xs font-bold text-amber-400 uppercase">Sağlıklı Yağ</span>
-                                        <span class="text-[11px] text-slate-500" id="fatKcal">0 kcal</span>
-                                    </div>
-                                    <div class="text-xl font-extrabold text-white mb-1.5" id="fatOut">0 g</div>
-                                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                        <div id="fatBar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 25%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 1. STRATEJİK NOKTA: Makro Sonuçlarının Hemen Altında Doğrudan Açık Vitrin -->
-                        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/35 border border-emerald-500/30 rounded-3xl p-4 sm:p-5 space-y-3">
+                        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
                             <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-white">Günlük Makro Besin Dağılımı</h3>
+                                <span class="text-xs font-medium text-slate-400">Gram &amp; Kalori</span>
+                            </div>
+
+                            <div class="space-y-3.5">
                                 <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Hedefine Özel Seçim</span>
-                                    <h4 id="affiliateSectionTitle" class="text-sm sm:text-base font-extrabold text-white mt-1">⚡ Hedefini Hızlandıracak Takviye Önerileri</h4>
+                                    <div class="flex justify-between text-sm font-semibold mb-1">
+                                        <span class="text-rose-400">Protein</span>
+                                        <span class="text-white"><strong id="proteinOut">140 g</strong> <span id="proteinKcal" class="text-slate-400 text-xs font-normal">(560 kcal • %25)</span></span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                        <div id="proteinBar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 25%"></div>
+                                    </div>
                                 </div>
-                                <span class="text-[10px] font-semibold text-slate-500">Sponsorlu</span>
+
+                                <div>
+                                    <div class="flex justify-between text-sm font-semibold mb-1">
+                                        <span class="text-sky-400">Karbonhidrat</span>
+                                        <span class="text-white"><strong id="carbsOut">260 g</strong> <span id="carbsKcal" class="text-slate-400 text-xs font-normal">(1040 kcal • %48)</span></span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                        <div id="carbsBar" class="bg-sky-500 h-full rounded-full transition-all duration-500" style="width: 48%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-sm font-semibold mb-1">
+                                        <span class="text-amber-400">Sağlıklı Yağ</span>
+                                        <span class="text-white"><strong id="fatOut">65 g</strong> <span id="fatKcal" class="text-slate-400 text-xs font-normal">(585 kcal • %27)</span></span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                        <div id="fatBar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 27%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hedefe Özel Supplement Önerileri -->
+                        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                                    <span class="w-2 h-5 rounded-full bg-amber-400 inline-block"></span>
+                                    Hedefine Uygun Önerilen Supplementler
+                                </h4>
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400">İşbirliği / Öneri</span>
                             </div>
                             <div id="affiliateCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
                         </div>
                     </div>
                 </section>
             </div>
+
+            <!-- Google SEO Popüler Hazır Hesaplama Bağlantıları -->
+            <section aria-label="Popüler Hazır Kalori ve Protein Hesaplamaları" class="bg-slate-900/70 border border-slate-800/80 rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-wider">⚡ Popüler Hazır Kalori &amp; Protein Hesapları</h2>
+                    <span class="text-[11px] text-slate-400">Tek tıkla anında sonucu gör</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <a href="/?kilo=60&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">60 Kilo Yağ Yakımı</a>
+                    <a href="/?kilo=65&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">65 Kilo Kas Yapma (Bulk)</a>
+                    <a href="/?kilo=70&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">70 Kilo Definasyon Kalori</a>
+                    <a href="/?kilo=70&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">70 Kilo Kilo Alma Makro</a>
+                    <a href="/?kilo=75&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">75 Kilo Protein &amp; Kalori</a>
+                    <a href="/?kilo=75&hedef=maintain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">75 Kilo Form Koruma</a>
+                    <a href="/?kilo=80&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">80 Kilo Yağ Yakımı &amp; Protein</a>
+                    <a href="/?kilo=80&hedef=gain" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">80 Kilo Clean Bulk</a>
+                    <a href="/?kilo=85&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">85 Kilo Definasyon Planı</a>
+                    <a href="/?kilo=90&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">90 Kilo Kilo Verme Kalorisi</a>
+                    <a href="/?kilo=95&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">95 Kilo Yağ Yakımı Makro</a>
+                    <a href="/?kilo=100&hedef=lose" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">100 Kilo Günlük Kalori &amp; Protein</a>
+                </div>
+            </section>
         </div>
 
         <!-- ========================================================= -->
         <!-- SEKME 2: HAFTALIK ANTRENMAN PROGRAMI & SET SAYACI         -->
         <!-- ========================================================= -->
         <div id="page2View" class="hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Haftalık Antrenman Planlayıcı</span>
+                    </div>
+                    <h2 id="workoutPlanTitle" class="text-base sm:text-lg font-extrabold text-white mt-0.5">İtiş / Çekiş / Bacak (PPL Split)</h2>
+                    <p id="workoutPlanDesc" class="text-xs text-slate-400 mt-0.5">Gün seç, tamamlanan hareketleri işaretle ve dinlenme sayacını kullan.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                    <select id="splitTypeSwitch"
+                        class="flex-1 md:flex-initial px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-500">
+                        <option value="ppl">PPL (İtiş / Çekiş / Bacak)</option>
+                        <option value="upperLower">4 Günlük Upper / Lower</option>
+                        <option value="hybrid4">4 Günlük Üst/Alt + İtiş/Çekiş</option>
+                        <option value="fullBody">3 Günlük Full Body</option>
+                    </select>
+                    <select id="programGoalSwitch"
+                        class="flex-1 md:flex-initial px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-emerald-500">
+                        <option value="maintain">Mod: Form Koru</option>
+                        <option value="lose">Mod: Yağ Yakımı</option>
+                        <option value="gain">Mod: Kas &amp; Hacim</option>
+                    </select>
+                    <button type="button" id="backToPage1Btn"
+                        class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-colors cursor-pointer">
+                        ← Makro
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Sol: Haftalık Antrenman Programı -->
                 <section class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="grid grid-cols-7 gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800" id="dayTabsContainer">
+                        <button type="button" data-day="0" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Pzt</button>
+                        <button type="button" data-day="1" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Sal</button>
+                        <button type="button" data-day="2" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Çar</button>
+                        <button type="button" data-day="3" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Per</button>
+                        <button type="button" data-day="4" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Cum</button>
+                        <button type="button" data-day="5" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Cmt</button>
+                        <button type="button" data-day="6" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer text-center">Paz</button>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xl">🏋️‍♂️</span>
-                                <h2 class="text-base sm:text-lg font-extrabold text-white" id="workoutPlanTitle">Haftalık Antrenman Programı</h2>
-                            </div>
-                            <p class="text-xs text-slate-400 mt-0.5" id="workoutPlanDesc">Split sistemini seç, gününü işaretle ve tamamladığın hareketlere dokun!</p>
+                            <span id="selectedDayName" class="text-xs font-bold uppercase tracking-wider text-emerald-400">PAZARTESİ</span>
+                            <h3 id="selectedDayFocus" class="text-base sm:text-lg font-extrabold text-white mt-0.5">İtiş (Push)</h3>
+                            <p id="selectedDayNote" class="text-xs text-slate-400 mt-0.5">Bileşik hareketlerde 90-120 sn dinlen</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <select id="splitTypeSwitch" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-xs font-extrabold text-emerald-400 focus:outline-none">
-                                <option value="ppl">İtiş / Çekiş / Bacak (PPL)</option>
-                                <option value="upperLower">Üst Vücut / Alt Vücut (4 Gün)</option>
-                                <option value="hybrid4">4 Gün Hibrit (Üst/Alt + İtiş/Çekiş)</option>
-                                <option value="fullBody">Tüm Vücut (3 Gün Full Body)</option>
-                            </select>
-                            <select id="programGoalSwitch" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200 focus:outline-none">
-                                <option value="gain">Kas &amp; Hacim</option>
-                                <option value="lose">Yağ Yakımı</option>
-                                <option value="maintain">Atletik Form</option>
-                            </select>
+                        <div class="flex items-center gap-2">
                             <span id="workoutProgressBadge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400">0 / 4</span>
                             <button type="button" id="resetWorkoutBtn"
-                                class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors cursor-pointer">
+                                class="text-xs font-medium px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer">
                                 Sıfırla
                             </button>
                         </div>
                     </div>
 
-                    <div id="workoutDayTabs" class="grid grid-cols-7 gap-1.5 sm:gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-                        <button type="button" data-day="0" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Pzt</button>
-                        <button type="button" data-day="1" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Sal</button>
-                        <button type="button" data-day="2" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Çar</button>
-                        <button type="button" data-day="3" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Per</button>
-                        <button type="button" data-day="4" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Cum</button>
-                        <button type="button" data-day="5" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Cmt</button>
-                        <button type="button" data-day="6" class="day-tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center">Paz</button>
-                    </div>
-
-                    <div class="bg-slate-950/80 border border-slate-800/80 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span id="selectedDayName" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">PAZARTESİ</span>
-                            <span class="text-slate-600">•</span>
-                            <span id="selectedDayFocus" class="text-sm font-bold text-white">İtiş (Push)</span>
-                        </div>
-                        <span id="selectedDayNote" class="text-xs text-slate-400">Set arası 90-120 sn dinlen</span>
-                    </div>
-
-                    <div id="workoutExercisesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    <div id="workoutExercisesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </section>
 
-                <!-- Sağ: Set Arası Dinlenme Sayacı -->
-                <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 text-center space-y-4">
-                    <div class="flex items-center justify-between text-left">
+                <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
                         <div>
                             <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                <span>⏱️</span> Set Arası Dinlenme
+                                <span>⏱️</span> Set Arası Sayaç
                             </h3>
-                            <p class="text-xs text-slate-400">Antrenmanda set aralarını tam sürede tut</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Setler arası dinlenme süresi</p>
                         </div>
                         <span id="timerStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400">Hazır</span>
                     </div>
 
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl py-6 px-4">
-                        <div id="timerDisplay" class="text-5xl font-extrabold tracking-wider text-white font-mono">01:30</div>
-                        <p class="text-xs text-slate-500 mt-1.5" id="timerSubtext">Süre seçip başlat butonuna dokun</p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl py-6 px-4 text-center">
+                        <div id="timerDisplay" class="text-5xl font-black tracking-tight text-white tabular-nums">01:30</div>
+                        <p id="timerSubtext" class="text-xs text-slate-400 mt-1.5">Süre seçip Başlat'a dokun</p>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-sec="60" class="timer-preset-btn py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-xs font-bold text-slate-200 cursor-pointer transition-all">
-                            60 sn
-                        </button>
-                        <button type="button" data-sec="90" class="timer-preset-btn py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300 cursor-pointer transition-all">
-                            90 sn
-                        </button>
-                        <button type="button" data-sec="120" class="timer-preset-btn py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-xs font-bold text-slate-200 cursor-pointer transition-all">
-                            120 sn
-                        </button>
+                        <button type="button" data-sec="60" class="timer-preset-btn py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-xs font-bold text-slate-200 cursor-pointer transition-all">60 sn</button>
+                        <button type="button" data-sec="90" class="timer-preset-btn py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300 cursor-pointer transition-all">90 sn</button>
+                        <button type="button" data-sec="120" class="timer-preset-btn py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-500/15 border border-slate-800 hover:border-emerald-500/40 text-xs font-bold text-slate-200 cursor-pointer transition-all">120 sn</button>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
@@ -486,156 +508,127 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- SEKME 3: GÜNLÜK ÖĞÜN, SU & KİLO TAKİBİ (AYRI SAYFA)       -->
+        <!-- SEKME 3: GÜNLÜK ÖĞÜN, SU VE KİLO TAKİBİ                   -->
         <!-- ========================================================= -->
         <div id="page3View" class="hidden space-y-6">
             <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <button type="button" id="backToPage1Btn"
-                        class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-colors cursor-pointer flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
-                        </svg>
-                        <span>Hedefleri Düzenle</span>
-                    </button>
-                    <div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-white">Günlük Öğün, Su &amp; Kilo Takip Paneli</h2>
-                        <p class="text-xs text-slate-400" id="trackerUserSummary">Hedeflerin otomatik yüklendi</p>
-                    </div>
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Günlük Beslenme &amp; Hidrasyon</span>
+                    <h2 id="trackerUserSummary" class="text-sm sm:text-base font-extrabold text-white mt-0.5">75 kg • 178 cm • Hedef: Kas Gelişimi</h2>
                 </div>
-                <div class="flex items-center gap-2 text-xs">
-                    <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 font-bold" id="p2CalBadge">Hedef: 2400 kcal</span>
-                    <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 font-bold" id="p2ProtBadge">Protein: 140g</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="p2CalBadge" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30">Hedef: 2.400 kcal</span>
+                    <span id="p2ProtBadge" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30">Protein: 140 g</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Sol: Öğün & Makro Sayacı -->
                 <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="text-base font-bold text-white flex items-center gap-2">
-                                <span>🍽️</span> Günlük Öğün &amp; Makro Sayacı
+                                <span>🍽️</span> Günlük Öğün &amp; Kalori Takibi
                             </h3>
-                            <p class="text-xs text-slate-400">Yediğin besinlere dokun, kalan kalori ve proteinini gör</p>
+                            <p class="text-xs text-slate-400">Yediklerini ekle, kalan hedefini anında gör</p>
                         </div>
                         <button type="button" id="resetFoodBtn"
-                            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors cursor-pointer">
-                            Günü Sıfırla
+                            class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors cursor-pointer">
+                            Sıfırla
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-amber-400">Alınan Kalori</span>
-                                <span class="text-white" id="foodCalProgressText">0 / 2400 kcal</span>
+                                <span id="foodCalProgressText" class="text-white">0 / 2400 kcal</span>
                             </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div id="foodCalBar" class="bg-gradient-to-r from-amber-500 to-orange-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="foodCalBar" class="bg-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                             </div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-rose-400">Alınan Protein</span>
-                                <span class="text-white" id="foodProtProgressText">0 / 140 g</span>
+                                <span id="foodProtProgressText" class="text-white">0 / 140 g</span>
                             </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div id="foodProtBar" class="bg-gradient-to-r from-rose-500 to-pink-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="foodProtBar" class="bg-rose-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Hızlı Ekle (Tek Tık)</span>
+                        <p class="text-xs font-semibold text-slate-400 mb-2">Hızlı Öğün Ekle (Tek Tık):</p>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                            <button type="button" data-kcal="210" data-prot="18" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
-                                <div class="text-xs font-bold text-white">+ 3 Haşlanmış Yumurta</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">210 kcal • 18g Protein</div>
+                            <button type="button" data-kcal="210" data-prot="18" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
+                                <div class="text-xs font-bold text-white">+ 3 Yumurta</div>
+                                <div class="text-[11px] text-slate-400">210 kcal • 18g prot</div>
                             </button>
-                            <button type="button" data-kcal="250" data-prot="46" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
+                            <button type="button" data-kcal="330" data-prot="62" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-white">+ 200g Tavuk Göğsü</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">250 kcal • 46g Protein</div>
+                                <div class="text-[11px] text-slate-400">330 kcal • 62g prot</div>
                             </button>
-                            <button type="button" data-kcal="350" data-prot="7" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
-                                <div class="text-xs font-bold text-white">+ 1 Porsiyon Pilav</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">350 kcal • 7g Protein</div>
+                            <button type="button" data-kcal="360" data-prot="8" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
+                                <div class="text-xs font-bold text-white">+ 1 Tabak Pilav</div>
+                                <div class="text-[11px] text-slate-400">360 kcal • 8g prot</div>
                             </button>
-                            <button type="button" data-kcal="120" data-prot="24" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
+                            <button type="button" data-kcal="120" data-prot="24" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-white">+ 1 Ölçek Whey</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">120 kcal • 24g Protein</div>
+                                <div class="text-[11px] text-slate-400">120 kcal • 24g prot</div>
                             </button>
-                            <button type="button" data-kcal="300" data-prot="11" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
+                            <button type="button" data-kcal="300" data-prot="11" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
                                 <div class="text-xs font-bold text-white">+ 80g Yulaf + Süt</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">300 kcal • 11g Protein</div>
+                                <div class="text-[11px] text-slate-400">300 kcal • 11g prot</div>
                             </button>
-                            <button type="button" data-kcal="105" data-prot="1" class="quick-food-btn p-2.5 rounded-2xl bg-slate-950 hover:bg-emerald-500/10 border border-slate-800 hover:border-emerald-500/40 text-left transition-all active:scale-95 cursor-pointer">
-                                <div class="text-xs font-bold text-white">+ 1 Orta Boy Muz</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">105 kcal • 1g Protein</div>
+                            <button type="button" data-kcal="180" data-prot="6" class="quick-food-btn text-left p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 transition-all cursor-pointer">
+                                <div class="text-xs font-bold text-white">+ 1 Avuç Badem</div>
+                                <div class="text-[11px] text-slate-400">180 kcal • 6g prot</div>
                             </button>
                         </div>
                     </div>
 
-                    <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <p class="text-xs font-semibold text-slate-400">Özel Öğün Yaz:</p>
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <input type="text" id="customFoodName" placeholder="Öğün adı (Örn: Ton Balığı)"
-                                class="sm:col-span-4 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                            <input type="number" id="customFoodKcal" placeholder="Kalori (kcal)" min="1" max="5000"
-                                class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                            <input type="number" id="customFoodProt" placeholder="Protein (g)" min="0" max="500"
-                                class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            <input type="text" id="customFoodName" placeholder="Örn: Ton Balıklı Salata"
+                                class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500">
+                            <input type="number" id="customFoodKcal" placeholder="Kalori (kcal)" min="0" max="3000"
+                                class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500">
+                            <input type="number" id="customFoodProt" placeholder="Protein (g)" min="0" max="300"
+                                class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500">
                             <button type="button" id="addCustomFoodBtn"
-                                class="sm:col-span-3 py-2 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs transition-all cursor-pointer">
-                                + Öğün Ekle
+                                class="sm:col-span-2 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer transition-colors">
+                                Ekle
                             </button>
                         </div>
-                        <p id="foodFeedbackMsg" class="hidden text-xs font-semibold text-emerald-400"></p>
+                        <p id="foodFeedbackMsg" class="text-xs text-emerald-400 hidden"></p>
                     </div>
 
-                    <div class="pt-2 border-t border-slate-800/80">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bugün Eklenen Öğünler</span>
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400">Bugün Eklenen Öğünler</span>
                             <span id="foodLogCount" class="text-[11px] text-slate-500">0 öğün</span>
                         </div>
                         <div id="foodLogList" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                             <p class="text-xs text-slate-500 py-1.5">Henüz öğün eklenmedi.</p>
                         </div>
                     </div>
-
-                    <!-- 2. STRATEJİK NOKTA: Öğün Sayacının Altında Pratik Protein Desteği -->
-                    <div class="pt-3 border-t border-slate-800/80">
-                        <a href="https://ty.gl/ywr8rkatyfxis" target="_blank" rel="noopener noreferrer sponsored"
-                            class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-teal-500/10 hover:from-emerald-500/20 hover:to-teal-500/20 border border-emerald-500/30 transition-all">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-xl">🥤</span>
-                                <div>
-                                    <div class="text-xs font-extrabold text-white">Günlük Protein Açığını Pratik Kapat</div>
-                                    <div class="text-[11px] text-slate-400">1 ölçekte ~24g yüksek kaliteli Whey Protein</div>
-                                </div>
-                            </div>
-                            <span class="shrink-0 text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950">İncele →</span>
-                        </a>
-                    </div>
                 </section>
 
-                <!-- Sağ: Su Takipçisi & Kilo Geçmişi -->
-                <div class="lg:col-span-5 space-y-6">
+                <div class="lg:col-span-5 space-y-5">
                     <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xl">💧</span>
-                                <div>
-                                    <h3 class="text-base font-bold text-white">Günlük Su Takipçisi</h3>
-                                    <p class="text-xs text-slate-400">İçtiğin miktarı seç, hedefine ulaş</p>
-                                </div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span>💧</span> Günlük Su Takibi
+                                </h3>
+                                <p id="waterProgressText" class="text-xs font-extrabold text-cyan-400 mt-0.5">0 / 2800 ml (%0)</p>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span id="waterProgressText" class="text-xs font-extrabold text-cyan-400">0 / 0 ml (%0)</span>
-                                <button id="resetWaterBtn" type="button"
-                                    class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors cursor-pointer">
-                                    Sıfırla
-                                </button>
-                            </div>
+                            <button type="button" id="resetWaterBtn"
+                                class="text-xs font-medium px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors cursor-pointer">
+                                Sıfırla
+                            </button>
                         </div>
 
                         <div class="w-full bg-slate-950 border border-slate-800 h-3 rounded-full overflow-hidden mb-3.5 p-0.5">
@@ -682,7 +675,6 @@
                 </div>
             </div>
 
-            <!-- Örnek Günlük Besin Karşılıkları (Takip Sekmesine Taşındı) -->
             <details class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5">
                 <summary class="text-sm font-bold text-white cursor-pointer select-none flex items-center justify-between">
                     <span>🍽️ Hedef Makrolarına Uygun Örnek Günlük Besin Karşılıkları</span>
@@ -722,7 +714,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- 1. Vücut Yağ Oranı -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -766,7 +757,6 @@
                     </div>
                 </div>
 
-                <!-- 2. Maksimum Ağırlık Gücü (1RM) -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -791,7 +781,6 @@
                     </div>
                 </div>
 
-                <!-- 3. Günlük Su İhtiyacı -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -820,7 +809,6 @@
                     </div>
                 </div>
 
-                <!-- 4. Kreatin Dozu -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -845,7 +833,6 @@
                             <span id="creatineResultVal" class="text-xl font-black text-purple-400">3.9 gram</span>
                         </div>
                         <div id="creatineNoteVal" class="text-[11px] font-bold text-slate-300 bg-slate-950 px-3 py-1.5 rounded-xl text-center">1 Silme Çay Kaşığı • Bol Su İle</div>
-                        <!-- 3. STRATEJİK NOKTA: Kreatin Dozu Hesaplayıcının İçi -->
                         <a href="https://ty.gl/xggiw2qazt5ko" target="_blank" rel="noopener noreferrer sponsored"
                             class="block w-full text-center py-2 px-3 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 font-extrabold text-[11px] transition-all">
                             ⚡ Saf Kreatin Monohidrat İncele →
@@ -853,7 +840,6 @@
                     </div>
                 </div>
 
-                <!-- 5. Günlük Kafein Limiti -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -877,7 +863,6 @@
                     </div>
                 </div>
 
-                <!-- 6. İdeal Kilo & VKİ -->
                 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
@@ -1023,34 +1008,88 @@
                 </details>
             </div>
         </div>
+
+        <!-- ========================================================= -->
+        <!-- TEK DOSYA YASAL & KURUMSAL SAYFALAR (?sayfa=hakkimizda vb.) -->
+        <!-- ========================================================= -->
+        <div id="pageLegalView" class="hidden space-y-6 max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div class="flex flex-wrap gap-2">
+                    <a href="/?sayfa=hakkimizda" id="tabLegalAbout" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Hakkımızda</a>
+                    <a href="/?sayfa=gizlilik" id="tabLegalPrivacy" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-slate-800">Gizlilik Politikası</a>
+                    <a href="/?sayfa=iletisim" id="tabLegalContact" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-slate-800">İletişim</a>
+                </div>
+                <a href="/" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-white">← Hesaplayıcıya Dön</a>
+            </div>
+
+            <!-- Hakkımızda İçeriği -->
+            <section id="legalSectionAbout" class="space-y-4">
+                <h2 class="text-2xl font-black text-white">Hakkımızda — FitHesap Nedir?</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    <strong class="text-emerald-400">FitHesap</strong>, Türkiye'de spor ve sağlıklı yaşamla ilgilenen herkesin hiçbir ücret ödemeden ve üyelik açmadan günlük kalori, protein, karbonhidrat, yağ, su ihtiyacı ve antrenman programını planlayabilmesi amacıyla geliştirilmiş bağımsız bir dijital spor asistanıdır.
+                </p>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                    <h3 class="text-base font-extrabold text-white">Bilimsel Hesaplama Altyapımız</h3>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-5">
+                        <li><strong>Bazal Metabolizma &amp; Kalori (BMR / TDEE):</strong> Dünya genelinde kabul gören <em>Mifflin-St Jeor</em> denklemi ve aktivite katsayıları kullanılır.</li>
+                        <li><strong>Makro Dağılımı:</strong> Hedefinize (yağ yakımı, kas kazanımı veya form koruma) göre kilogram başına bilimsel protein ve sağlıklı yağ oranları hesaplanır.</li>
+                        <li><strong>Vücut Yağ Oranı &amp; 1RM Güç:</strong> <em>US Navy</em> çevre ölçüm formülü ve <em>Epley 1RM</em> kuvvet formülleri uygulanır.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Gizlilik Politikası İçeriği -->
+            <section id="legalSectionPrivacy" class="hidden space-y-4">
+                <h2 class="text-2xl font-black text-white">Gizlilik Politikası &amp; Çerez Bildirimi</h2>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 text-sm text-slate-300 leading-relaxed">
+                    <h3 class="text-base font-extrabold text-white">1. Kişisel Verilerin Gizliliği</h3>
+                    <p>
+                        <strong>FitHesap (https://fithesap.vercel.app)</strong> ziyaretçilerinden ad, soyad, telefon numarası, e-posta veya üyelik bilgisi talep etmez. Hesaplama araçlarına girdiğiniz boy, kilo, yaş ve günlük öğün bilgileri yalnızca kendi cihazınızın tarayıcı belleğinde (LocalStorage) tutulur ve harici sunucularımıza aktarılmaz.
+                    </p>
+                    <h3 class="text-base font-extrabold text-white pt-2">2. Google AdSense ve Üçüncü Taraf Çerezleri</h3>
+                    <p>
+                        Sitemizdeki araçların ücretsiz olarak sunulabilmesi amacıyla <strong>Google AdSense</strong> reklam hizmeti kullanılmaktadır. Google ve iş ortakları, kullanıcıların sitemize veya internetteki diğer web sitelerine yaptığı önceki ziyaretlere dayalı olarak reklam sunmak için çerezler (DoubleClick DART çerezi dahil) kullanabilir. Kullanıcılar <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılık çerezlerini diledikleri zaman devre dışı bırakabilirler.
+                    </p>
+                    <h3 class="text-base font-extrabold text-white pt-2">3. Google Analytics Kullanımı</h3>
+                    <p>
+                        Ziyaretçi trafiğini ve hangi hesaplama araçlarının daha sık kullanıldığını anonim olarak analiz etmek amacıyla <strong>Google Analytics</strong> kullanılmaktadır.
+                    </p>
+                </div>
+            </section>
+
+            <!-- İletişim İçeriği -->
+            <section id="legalSectionContact" class="hidden space-y-4">
+                <h2 class="text-2xl font-black text-white">Bize Ulaşın — İletişim</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    FitHesap üzerinde yeni hesaplama aracı önerileriniz, teknik geri bildirimleriniz veya reklam/iş birliği talepleriniz için bizimle doğrudan e-posta üzerinden iletişime geçebilirsiniz.
+                </p>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Resmi İletişim E-Postası</div>
+                        <a href="mailto:iletisim.fithesap@gmail.com" class="text-lg font-black text-emerald-400 hover:underline">iletisim.fithesap@gmail.com</a>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Web Adresi</div>
+                        <div class="text-sm font-bold text-cyan-400">https://fithesap.vercel.app</div>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <!-- Tek ve Temiz Alt Bilgi (Footer) -->
+    <!-- Alt Bilgi (Footer) -->
     <footer class="border-t border-slate-800/80 bg-slate-900/50 py-5 text-xs text-slate-400 px-4">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <p class="text-slate-500">© 2026 <strong class="text-slate-300">FitHesap</strong> — Genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez.</p>
             <div class="flex flex-wrap items-center justify-center gap-3.5 font-semibold">
-                <a href="/araclar.html" class="hover:text-emerald-400 transition-colors">Pro Araçlar</a>
+                <a href="/?sayfa=hakkimizda" class="hover:text-emerald-400 transition-colors">Hakkımızda</a>
                 <span class="text-slate-700">•</span>
-                <button type="button" data-legal="hakkimizda" class="legal-open-btn hover:text-emerald-400 transition-colors cursor-pointer">Hakkımızda</button>
+                <a href="/?sayfa=gizlilik" class="hover:text-emerald-400 transition-colors">Gizlilik Politikası</a>
                 <span class="text-slate-700">•</span>
-                <button type="button" data-legal="gizlilik" class="legal-open-btn hover:text-emerald-400 transition-colors cursor-pointer">Gizlilik Politikası</button>
-                <span class="text-slate-700">•</span>
-                <button type="button" data-legal="iletisim" class="legal-open-btn hover:text-emerald-400 transition-colors cursor-pointer">Bize Ulaşın</button>
+                <a href="/?sayfa=iletisim" class="hover:text-emerald-400 transition-colors">İletişim</a>
             </div>
         </div>
     </footer>
-
-    <!-- Hakkımızda / Gizlilik Politikası / İletişim Penceresi -->
-    <div id="legalModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-white">Gizlilik Politikası</h3>
-                <button type="button" id="closeLegalModalBtn" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
-            </div>
-            <div id="legalModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1059,6 +1098,7 @@
             const page3View = document.getElementById('page3View');
             const page4View = document.getElementById('page4View');
             const page5View = document.getElementById('page5View');
+            const pageLegalView = document.getElementById('pageLegalView');
 
             const navPage1 = document.getElementById('navPage1');
             const navPage2 = document.getElementById('navPage2');
@@ -1078,6 +1118,9 @@
             const messageText = document.getElementById('messageText');
             const emptyState = document.getElementById('emptyState');
             const resultsContainer = document.getElementById('resultsContainer');
+            const downloadStoryCardBtn = document.getElementById('downloadStoryCardBtn');
+            const storyBtnText = document.getElementById('storyBtnText');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
             const copyBtn = document.getElementById('copyBtn');
             const copyText = document.getElementById('copyText');
 
@@ -1397,12 +1440,12 @@
 
             let lastSummaryText = '';
 
-            // 5 Sekme Geçiş Kontrolü
             function switchPage(pageNum) {
                 hideError();
                 const allViews = [page1View, page2View, page3View, page4View, page5View];
                 const allNavs = [navPage1, navPage2, navPage3, navPage4, navPage5];
 
+                if (pageLegalView) pageLegalView.classList.add('hidden');
                 allViews.forEach((v, i) => v.classList.toggle('hidden', i + 1 !== pageNum));
                 allNavs.forEach((btn, i) => {
                     const isActive = i + 1 === pageNum;
@@ -1419,6 +1462,31 @@
                     updatePage3UI();
                 }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function openLegalSection(sectionKey) {
+                [page1View, page2View, page3View, page4View, page5View].forEach(v => v.classList.add('hidden'));
+                [navPage1, navPage2, navPage3, navPage4, navPage5].forEach(btn => {
+                    btn.className = 'px-1.5 sm:px-3.5 py-2 rounded-xl text-[10px] sm:text-xs font-extrabold transition-all cursor-pointer text-slate-400 hover:text-white flex items-center justify-center gap-1 text-center';
+                });
+                pageLegalView.classList.remove('hidden');
+
+                const map = {
+                    hakkimizda: ['legalSectionAbout', 'tabLegalAbout', 'Hakkımızda | FitHesap'],
+                    gizlilik: ['legalSectionPrivacy', 'tabLegalPrivacy', 'Gizlilik Politikası | FitHesap'],
+                    iletisim: ['legalSectionContact', 'tabLegalContact', 'İletişim | FitHesap']
+                };
+                const target = map[sectionKey] || map.hakkimizda;
+                document.title = target[2];
+
+                ['legalSectionAbout', 'legalSectionPrivacy', 'legalSectionContact'].forEach(id => {
+                    document.getElementById(id).classList.toggle('hidden', id !== target[0]);
+                });
+                ['tabLegalAbout', 'tabLegalPrivacy', 'tabLegalContact'].forEach(id => {
+                    document.getElementById(id).className = id === target[1]
+                        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950'
+                        : 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-slate-800';
+                });
             }
 
             navPage1.addEventListener('click', () => switchPage(1));
@@ -1750,7 +1818,6 @@
                 const cPct = Math.round((carbsCalories / totalMacroKcal) * 100);
                 const fPct = Math.max(5, 100 - (pPct + cPct));
 
-                // Bilimsel Su İhtiyacı: Baz (Erkek 33ml/kg, Kadın 30ml/kg) + Aktivite/Ter Kaybı Eki
                 const baseWaterPerKg = gender === 'male' ? 0.033 : 0.030;
                 const activityWaterBonus = activity <= 1.2 ? 0.15 : (activity <= 1.375 ? 0.35 : (activity <= 1.55 ? 0.55 : 0.80));
                 const waterLitersNum = Math.max(1.8, (weight * baseWaterPerKg) + activityWaterBonus);
@@ -1762,7 +1829,6 @@
                 const minIdealWeight = Math.round(18.5 * heightInMeters * heightInMeters);
                 const maxIdealWeight = Math.round(24.9 * heightInMeters * heightInMeters);
 
-                // Gerçekçi Günlük Adım Hedefi: Mevcut hareket düzeyi ve hedefe göre kademeli NEAT planı
                 let targetSteps = 8000;
                 if (goal === 'lose') {
                     targetSteps = activity <= 1.2 ? 8500 : (activity <= 1.375 ? 10000 : 11500);
@@ -2012,12 +2078,111 @@
 
             updateTimerUI();
 
+            // 9:16 Dikey Story Görsel Kartı Üretici
+            if (downloadStoryCardBtn) {
+                downloadStoryCardBtn.addEventListener('click', () => {
+                    try {
+                        const c = document.createElement('canvas');
+                        c.width = 1080;
+                        c.height = 1920;
+                        const ctx = c.getContext('2d');
+
+                        const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+                        grad.addColorStop(0, '#0f172a');
+                        grad.addColorStop(0.5, '#09090b');
+                        grad.addColorStop(1, '#020617');
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(0, 0, 1080, 1920);
+
+                        ctx.fillStyle = '#34d399';
+                        ctx.font = '900 42px Inter, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('FİTHESAP • GÜNLÜK PROGRAMIM', 540, 210);
+
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.font = '700 32px Inter, sans-serif';
+                        const goalLabel = state.goal === 'lose' ? 'YAĞ YAKIMI (DEFİNASYON)' : (state.goal === 'gain' ? 'KAS KÜTLESİ (BULK)' : 'FORM KORUMA');
+                        ctx.fillText(`${state.weight} KG • ${state.height} CM • ${goalLabel}`, 540, 275);
+
+                        ctx.fillStyle = '#111827';
+                        ctx.strokeStyle = '#10b981';
+                        ctx.lineWidth = 5;
+                        ctx.beginPath();
+                        ctx.roundRect(90, 360, 900, 980, 48);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.font = '800 34px Inter, sans-serif';
+                        ctx.fillText('GÜNLÜK ENERJİ HEDEFİ', 540, 470);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = '900 96px Inter, sans-serif';
+                        ctx.fillText(`${state.targetCalories.toLocaleString('tr-TR')} kcal`, 540, 580);
+
+                        ctx.fillStyle = '#fb7185';
+                        ctx.font = '800 34px Inter, sans-serif';
+                        ctx.fillText('GÜNLÜK PROTEİN HEDEFİ', 540, 710);
+                        ctx.fillStyle = '#34d399';
+                        ctx.font = '900 92px Inter, sans-serif';
+                        ctx.fillText(`${state.targetProtein} gram`, 540, 815);
+
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.font = '800 36px Inter, sans-serif';
+                        ctx.fillText(`💧 Su: ${(state.targetWaterMl / 1000).toFixed(1)} Litre   •   👟 Adım: ${state.targetSteps.toLocaleString('tr-TR')}`, 540, 960);
+
+                        ctx.fillStyle = '#e2e8f0';
+                        ctx.font = '700 34px Inter, sans-serif';
+                        ctx.fillText('🏋️ Haftalık İtiş / Çekiş / Bacak Planı Hazır', 540, 1070);
+
+                        ctx.fillStyle = '#c084fc';
+                        ctx.font = '700 34px Inter, sans-serif';
+                        ctx.fillText(`⚡ Önerilen Günlük Kreatin: ${(state.weight * 0.05).toFixed(1)} g`, 540, 1160);
+
+                        ctx.fillStyle = '#10b981';
+                        ctx.beginPath();
+                        ctx.roundRect(140, 1460, 800, 120, 60);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#020617';
+                        ctx.font = '900 38px Inter, sans-serif';
+                        ctx.fillText('Sen de Ücretsiz Hesapla 👉 fithesap.vercel.app', 540, 1534);
+
+                        const link = document.createElement('a');
+                        link.download = `fithesap-program-${state.weight}kg.png`;
+                        link.href = c.toDataURL('image/png');
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+
+                        storyBtnText.textContent = '✓ İndirildi!';
+                        setTimeout(() => { storyBtnText.textContent = 'Story Kartı İndir'; }, 2500);
+                    } catch (err) {}
+                });
+            }
+
+            if (whatsappShareBtn) {
+                whatsappShareBtn.addEventListener('click', () => {
+                    const shareMsg = encodeURIComponent(
+                        `Benim günlük hedefim çıktı 🔥\n` +
+                        `• Kalori: ${state.targetCalories} kcal\n` +
+                        `• Protein: ${state.targetProtein}g\n` +
+                        `• Su: ${(state.targetWaterMl / 1000).toFixed(1)} L\n\n` +
+                        `Sen de kendi makronu ve antrenman programını 10 saniyede üyeliksiz çıkar 👉 https://fithesap.vercel.app`
+                    );
+                    window.open(`https://wa.me/?text=${shareMsg}`, '_blank', 'noopener,noreferrer');
+                });
+            }
+
             copyBtn.addEventListener('click', () => {
                 if (!lastSummaryText) return;
-                navigator.clipboard.writeText(lastSummaryText).then(() => {
-                    copyText.textContent = 'Kopyalandı!';
-                    setTimeout(() => { copyText.textContent = 'Programı Kopyala'; }, 2000);
-                }).catch(() => {});
+                const el = document.createElement('textarea');
+                el.value = lastSummaryText;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                el.remove();
+                copyText.textContent = 'Kopyalandı!';
+                setTimeout(() => { copyText.textContent = 'Kopyala'; }, 2000);
             });
 
             const AFFILIATE_PRODUCTS = {
@@ -2060,7 +2225,6 @@
                 `).join('');
             }
 
-            // Sekme 4 Pro Hesaplayıcılar
             function initProTools() {
                 const bfGender = document.getElementById("bfGender");
                 const bfHeight = document.getElementById("bfHeight");
@@ -2169,6 +2333,39 @@
                 calcIdealKg();
             }
 
+            // URL Parametresi SEO & Kurumsal Sayfa Yönlendiricisi
+            function applyUrlQueryParams() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const qSayfa = params.get('sayfa');
+                    if (['hakkimizda', 'gizlilik', 'iletisim'].includes(qSayfa)) {
+                        openLegalSection(qSayfa);
+                        return true;
+                    }
+
+                    const qKilo = parseFloat(params.get('kilo'));
+                    const qBoy = parseFloat(params.get('boy')) || 178;
+                    const qHedef = params.get('hedef');
+
+                    if (!isNaN(qKilo) && qKilo >= 35 && qKilo <= 250) {
+                        const validGoal = ['lose', 'gain', 'maintain'].includes(qHedef) ? qHedef : 'lose';
+                        document.getElementById('weight').value = qKilo;
+                        document.getElementById('height').value = qBoy;
+                        document.getElementById('goal').value = validGoal;
+
+                        const goalLabel = validGoal === 'lose' ? 'Yağ Yakımı' : (validGoal === 'gain' ? 'Kas Yapma (Bulk)' : 'Form Koruma');
+                        document.title = `${qKilo} Kilo ${goalLabel} Kalori & Protein Hesabı | FitHesap`;
+                        const h1El = document.getElementById('mainPageHeading');
+                        if (h1El) {
+                            h1El.innerHTML = `${qKilo} Kilo <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">${goalLabel}</span> Kalori &amp; Protein Planı`;
+                        }
+                        calculateProgram(false);
+                        return true;
+                    }
+                } catch (e) {}
+                return false;
+            }
+
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
@@ -2203,53 +2400,8 @@
             initProTools();
             renderFoodSuggestions(state.targetProtein, 240, 65);
             renderWorkoutPlan();
-            loadSavedState();
-
-            // Hakkımızda, Gizlilik Politikası & İletişim Modalı
-            const LEGAL_DATA = {
-                hakkimizda: {
-                    title: 'Hakkımızda — FitHesap',
-                    html: `<p><strong class="text-emerald-400">FitHesap</strong>, sağlıklı yaşam, fitness ve spor beslenmesi alanında günlük kalori, makro dağılımı (protein, karbonhidrat, yağ), su ihtiyacı, vücut yağ oranı ve 1RM güç analizini saniyeler içinde hesaplayan ücretsiz ve üyeliksiz bir dijital spor asistanıdır.</p>
-                           <p class="text-slate-400 text-xs bg-slate-950 p-3 rounded-xl border border-slate-800">Not: FitHesap üzerindeki tüm hesaplamalar bilimsel literatürdeki (Mifflin-St Jeor, US Navy, Epley) standart formüllere dayanır ve genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez.</p>`
-                },
-                gizlilik: {
-                    title: 'Gizlilik Politikası & Çerez Bildirimi',
-                    html: `<p><strong class="text-white">1. Kişisel Veriler:</strong> FitHesap ziyaretçilerinden üyelik, ad-soyad veya kimlik bilgisi toplamaz. Girdiğiniz kilo, boy, yaş ve öğün verileri yalnızca kendi cihazınızın tarayıcı hafızasında (LocalStorage) saklanır, sunucularımıza gönderilmez.</p>
-                           <p><strong class="text-white">2. Google Analytics & AdSense Çerezleri:</strong> Sitemizin performansını ölçmek amacıyla Google Analytics ve içeriklerin ücretsiz sunulabilmesi amacıyla Google AdSense reklam çerezleri kullanılmaktadır. Kullanıcılar Google Reklam Ayarları üzerinden kişiselleştirilmiş reklam çerezlerini diledikleri zaman kapatabilirler.</p>`
-                },
-                iletisim: {
-                    title: 'Bize Ulaşın — İletişim',
-                    html: `<p>FitHesap araçlarıyla ilgili önerilerinizi, hata bildirimlerinizi veya iş birliği taleplerinizi bize doğrudan iletebilirsiniz:</p>
-                           <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-1.5 text-xs">
-                               <div><span class="text-slate-400">E-Posta:</span> <a href="mailto:iletisim.fithesap@gmail.com" class="text-emerald-400 font-bold hover:underline">iletisim.fithesap@gmail.com</a></div>
-                               <div><span class="text-slate-400">Web Sitesi:</span> <span class="text-cyan-400 font-bold">https://fithesap.vercel.app</span></div>
-                           </div>`
-                }
-            };
-
-            const legalModal = document.getElementById('legalModal');
-            const legalModalTitle = document.getElementById('legalModalTitle');
-            const legalModalBody = document.getElementById('legalModalBody');
-            const closeLegalModalBtn = document.getElementById('closeLegalModalBtn');
-
-            document.querySelectorAll('.legal-open-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const key = btn.getAttribute('data-legal');
-                    const info = LEGAL_DATA[key];
-                    if (!info) return;
-                    legalModalTitle.textContent = info.title;
-                    legalModalBody.innerHTML = info.html;
-                    legalModal.classList.remove('hidden');
-                });
-            });
-
-            if (closeLegalModalBtn) {
-                closeLegalModalBtn.addEventListener('click', () => legalModal.classList.add('hidden'));
-            }
-            if (legalModal) {
-                legalModal.addEventListener('click', (e) => {
-                    if (e.target === legalModal) legalModal.classList.add('hidden');
-                });
+            if (!applyUrlQueryParams()) {
+                loadSavedState();
             }
         });
     </script>
