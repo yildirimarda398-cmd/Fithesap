@@ -284,40 +284,6 @@
             </div>
         </header>
 
-        <!-- Canlı Kapışma Kartı (Sadece sağ üstteki Arkadaşınla Yarış'a basınca veya linkle gelince açılır) -->
-        <section id="duelBanner"
-            class="hidden max-w-4xl mx-auto mb-6 bg-gradient-to-r from-amber-500/15 via-slate-900/95 to-emerald-500/15 border border-amber-500/40 rounded-3xl p-4 sm:p-5 shadow-xl animate-fade-up">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2 mb-1">
-                        <span id="duelModeBadge"
-                            class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
-                            💪 30 SN ŞINAV YARIŞI
-                        </span>
-                        <span class="text-[11px] font-bold text-emerald-400">Canlı Skor Tablosu</span>
-                    </div>
-                    <h2 id="duelHeadline" class="text-base sm:text-lg font-extrabold text-white">
-                        Arkadaşına Meydan Oku!
-                    </h2>
-                    <p id="duelSubtext" class="text-xs text-slate-300 mt-0.5">
-                        Kendi skorunu gir veya kronometreyi aç, arkadaşını geçip güncel linki geri at!
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <div class="bg-slate-950/90 border border-slate-800 px-3 py-2 rounded-2xl text-xs font-extrabold">
-                        <span class="text-slate-400">Sen:</span> <span id="duelMyScoreText" class="text-emerald-400">0</span>
-                        <span class="text-slate-600 mx-1.5">vs</span>
-                        <span id="duelRivalNameLabel" class="text-slate-400">Rakip:</span> <span id="duelRivalScoreText" class="text-amber-300">0</span>
-                    </div>
-                    <button type="button" id="duelChallengeBackBtn"
-                        class="px-3.5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 cursor-pointer flex items-center gap-1.5">
-                        <span>⚔️</span>
-                        <span>Skor Gir / Cevap At</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
         <!-- SAYFA 1: MAKRO & KALORİ HESAPLAYICI -->
         <main id="page1View">
             <section class="text-center max-w-xl mx-auto mb-7">
@@ -1055,6 +1021,18 @@
                 <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
                     Yarış türünü seç, ister kronometreyle skor yap ister değerini yaz, linki arkadaşına gönder!
                 </p>
+            </div>
+
+            <!-- Rakip Durum Bilgisi (Sadece yarış linkiyle gelindiğinde modal içinde görünür) -->
+            <div id="modalRivalBox" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-2xl p-3 flex items-center justify-between text-xs">
+                <div>
+                    <span id="modalRivalHeadline" class="font-extrabold text-amber-300 block">Rakip Meydan Okudu!</span>
+                    <span class="text-[11px] text-slate-300">Skorunu girip güncel linki geri gönder.</span>
+                </div>
+                <div class="text-right font-extrabold">
+                    <span class="text-slate-400 block text-[10px]">RAKİP SKORU</span>
+                    <span id="modalRivalScoreText" class="text-amber-300">0</span>
+                </div>
             </div>
 
             <!-- 6 Yarış Kategorisi -->
@@ -2034,37 +2012,22 @@
             }
 
             function updateDuelUI() {
-                const banner = document.getElementById('duelBanner');
-                if (!banner) return;
                 const mode = state.duelMode || 'pushup';
-                const meta = DUEL_MODES[mode] || DUEL_MODES.pushup;
                 const myScore = getActiveDuelScore(mode);
+                const modalRivalBox = document.getElementById('modalRivalBox');
+                if (!modalRivalBox) return;
 
-                if (!state.duelRivalName && !state.duelBannerOpen) {
-                    banner.classList.add('hidden');
+                if (!state.duelRivalName) {
+                    modalRivalBox.classList.add('hidden');
                     return;
                 }
 
-                banner.classList.remove('hidden');
-                const badgeEl = document.getElementById('duelModeBadge');
-                if (badgeEl) badgeEl.textContent = meta.badge;
-
-                document.getElementById('duelMyScoreText').textContent = formatDuelScore(myScore, mode);
-                document.getElementById('duelRivalNameLabel').textContent = state.duelRivalName ? `${state.duelRivalName}:` : 'Rakip:';
-                document.getElementById('duelRivalScoreText').textContent = formatDuelScore(state.duelRivalScore || 0, mode);
-
-                if (state.duelRivalName) {
-                    const diff = Number((myScore - (state.duelRivalScore || 0)).toFixed(2));
-                    document.getElementById('duelHeadline').textContent = diff > 0
-                        ? `${state.duelRivalName} karşısında öndesin! 🔥`
-                        : `${state.duelRivalName} sana meydan okudu!`;
-                    document.getElementById('duelSubtext').textContent = diff > 0
-                        ? `Skorun önde! Güncel meydan okuma linkini geri gönder.`
-                        : `Rakibini geçmek için kendi skorunu gir ve linki geri at!`;
-                } else {
-                    document.getElementById('duelHeadline').textContent = `Meydan okuma hazır: ${formatDuelScore(myScore, mode)} — Arkadaşına gönder!`;
-                    document.getElementById('duelSubtext').textContent = `Kendi skorunu güncelle veya kronometreyi aç, arkadaşını geçip güncel linki geri at!`;
-                }
+                modalRivalBox.classList.remove('hidden');
+                const diff = Number((myScore - (state.duelRivalScore || 0)).toFixed(2));
+                document.getElementById('modalRivalHeadline').textContent = diff > 0
+                    ? `${state.duelRivalName} karşısında öndesin! 🔥`
+                    : `${state.duelRivalName} sana meydan okudu!`;
+                document.getElementById('modalRivalScoreText').textContent = formatDuelScore(state.duelRivalScore || 0, mode);
             }
 
             function initProTools() {
@@ -2293,8 +2256,6 @@
 
                 function openInviteModal() {
                     if (!inviteModal) return;
-                    state.duelBannerOpen = true;
-                    updateDuelUI();
                     if (inviteSenderNameInput) inviteSenderNameInput.value = state.duelSenderName || '';
                     if (modalCopyFeedback) modalCopyFeedback.classList.add('hidden');
                     syncDuelModalModeUI();
@@ -2316,7 +2277,6 @@
                 const topBtnMobile = document.getElementById('topInviteFriendBtn');
                 const topBtnDesktop = document.getElementById('topInviteFriendDesktopBtn');
                 const challengeResultBtn = document.getElementById('challengeFriendBtn');
-                const duelChallengeBackBtn = document.getElementById('duelChallengeBackBtn');
                 const closeInviteModalBtn = document.getElementById('closeInviteModalBtn');
                 const modalSendWhatsappBtn = document.getElementById('modalSendWhatsappBtn');
                 const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
@@ -2324,7 +2284,6 @@
                 if (topBtnMobile) topBtnMobile.addEventListener('click', openInviteModal);
                 if (topBtnDesktop) topBtnDesktop.addEventListener('click', openInviteModal);
                 if (challengeResultBtn) challengeResultBtn.addEventListener('click', openInviteModal);
-                if (duelChallengeBackBtn) duelChallengeBackBtn.addEventListener('click', openInviteModal);
                 if (closeInviteModalBtn) {
                     closeInviteModalBtn.addEventListener('click', () => {
                         stopDuelTimer();
@@ -2413,6 +2372,10 @@
             applyUrlParams();
             initProTools();
             switchPage(state.activePage || 1);
+            if (state.duelRivalName) {
+                const inviteModal = document.getElementById('inviteModal');
+                if (inviteModal) inviteModal.classList.remove('hidden');
+            }
         })();
     </script>
 </body>
