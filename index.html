@@ -89,13 +89,6 @@
             border-color: #10b981;
             color: #ffffff;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
@@ -384,7 +377,7 @@
                     <p class="text-xs text-slate-400">Yediklerini ekle, kalan makronu ve suyunu takip et.</p>
                 </div>
                 <button type="button" id="resetTrackerBtn" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 hover:text-rose-400">
-                    Sıfırla
+                    Tümünü Sıfırla
                 </button>
             </div>
 
@@ -418,18 +411,23 @@
                 <div class="glass-card rounded-2xl p-4 space-y-2">
                     <div class="flex justify-between text-xs font-bold">
                         <span class="text-slate-400 uppercase">Protein Durumu</span>
-                        <span id="proProgressText" class="text-sky-400">0 / 143 gr</span>
+                        <span id="proProgressText" class="text-sky-400">0 / 152 gr</span>
                     </div>
                     <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
                         <div id="proProgressBar" class="h-full bg-sky-400 transition-all" style="width: 0%"></div>
                     </div>
-                    <div id="proRemainingText" class="text-[11px] text-slate-400">Hedefe 143 gr protein kaldı</div>
+                    <div id="proRemainingText" class="text-[11px] text-slate-400">Hedefe 152 gr protein kaldı</div>
                 </div>
 
                 <div class="glass-card rounded-2xl p-4 space-y-3">
-                    <div class="flex justify-between text-xs font-bold">
+                    <div class="flex items-center justify-between text-xs font-bold">
                         <span class="text-slate-400 uppercase">Su Tüketimi</span>
-                        <span id="waterProgressText" class="text-cyan-400">0.0 / 3.0 L</span>
+                        <div class="flex items-center gap-2.5">
+                            <span id="waterProgressText" class="text-cyan-400">0.0 / 3.1 L</span>
+                            <button type="button" id="resetWaterBtn" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 underline underline-offset-2 transition-colors">
+                                Sıfırla
+                            </button>
+                        </div>
                     </div>
                     <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
                         <div id="waterProgressBar" class="h-full bg-cyan-400 transition-all" style="width: 0%"></div>
@@ -441,7 +439,7 @@
                 </div>
             </div>
 
-            <!-- 3. Besin Kalori & Protein Bulucu (Sadece Yazınca Gösterir) -->
+            <!-- 3. Besin Kalori & Protein Bulucu -->
             <div class="glass-card rounded-3xl p-4 space-y-3">
                 <div>
                     <h3 class="font-display font-extrabold text-sm text-white flex items-center gap-1.5">
@@ -522,26 +520,34 @@
                     <a href="?kilo=65&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">65 kg Yağ Yakımı →</a>
                     <a href="?kilo=65&hedef=gain" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">65 kg Kas Yapımı →</a>
                     <a href="?kilo=70&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">70 kg Yağ Yakımı →</a>
-                    <a href="?kilo=75&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-500/50 text-xs font-bold text-emerald-300 transition-all">75 kg Yağ Yakımı →</a>
+                    <a href="?kilo=75&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-emerald-300 transition-all">75 kg Yağ Yakımı →</a>
                     <a href="?kilo=80&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">80 kg Yağ Yakımı →</a>
                     <a href="?kilo=85&hedef=lose" class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">85 kg Yağ Yakımı →</a>
                 </div>
             </div>
 
             <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <h3 class="font-display font-extrabold text-base text-emerald-400">Sık Sorulan Spor & Beslenme Soruları</h3>
+                <h3 class="font-display font-extrabold text-base text-emerald-400">Spor Beslenmesi & Antrenman Temelleri</h3>
                 <div class="space-y-2.5">
                     <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
                         <div class="font-bold text-white">Günde kaç gram protein almalıyım?</div>
-                        <p class="text-slate-400 text-xs mt-1">Aktif spor yapan bireylerde kas kütlesini korumak ve geliştirmek için kilo başına 1.6g – 2.2g protein önerilir.</p>
+                        <p class="text-slate-400 text-xs mt-1">Düzenli direnç antrenmanı yapan kişilerde kas onarımı ve gelişimi için kilo başına 1.6g – 2.2g protein alımı bilimsel olarak desteklenen ideal aralıktır. Günlük protein ihtiyacını tavuk, yumurta, balık, yoğurt, baklagiller ve süt ürünlerine yaymak emilim ve tokluk açısından fayda sağlar.</p>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
                         <div class="font-bold text-white">Yağ yakımı için kaç kalori açığı bırakılmalı?</div>
-                        <p class="text-slate-400 text-xs mt-1">Günlük harcamanın 350–500 kcal altında beslenmek, kas kaybını önleyerek haftada ortalama 0.4–0.5 kg sağlıklı yağ yakımı sağlar.</p>
+                        <p class="text-slate-400 text-xs mt-1">Günlük toplam enerji harcamasının (TDEE) 350–500 kcal altında beslenmek, antrenman performansını ve kas kütlesini koruyarak istikrarlı yağ kaybı sağlar. Çok sert kalori kısıtlamaları enerji düşüklüğüne ve uzun vadede diyeti sürdürmekte zorlanmaya yol açabilir.</p>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
                         <div class="font-bold text-white">Kreatin ne zaman ve kaç gram kullanılmalı?</div>
-                        <p class="text-slate-400 text-xs mt-1">Günde 3–5 gram (kilo × 0.05g) kreatin monohidrat, günün herhangi bir saatinde bol su ile düzenli alınabilir.</p>
+                        <p class="text-slate-400 text-xs mt-1">Günde 3–5 gram kreatin monohidratın yükleme yapmadan, her gün düzenli ve yeterli su ile kullanılması kas depolarını zamanla dengeli şekilde doldurur. Yüksek yoğunluklu kısa süreli eforlarda güç ve tekrar kapasitesini destekler.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
+                        <div class="font-bold text-white">Antrenman sıklığı ve progresif yüklenme nasıl olmalı?</div>
+                        <p class="text-slate-400 text-xs mt-1">Her kas grubunu haftada en az 2 kez çalıştırmak ve zamanla ağırlığı, tekrarı veya form kalitesini kademeli artırmak gelişimin temel taşıdır. Uyku kalitesi ve dinlenme günleri de kas gelişimi kadar kritik rol oynar.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
+                        <div class="font-bold text-white">Su tüketimi ve günlük adım hedefi neden önemlidir?</div>
+                        <p class="text-slate-400 text-xs mt-1">Yeterli su tüketimi metabolik süreçleri, eklem sağlığını ve antrenman verimliliğini destekler; günlük adım sayısı ise toplam enerji harcamasını yormadan artırmanın en sürdürülebilir yollarından biridir.</p>
                     </div>
                 </div>
             </div>
@@ -582,7 +588,6 @@
                 <p class="text-xs text-slate-400 mt-0.5">Kategoriyi seç, skorunu gir ve linki arkadaşına gönder!</p>
             </div>
 
-            <!-- Rakip Karşılaştırma Kutusu (Sadece linkle gelindiyse görünür) -->
             <div id="modalRivalBox" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex items-center justify-between gap-2">
                 <div>
                     <div id="modalRivalStatus" class="font-display font-extrabold text-xs text-amber-300">Rakibin meydan okudu!</div>
@@ -594,7 +599,6 @@
                 </div>
             </div>
 
-            <!-- 6 Kategori Seçici -->
             <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-duel-cat="pushup" class="duel-cat-btn py-2.5 px-2 rounded-xl border border-emerald-500 bg-emerald-500/15 text-white font-bold text-[11px] flex flex-col items-center gap-1">
                     <span>💪</span><span>30sn Şınav</span>
@@ -616,7 +620,6 @@
                 </button>
             </div>
 
-            <!-- Canlı Kronometre (Şınav & Plank için) -->
             <div id="duelTimerBox" class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
                 <div>
                     <div id="duelTimerLabel" class="text-[11px] font-bold text-emerald-400">⏱️ 30 Saniye Şınav Sayacı</div>
@@ -628,7 +631,6 @@
                 </div>
             </div>
 
-            <!-- İsim ve Skor Girişi -->
             <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
                     <label class="block text-[10px] font-bold uppercase text-slate-400">Senin Adın</label>
@@ -683,7 +685,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // === GENEL DURUM ===
             const state = {
                 gender: 'male',
                 age: 20,
@@ -751,7 +752,6 @@
             let duelTimerSeconds = 30;
             let duelTimerRunning = false;
 
-            // === SAYFA GEÇİŞLERİ ===
             function switchPage(pageNum) {
                 document.querySelectorAll('.nav-pill').forEach(btn => {
                     btn.classList.toggle('active', Number(btn.dataset.page) === pageNum);
@@ -782,7 +782,6 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // === MAKRO HESAPLAMA ===
             function calculateAll() {
                 state.age = Math.max(14, Math.min(85, parseFloat(document.getElementById('ageInput').value) || 20));
                 state.height = Math.max(130, Math.min(225, parseFloat(document.getElementById('heightInput').value) || 175));
@@ -895,7 +894,6 @@
                 calculateAll();
             });
 
-            // Hedef Kilo & Tahmini Tarih
             document.getElementById('calcGoalDateBtn').addEventListener('click', () => {
                 const targetW = parseFloat(document.getElementById('goalWeightInput').value);
                 const box = document.getElementById('goalDateResult');
@@ -914,7 +912,6 @@
                 box.innerHTML = `<strong>${targetW} kg</strong> hedefine düzenli planla ortalama <strong class="text-emerald-400">${weeks} hafta</strong> içinde (tahmini <strong>${dateStr}</strong>) ulaşabilirsin.`;
             });
 
-            // === ANTRENMAN PROGRAMI ===
             function renderWorkouts() {
                 const container = document.getElementById('workoutPlanContainer');
                 const list = WORKOUT_PLANS[state.split] || WORKOUT_PLANS.ppl;
@@ -955,7 +952,6 @@
                 });
             });
 
-            // Set Arası Dinlenme Sayacı
             let restSeconds = 90;
             let restInterval = null;
             function updateRestDisplay() {
@@ -993,7 +989,6 @@
                 }
             });
 
-            // === GÜNLÜK ÖĞÜN & SU TAKİBİ ===
             function updateTrackerUI() {
                 const calPct = Math.min(100, Math.round((state.consumedCal / state.targetCalories) * 100));
                 const proPct = Math.min(100, Math.round((state.consumedPro / state.protein) * 100));
@@ -1055,6 +1050,11 @@
                 });
             });
 
+            document.getElementById('resetWaterBtn').addEventListener('click', () => {
+                state.consumedWater = 0;
+                updateTrackerUI();
+            });
+
             document.getElementById('resetTrackerBtn').addEventListener('click', () => {
                 state.consumedCal = 0;
                 state.consumedPro = 0;
@@ -1063,7 +1063,6 @@
                 updateTrackerUI();
             });
 
-            // Besin Arama (Yalnızca kullanıcı metin girdiğinde sonuç gösterir)
             function renderFoodSearch() {
                 const q = document.getElementById('foodSearchInput').value.trim().toLowerCase();
                 const grams = Math.max(10, parseFloat(document.getElementById('foodGramInput').value) || 100);
@@ -1110,7 +1109,6 @@
             document.getElementById('foodSearchInput').addEventListener('input', renderFoodSearch);
             document.getElementById('foodGramInput').addEventListener('input', renderFoodSearch);
 
-            // === EK HESAPLAYICILAR ===
             document.getElementById('calcRmBtn').addEventListener('click', () => {
                 const w = parseFloat(document.getElementById('rmWeightInput').value) || 0;
                 const r = parseFloat(document.getElementById('rmRepsInput').value) || 1;
@@ -1136,7 +1134,6 @@
                 document.getElementById('cardioResultBox').innerHTML = `Yakılan Enerji: <span class="text-amber-400">~${kcal} kcal</span>`;
             });
 
-            // === ARKADAŞINLA YARIŞ SİSTEMİ ===
             function selectDuelCategory(catKey) {
                 currentDuelCat = DUEL_CATEGORIES[catKey] ? catKey : 'pushup';
                 const cfg = DUEL_CATEGORIES[currentDuelCat];
@@ -1275,7 +1272,6 @@
                 document.getElementById('inviteModal').classList.add('hidden');
             });
 
-            // === STORY KARTI ===
             function drawStoryCard() {
                 const canvas = document.getElementById('storyCanvas');
                 const ctx = canvas.getContext('2d');
@@ -1339,32 +1335,30 @@
                 a.click();
             });
 
-            // === HAKKIMIZDA / GİZLİLİK / İLETİŞİM PENCERESİ ===
             const LEGAL_CONTENT = {
                 about: {
                     title: 'Hakkımızda — FitHesap',
                     html: `
                         <p><strong>FitHesap</strong>, spora yeni başlayanlardan deneyimli sporculara kadar herkesin günlük kalori, makro (protein, karbonhidrat, yağ), su ihtiyacı ve antrenman planını hiçbir üyelik veya ücret gerektirmeden saniyeler içinde hesaplayabilmesi için geliştirilmiş ücretsiz bir dijital spor aracıdır.</p>
-                        <p>Hesaplamalarımızda uluslararası kabul görmüş <strong>Mifflin-St Jeor</strong> bazal metabolizma denklemi ve güncel spor beslenmesi referans değerleri temel alınır. Amacımız karmaşık tablolar yerine herkesin telefonundan tek tıkla uygulayabileceği pratik, hızlı ve anlaşılır planlar sunmaktır.</p>
+                        <p>Hesaplamalarımızda uluslararası kabul görmüş <strong>Mifflin-St Jeor</strong> bazal metabolizma denklemi ve güncel spor beslenmesi referans değerleri temel alınır.</p>
                     `
                 },
                 privacy: {
                     title: 'Gizlilik Politikası',
                     html: `
                         <p><strong>1. Veri Saklama:</strong> FitHesap üzerinde girdiğiniz yaş, boy, kilo, öğün ve antrenman takip verileri sunucularımıza kaydedilmez; yalnızca kendi cihazınızın tarayıcı hafızasında saklanır.</p>
-                        <p><strong>2. Çerezler ve Analitik:</strong> Sitemizde ziyaretçi deneyimini iyileştirmek ve trafik istatistiklerini anonim olarak ölçmek amacıyla Google Analytics ve reklam hizmetleri kullanılabilir. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman yönetebilirsiniz.</p>
-                        <p><strong>3. Sorumluluk Reddi:</strong> Sitedeki tüm hesaplamalar genel bilgilendirme amaçlıdır; herhangi bir sağlık sorununuz varsa uzman bir hekim veya diyetisyene danışmanız önerilir.</p>
+                        <p><strong>2. Çerezler ve Reklamlar:</strong> Sitemizde ziyaretçi deneyimini iyileştirmek ve trafik istatistiklerini ölçmek amacıyla analitik ve reklam hizmetleri (Google AdSense / çerezler) kullanılabilir.</p>
+                        <p><strong>3. Sorumluluk Reddi:</strong> Sitedeki tüm hesaplamalar genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez.</p>
                     `
                 },
                 contact: {
                     title: 'İletişim',
                     html: `
-                        <p>FitHesap ile ilgili görüş, öneri, hata bildirimi veya iş birliği talepleriniz için bize doğrudan ulaşabilirsiniz:</p>
+                        <p>FitHesap ile ilgili görüş, öneri, hata bildirimi veya iş birliği talepleriniz için bize ulaşabilirsiniz:</p>
                         <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1.5">
                             <p><strong class="text-emerald-400">E-posta:</strong> iletisim.fithesap@gmail.com</p>
                             <p><strong class="text-emerald-400">Web:</strong> https://fithesap.vercel.app</p>
                         </div>
-                        <p class="text-slate-400 text-xs">Mesajlarınıza en kısa sürede dönüş sağlanmaktadır.</p>
                     `
                 }
             };
@@ -1391,7 +1385,6 @@
                 document.getElementById('legalModal').classList.add('hidden');
             });
 
-            // === HAZIR KİLO LİNKLERİ & URL PARAMETRELERİ ===
             function loadPresetPlan(kilo, hedef, boy, yas, cinsiyet) {
                 if (kilo) document.getElementById('weightInput').value = kilo;
                 if (boy) document.getElementById('heightInput').value = boy;
@@ -1443,7 +1436,6 @@
                 }
             }
 
-            // İlk kurulum
             calculateAll();
             renderWorkouts();
             selectDuelCategory('pushup');
