@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fithesap-static-v3';
+const CACHE_NAME = 'fithesap-static-v4';
 const STATIC_ASSETS = ['/manifest.json', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
