@@ -1,179 +1,190 @@
 <!DOCTYPE html>
+
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitHesap — Vücut Yağ Oranı, İdeal Kilo &amp; 1RM Güç Hesaplama</title>
-    <meta name="description" content="Ücretsiz vücut yağ oranı hesaplama, ideal kilo ve BMI hesaplayıcı, 1RM maksimum ağırlık güç hesaplama araçları.">
-    <meta name="keywords" content="vücut yağ oranı hesaplama, ideal kilo hesaplama, bmi hesaplama, 1rm hesaplama, maksimum ağırlık hesaplama, fithesap">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vücut Yağ Oranı, BMI ve 1RM Hesaplama | FitHesap</title>
+<meta content="Ücretsiz vücut yağ oranı hesaplama, ideal kilo ve BMI hesaplayıcı, 1RM maksimum ağırlık güç hesaplama araçları." name="description"/>
+<meta content="vücut yağ oranı hesaplama, ideal kilo hesaplama, bmi hesaplama, 1rm hesaplama, maksimum ağırlık hesaplama, fithesap" name="keywords"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #09090b;
             color: #f4f4f5;
         }
     </style>
-</head>
+<link href="https://fithesap.vercel.app/araclar.html" rel="canonical"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/icons/icon-192.png" rel="apple-touch-icon"/>
+<meta content="FitHesap Araçları | Vücut Yağ Oranı, BMI ve 1RM" property="og:title"/>
+<meta content="US Navy vücut yağ oranı, BMI ve ideal kilo aralığı ile Epley 1RM tahmini hesaplayıcıları." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://fithesap.vercel.app/araclar.html" property="og:url"/>
+<meta content="https://fithesap.vercel.app/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="FitHesap ücretsiz fitness hesaplama araçları" property="og:image:alt"/>
+<!-- AdSense site code: verify this publisher ID matches the AdSense account before requesting review. -->
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4025339495685363"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fithesap.vercel.app/#organization","name":"FitHesap","url":"https://fithesap.vercel.app/","email":"iletisim.fithesap@gmail.com","logo":{"@type":"ImageObject","url":"https://fithesap.vercel.app/favicon.svg"}},{"@type":"WebSite","@id":"https://fithesap.vercel.app/#website","name":"FitHesap","url":"https://fithesap.vercel.app/","inLanguage":"tr-TR","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},{"@type":"WebPage","name":"FitHesap Hesaplama Araçları","url":"https://fithesap.vercel.app/araclar.html","inLanguage":"tr-TR","isPartOf":{"@id":"https://fithesap.vercel.app/#website"},"publisher":{"@id":"https://fithesap.vercel.app/#organization"}},{"@type":"BreadcrumbList","@id":"https://fithesap.vercel.app/araclar.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://fithesap.vercel.app/"},{"@type":"ListItem","position":2,"name":"Hesaplama Araçları","item":"https://fithesap.vercel.app/araclar.html"}]},{"@type":"FAQPage","@id":"https://fithesap.vercel.app/araclar.html#faq","mainEntity":[{"@type":"Question","name":"US Navy yöntemiyle vücut yağ oranı nasıl tahmin edilir?","acceptedAnswer":{"@type":"Answer","text":"US Navy yöntemi boy ve belirli vücut çevresi ölçülerini kullanarak yaklaşık bir vücut yağ oranı tahmini üretir. Ölçüm noktası ve mezura uygulaması sonucu etkileyebilir."}},{"@type":"Question","name":"BMI tek başına sağlık durumunu gösterir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. BMI ağırlık ve boydan hesaplanan genel bir tarama ölçüsüdür; kas kütlesini veya yağın vücuttaki dağılımını doğrudan ölçmez."}},{"@type":"Question","name":"1RM hesaplayıcısı neyi gösterir?","acceptedAnswer":{"@type":"Answer","text":"1RM hesaplayıcısı girilen ağırlık ve tekrar sayısından bir tekrar maksimumunu tahmin eder. Bu değer gerçek maksimum kaldırış değil, formüle dayalı yaklaşık bir sonuçtur."}},{"@type":"Question","name":"Hesaplama sonuçları nasıl kullanılmalı?","acceptedAnswer":{"@type":"Answer","text":"Sonuçları yaklaşık referans olarak değerlendirin. Özellikle sağlık sorunu, sakatlık veya egzersiz sırasında ağrı varsa uzman görüşü alın ve güvenli çalışma ağırlıkları seçin."}}]}]}</script><meta content="index, follow" name="robots"/><meta content="summary_large_image" name="twitter:card"/><meta content="FitHesap Araçları | Vücut Yağ Oranı, BMI ve 1RM" name="twitter:title"/><meta content="Vücut yağ oranı, BMI, ideal kilo ve 1RM için ücretsiz fitness hesaplayıcıları." name="twitter:description"/><meta content="https://fithesap.vercel.app/og-image.png" name="twitter:image"/></head>
 <body class="min-h-screen antialiased p-4 sm:p-8 space-y-6">
-
-    <!-- Üst Navigasyon Barı -->
-    <nav class="max-w-4xl mx-auto flex items-center justify-between bg-zinc-900/90 border border-zinc-800 rounded-2xl px-5 py-3.5 shadow-lg">
-        <a href="/" class="flex items-center gap-2 text-white font-black text-base tracking-tight">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span>FİTHESAP</span>
-        </a>
-        <a href="/" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition-all">
+<!-- Üst Navigasyon Barı -->
+<nav class="max-w-4xl mx-auto flex items-center justify-between bg-zinc-900/90 border border-zinc-800 rounded-2xl px-5 py-3.5 shadow-lg">
+<a class="flex items-center gap-2 text-white font-black text-base tracking-tight" href="/">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+<span>FİTHESAP</span>
+</a>
+<a class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition-all" href="/">
             ← Kalori &amp; Protein Hesapla
         </a>
-    </nav>
-
-    <!-- 3 YENİ İNTERAKTİF ARAÇ BLOĞU -->
-    <section id="fithesap-ekstra-araclar" class="max-w-4xl mx-auto space-y-6 bg-zinc-900/85 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-zinc-100">
-
-        <div class="space-y-2 border-b border-zinc-800 pb-5">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+</nav><nav aria-label="İçerik yolu" class="max-w-4xl mx-auto text-xs text-slate-400 flex items-center gap-2 px-1 py-1"><a class="hover:text-emerald-400" href="/">Ana Sayfa</a><span aria-hidden="true">/</span><span aria-current="page" class="text-slate-200 font-semibold">Hesaplama Araçları</span></nav>
+<!-- 3 YENİ İNTERAKTİF ARAÇ BLOĞU -->
+<section class="max-w-4xl mx-auto space-y-6 bg-zinc-900/85 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-zinc-100" id="fithesap-ekstra-araclar">
+<div class="space-y-2 border-b border-zinc-800 pb-5">
+<span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
                 FitHesap Pro Araç Seti • Ücretsiz
             </span>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
                 Vücut Yağ Oranı, İdeal Kilo ve 1RM Maksimum Güç Hesaplama
             </h1>
-            <p class="text-xs sm:text-sm text-zinc-400">
+<p class="text-xs sm:text-sm text-zinc-400">
                 Kalori ve protein hesabının yanında vücut yağ yüzdesini, ideal kilonu ve salondaki maksimum kaldırma kapasiteni (1RM) saniyeler içinde hesapla.
             </p>
-        </div>
-
-        <!-- 3 İnteraktif Mini Hesaplayıcı Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-            <!-- 1. VÜCUT YAĞ ORANI HESAPLAMA (US NAVY FORMÜLÜ) -->
-            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-sm font-black text-emerald-400 uppercase tracking-wide">📏 Vücut Yağ Oranı</h2>
-                        <span class="text-[10px] font-bold text-zinc-500">US Navy</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label for="bfGender" class="block text-[11px] font-bold text-zinc-400 mb-1">Cinsiyet</label>
-                            <select id="bfGender" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none">
-                                <option value="male">Erkek</option>
-                                <option value="female">Kadın</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="bfHeight" class="block text-[11px] font-bold text-zinc-400 mb-1">Boy (cm)</label>
-                            <input id="bfHeight" type="number" value="178" min="130" max="230" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label for="bfWaist" class="block text-[11px] font-bold text-zinc-400 mb-1">Bel Çevresi (cm)</label>
-                            <input id="bfWaist" type="number" value="84" min="45" max="180" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="bfNeck" class="block text-[11px] font-bold text-zinc-400 mb-1">Boyun (cm)</label>
-                            <input id="bfNeck" type="number" value="38" min="25" max="65" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div id="bfHipWrap" class="hidden">
-                        <label for="bfHip" class="block text-[11px] font-bold text-zinc-400 mb-1">Kalça Çevresi (cm - Kadın)</label>
-                        <input id="bfHip" type="number" value="96" min="55" max="180" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-                    <div class="flex items-baseline justify-between">
-                        <span class="text-xs text-zinc-400 font-semibold">Tahmini Yağ Oranı:</span>
-                        <span id="bfResultVal" class="text-xl font-black text-emerald-400">%15.4</span>
-                    </div>
-                    <div id="bfCategoryVal" class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center">
+</div>
+<!-- 3 İnteraktif Mini Hesaplayıcı Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+<!-- 1. VÜCUT YAĞ ORANI HESAPLAMA (US NAVY FORMÜLÜ) -->
+<div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-black text-emerald-400 uppercase tracking-wide">📏 Vücut Yağ Oranı</h2>
+<span class="text-[10px] font-bold text-zinc-500">US Navy</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="bfGender">Cinsiyet</label>
+<select class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" id="bfGender">
+<option value="male">Erkek</option>
+<option value="female">Kadın</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="bfHeight">Boy (cm)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" id="bfHeight" max="230" min="130" type="number" value="178"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="bfWaist">Bel Çevresi (cm)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" id="bfWaist" max="180" min="45" type="number" value="84"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="bfNeck">Boyun (cm)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" id="bfNeck" max="65" min="25" type="number" value="38"/>
+</div>
+</div>
+<div class="hidden" id="bfHipWrap">
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="bfHip">Kalça Çevresi (cm - Kadın)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" id="bfHip" max="180" min="55" type="number" value="96"/>
+</div>
+</div>
+<div class="pt-2 border-t border-zinc-800/80 space-y-2">
+<div class="flex items-baseline justify-between">
+<span class="text-xs text-zinc-400 font-semibold">Tahmini Yağ Oranı:</span>
+<span class="text-xl font-black text-emerald-400" id="bfResultVal">%15.4</span>
+</div>
+<div class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center" id="bfCategoryVal">
                         Atletik / Fit Seviye
                     </div>
-                </div>
-            </div>
-
-            <!-- 2. İDEAL KİLO & BMI HESAPLAMA -->
-            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-sm font-black text-amber-400 uppercase tracking-wide">⚖️ İdeal Kilo &amp; BMI</h2>
-                        <span class="text-[10px] font-bold text-zinc-500">Sağlık Aralığı</span>
-                    </div>
-
-                    <div>
-                        <label for="ikHeight" class="block text-[11px] font-bold text-zinc-400 mb-1">Boy (cm)</label>
-                        <input id="ikHeight" type="number" value="178" min="130" max="230" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-amber-400 focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label for="ikWeight" class="block text-[11px] font-bold text-zinc-400 mb-1">Mevcut Kilo (kg)</label>
-                        <input id="ikWeight" type="number" value="80" min="35" max="250" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-amber-400 focus:outline-none">
-                    </div>
-
-                    <div class="bg-zinc-900/80 border border-zinc-800/80 rounded-xl p-2.5 text-[11px] text-zinc-400">
+</div>
+</div>
+<!-- 2. İDEAL KİLO & BMI HESAPLAMA -->
+<div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-black text-amber-400 uppercase tracking-wide">⚖️ İdeal Kilo &amp; BMI</h2>
+<span class="text-[10px] font-bold text-zinc-500">Sağlık Aralığı</span>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="ikHeight">Boy (cm)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-amber-400 focus:outline-none" id="ikHeight" max="230" min="130" type="number" value="178"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="ikWeight">Mevcut Kilo (kg)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-amber-400 focus:outline-none" id="ikWeight" max="250" min="35" type="number" value="80"/>
+</div>
+<div class="bg-zinc-900/80 border border-zinc-800/80 rounded-xl p-2.5 text-[11px] text-zinc-400">
                         Sporcularda kas kütlesi yüksek olduğu için ideal aralık üst banda yakın olabilir.
                     </div>
-                </div>
-
-                <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-                    <div class="flex items-baseline justify-between">
-                        <span class="text-xs text-zinc-400 font-semibold">İdeal Kilo Aralığı:</span>
-                        <span id="ikRangeVal" class="text-base font-black text-amber-400">63 – 78 kg</span>
-                    </div>
-                    <div id="ikBmiVal" class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center">
+</div>
+<div class="pt-2 border-t border-zinc-800/80 space-y-2">
+<div class="flex items-baseline justify-between">
+<span class="text-xs text-zinc-400 font-semibold">İdeal Kilo Aralığı:</span>
+<span class="text-base font-black text-amber-400" id="ikRangeVal">63 – 78 kg</span>
+</div>
+<div class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center" id="ikBmiVal">
                         BMI: 25.2 • Atletik / Hafif Üst Sınır
                     </div>
-                </div>
-            </div>
-
-            <!-- 3. 1RM (1 TEKRAR MAKSİMUM) GÜÇ HESAPLAMA -->
-            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-sm font-black text-cyan-400 uppercase tracking-wide">🏋️‍♂️ 1RM Maksimum Güç</h2>
-                        <span class="text-[10px] font-bold text-zinc-500">Epley Formülü</span>
-                    </div>
-
-                    <div>
-                        <label for="rmWeight" class="block text-[11px] font-bold text-zinc-400 mb-1">Kaldırdığın Ağırlık (kg)</label>
-                        <input id="rmWeight" type="number" value="80" min="5" max="500" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label for="rmReps" class="block text-[11px] font-bold text-zinc-400 mb-1">Yapılan Tekrar Sayısı</label>
-                        <input id="rmReps" type="number" value="8" min="1" max="30" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none">
-                    </div>
-
-                    <div class="bg-zinc-900/80 border border-zinc-800/80 rounded-xl p-2.5 text-[11px] text-zinc-400">
+</div>
+</div>
+<!-- 3. 1RM (1 TEKRAR MAKSİMUM) GÜÇ HESAPLAMA -->
+<div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-black text-cyan-400 uppercase tracking-wide">🏋️‍♂️ 1RM Maksimum Güç</h2>
+<span class="text-[10px] font-bold text-zinc-500">Epley Formülü</span>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="rmWeight">Kaldırdığın Ağırlık (kg)</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none" id="rmWeight" max="500" min="5" type="number" value="80"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="rmReps">Yapılan Tekrar Sayısı</label>
+<input class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none" id="rmReps" max="30" min="1" type="number" value="8"/>
+</div>
+<div class="bg-zinc-900/80 border border-zinc-800/80 rounded-xl p-2.5 text-[11px] text-zinc-400">
                         Bench Press, Squat veya Deadlift için tek tekrarda basabileceğin maksimum ağırlık.
                     </div>
-                </div>
-
-                <div class="pt-2 border-t border-zinc-800/80 space-y-2">
-                    <div class="flex items-baseline justify-between">
-                        <span class="text-xs text-zinc-400 font-semibold">Tahmini 1RM Rekorun:</span>
-                        <span id="rmResultVal" class="text-xl font-black text-cyan-400">101.3 kg</span>
-                    </div>
-                    <div id="rmWorkVal" class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center">
+</div>
+<div class="pt-2 border-t border-zinc-800/80 space-y-2">
+<div class="flex items-baseline justify-between">
+<span class="text-xs text-zinc-400 font-semibold">Tahmini 1RM Rekorun:</span>
+<span class="text-xl font-black text-cyan-400" id="rmResultVal">101.3 kg</span>
+</div>
+<div class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-xl text-center" id="rmWorkVal">
                         Hipertrofi Çalışma Seti (%75): ~76 kg
                     </div>
-                </div>
-            </div>
-
-        </div>
-
-        <footer class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-            <span>© 2026 FitHesap • Ücretsiz Fitness &amp; Makro Araçları</span>
-            <a href="/" class="text-emerald-400 font-bold hover:underline">Ana Sayfaya Dön (Kalori &amp; Program)</a>
-        </footer>
-    </section>
-
-    <script>
+</div>
+</div>
+</div>
+<section class="max-w-4xl mx-auto bg-zinc-900/85 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-4">
+<h2 class="text-xl font-black text-white">Hesaplama sonuçları nasıl yorumlanmalı?</h2>
+<p class="text-sm leading-7 text-zinc-300">Bu sayfadaki araçlar vücut ölçüleri ve antrenman performansı hakkında yaklaşık bir fikir verir. Tek bir sayı, sağlık durumunu veya fiziksel uygunluğu tek başına tanımlamaz. Ölçümleri mümkün olduğunca aynı koşullarda tekrarlamak ve zaman içindeki eğilime bakmak, tek bir sonuca odaklanmaktan daha anlamlıdır.</p>
+<ol class="list-decimal pl-6 space-y-2 text-sm leading-7 text-zinc-300">
+<li>İhtiyacına uygun hesaplayıcıyı seç.</li>
+<li>İstenen vücut ölçülerini veya antrenman değerlerini gir.</li>
+<li>Hesaplamayı çalıştır ve sonucu yaklaşık değer olarak yorumla.</li>
+<li>Değişimi takip edeceksen ölçümleri benzer koşullarda tekrarla.</li>
+</ol>
+<h3 class="font-bold text-emerald-300">US Navy vücut yağ oranı tahmini</h3>
+<p class="text-sm leading-7 text-zinc-300">US Navy çevre ölçümü yaklaşımı; boy, bel ve boyun çevresini, kadınlarda ayrıca kalça çevresini kullanır. Mezurayı cildi sıkıştırmadan, yatay tutarak ve normal nefes verişten sonra ölçüm almak tutarlılığı artırır. Ölçüm noktalarının yanlış seçilmesi sonucu belirgin biçimde değiştirebilir. Bu yöntem laboratuvar ölçümü değildir; hidrasyon, vücut yapısı ve ölçüm tekniği nedeniyle hata payı bulunur.</p>
+<h3 class="font-bold text-amber-300">BMI ve ideal kilo aralığı</h3>
+<p class="text-sm leading-7 text-zinc-300">BMI, kilogram cinsinden ağırlığın metre cinsinden boyun karesine bölünmesiyle hesaplanır. Yetişkinlerde genel tarama amacıyla kullanılır; kas kütlesi yüksek sporcularda yağ oranını olduğundan yüksek gösterebilir. Çocuklar ve ergenler için yetişkin BMI sınıfları kullanılmamalıdır. Buradaki ideal kilo bandı, BMI aralığından türetilmiş yaklaşık bir referanstır; kişisel hedef veya tıbbi öneri değildir.</p>
+<h3 class="font-bold text-cyan-300">1RM tahmini</h3>
+<p class="text-sm leading-7 text-zinc-300">Epley yaklaşımı, birden fazla tekrar yapılabilen ağırlıktan tek tekrar maksimumunu tahmin eder. Tekrar sayısı yükseldikçe tahminin hata payı artabilir. Özellikle yeni başlayanların gerçek maksimum denemesi yapması gerekmez; teknik, güvenlik ve kontrollü yük artışı önceliklidir.</p>
+<h3 class="font-bold text-white">Ne zaman uzmana danışılmalı?</h3>
+<p class="text-sm leading-7 text-zinc-300">Kronik hastalık, hamilelik, yeme bozukluğu öyküsü, sakatlık veya düzenli ilaç kullanımı gibi durumlarda kilo, beslenme ve egzersiz hedefleri sağlık uzmanıyla belirlenmelidir. Bu araçlar teşhis, tedavi veya profesyonel antrenör değerlendirmesi sunmaz.</p>
+<p class="text-xs text-zinc-500">Ana araçlara dönmek için <a class="text-emerald-400 underline" href="/">FitHesap ana sayfasını</a> ziyaret edebilirsin.</p>
+</section>
+<section class="max-w-4xl mx-auto mt-10 mb-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8" id="sik-sorulan-sorular"><h2 class="text-xl sm:text-2xl font-black text-white mb-5">Sık Sorulan Sorular</h2><div class="py-4 border-t border-slate-800"><h3 class="font-bold text-white mb-2">US Navy yöntemiyle vücut yağ oranı nasıl tahmin edilir?</h3><p class="text-sm leading-7 text-slate-300">US Navy yöntemi boy ve belirli vücut çevresi ölçülerini kullanarak yaklaşık bir vücut yağ oranı tahmini üretir. Ölçüm noktası ve mezura uygulaması sonucu etkileyebilir.</p></div><div class="py-4 border-t border-slate-800"><h3 class="font-bold text-white mb-2">BMI tek başına sağlık durumunu gösterir mi?</h3><p class="text-sm leading-7 text-slate-300">Hayır. BMI ağırlık ve boydan hesaplanan genel bir tarama ölçüsüdür; kas kütlesini veya yağın vücuttaki dağılımını doğrudan ölçmez.</p></div><div class="py-4 border-t border-slate-800"><h3 class="font-bold text-white mb-2">1RM hesaplayıcısı neyi gösterir?</h3><p class="text-sm leading-7 text-slate-300">1RM hesaplayıcısı girilen ağırlık ve tekrar sayısından bir tekrar maksimumunu tahmin eder. Bu değer gerçek maksimum kaldırış değil, formüle dayalı yaklaşık bir sonuçtur.</p></div><div class="py-4 border-t border-slate-800"><h3 class="font-bold text-white mb-2">Hesaplama sonuçları nasıl kullanılmalı?</h3><p class="text-sm leading-7 text-slate-300">Sonuçları yaklaşık referans olarak değerlendirin. Özellikle sağlık sorunu, sakatlık veya egzersiz sırasında ağrı varsa uzman görüşü alın ve güvenli çalışma ağırlıkları seçin.</p></div></section><footer class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+<span>© 2026 FitHesap • Ücretsiz Fitness &amp; Makro Araçları</span>
+<div class="flex gap-4"><a class="text-emerald-400 font-bold hover:underline" href="/rehber.html">Fitness Rehberi</a><a class="text-zinc-400 hover:underline" href="/kurumsal.html#gizlilik">Gizlilik</a><a class="text-emerald-400 font-bold hover:underline" href="/">Ana Sayfa</a></div>
+</footer>
+</section>
+<script>
         (function () {
             const bfGender = document.getElementById("bfGender");
             const bfHeight = document.getElementById("bfHeight");
@@ -188,10 +199,15 @@
                 const g = bfGender.value;
                 bfHipWrap.classList.toggle("hidden", g !== "female");
 
-                const h = Math.max(130, Number(bfHeight.value) || 178);
-                const w = Math.max(45, Number(bfWaist.value) || 84);
-                const n = Math.max(25, Number(bfNeck.value) || 38);
-                const hip = Math.max(55, Number(bfHip.value) || 96);
+                const h = Number(bfHeight.value);
+                const w = Number(bfWaist.value);
+                const n = Number(bfNeck.value);
+                const hip = Number(bfHip.value);
+                if (!(h >= 130 && h <= 230 && w >= 45 && w <= 180 && n >= 25 && n <= 65 && (g === 'male' || (hip >= 55 && hip <= 180)))) {
+                    bfResultVal.textContent = 'Ölçüleri kontrol et';
+                    bfCategoryVal.textContent = 'Geçerli ölçüler gir (cm).';
+                    return;
+                }
 
                 let bf = 15;
                 if (g === "male") {
@@ -222,8 +238,13 @@
             const ikBmiVal = document.getElementById("ikBmiVal");
 
             function calcIdealKg() {
-                const hCm = Math.max(130, Number(ikHeight.value) || 178);
-                const wKg = Math.max(35, Number(ikWeight.value) || 80);
+                const hCm = Number(ikHeight.value);
+                const wKg = Number(ikWeight.value);
+                if (!(hCm >= 130 && hCm <= 230 && wKg >= 35 && wKg <= 250)) {
+                    ikRangeVal.textContent = 'Ölçüleri kontrol et';
+                    ikBmiVal.textContent = 'Boy ve kiloyu geçerli aralıkta gir.';
+                    return;
+                }
                 const hM = hCm / 100;
 
                 const minIdeal = Math.round(19.5 * hM * hM);
@@ -245,8 +266,13 @@
             const rmWorkVal = document.getElementById("rmWorkVal");
 
             function calcOneRM() {
-                const weight = Math.max(5, Number(rmWeight.value) || 80);
-                const reps = Math.max(1, Math.min(30, Number(rmReps.value) || 8));
+                const weight = Number(rmWeight.value);
+                const reps = Number(rmReps.value);
+                if (!(weight >= 5 && weight <= 500 && reps >= 1 && reps <= 30)) {
+                    rmResultVal.textContent = 'Değerleri kontrol et';
+                    rmWorkVal.textContent = 'Ağırlık 5–500 kg, tekrar 1–30 olmalı.';
+                    return;
+                }
 
                 const oneRm = reps === 1 ? weight : weight * (1 + reps / 30);
                 const hypertrophyLoad = Math.round(oneRm * 0.75);

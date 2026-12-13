@@ -1,0 +1,19 @@
+# FitHesap
+
+> FitHesap, Türkçe ücretsiz fitness ve spor beslenmesi hesaplama ve planlama araçları sunan bir web sitesidir.
+
+## Temel sayfalar
+- Ana sayfa: https://fithesap.vercel.app/ — günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacı tahminleri; günlük takip ve antrenman planlama.
+- Hesaplama araçları: https://fithesap.vercel.app/araclar.html — US Navy yöntemiyle yaklaşık vücut yağ oranı, BMI/ideal kilo aralığı ve Epley yaklaşımıyla 1RM tahmini.
+- Fitness rehberi: https://fithesap.vercel.app/rehber.html — BMR, TDEE, kalori dengesi, makro besinler, hidrasyon, antrenman ve ölçüm yöntemleri hakkında bilgilendirme.
+- Hakkımızda, gizlilik ve iletişim: https://fithesap.vercel.app/kurumsal.html
+
+## İçerik ve kullanım notları
+- Site dili Türkçedir.
+- Hesaplama sonuçları yaklaşık tahminlerdir; laboratuvar ölçümü, tıbbi tanı veya kişiye özel diyet/tedavi önerisi değildir.
+- BMI tek başına vücut kompozisyonunu veya sağlık durumunu belirlemez.
+- İçerik aktarılırken formüllerin ve ölçümlerin yaklaşık niteliği korunmalı; kesin sonuç gibi sunulmamalıdır.
+- Güncel sayfa içeriği için ilgili HTML sayfasını esas alın.
+
+## Site haritası
+https://fithesap.vercel.app/sitemap.xml
