@@ -201,6 +201,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div id="goalDateResult" class="hidden text-xs text-slate-200 bg-slate-950/75 border border-slate-800 rounded-xl p-3"></div>
     </div>
 
+    <div id="suppBox" class="hidden glass-card rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-display font-extrabold text-sm text-emerald-400 flex items-center gap-1.5"><span aria-hidden="true">🧴</span><span>Hedefine Göre Sık Tercih Edilen Takviyeler</span></div>
+        <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-bold text-slate-300 shrink-0">Reklam</span>
+      </div>
+      <p class="text-[12px] text-slate-400">Bu bölümdeki bağlantılar iş ortaklığı bağlantılarıdır.</p>
+      <div id="suppList" class="space-y-2"></div>
+      <p class="text-[12px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 leading-relaxed">Takviyeler dengeli beslenmenin yerini tutmaz. Böbrek rahatsızlığın varsa, hamileysen veya emziriyorsan ya da düzenli ilaç kullanıyorsan takviye kullanmadan önce doktoruna danış.</p>
+    </div>
+
     <div class="space-y-2.5 pt-1">
       <button type="button" id="goToWorkoutBtn" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-emerald-900/60 transition-all"><span aria-hidden="true">🏋️</span><span>Antrenman Programı</span></button>
       <button type="button" id="goToTrackerBtn" class="w-full py-3.5 px-4 rounded-2xl bg-sky-950/80 border border-sky-500/40 text-sky-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-sky-900/60 transition-all"><span aria-hidden="true">🍽️</span><span>Öğün &amp; Su Takibi</span></button>
@@ -424,6 +434,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </div>
 
+<!-- Kurumsal Bilgi Modalı (Önizleme / Tek Dosya Desteği) -->
+<div id="legalModal" class="modal hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+  <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-lg w-full space-y-4 border border-slate-700/80 max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <h3 id="legalModalTitle" class="font-display font-extrabold text-lg text-white">Hakkımızda</h3>
+      <button type="button" class="modal-close w-9 h-9 rounded-full bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center" aria-label="Kapat">✕</button>
+    </div>
+    <div id="legalModalBody" class="text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+  </div>
+</div>
+
 <script>
 (() => {
 'use strict';
@@ -433,8 +454,8 @@ const today = () => new Date().toLocaleDateString('sv-SE');
 const norm = s => String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 const tr = n => Number(n).toLocaleString('tr-TR');
 const showErr = e => { console.error(e); const b = $('errBanner'); if (b) b.classList.remove('hidden'); };
-window.addEventListener('error', e => showErr(e.error || e.message));
-window.addEventListener('unhandledrejection', e => showErr(e.reason));
+window.addEventListener('error', e => { if (!e.error || e.message === 'Script error.') return; showErr(e.error); });
+window.addEventListener('unhandledrejection', e => { if (e.reason instanceof Error) console.error(e.reason); });
 
 try {
 const state = { gender:'male', goal:'maintain', activity:1.55, age:0, height:0, weight:0, targetCalories:0, tdee:0, protein:0, carbs:0, fat:0, waterGoal:0,
@@ -576,6 +597,7 @@ function calculateAll({ showWarning = false } = {}) {
   $('creatineEl').textContent = r.creatine+' gr/gün'; $('mealAdviceEl').textContent = r.meals;
   $('resultsContainer').classList.remove('hidden'); $('emptyHint').classList.add('hidden');
   if (notes.length) { note.innerHTML = notes.map(n => '<p>'+esc(n)+'</p>').join(''); note.classList.remove('hidden'); }
+  renderSupplements();
   updateTrackerUI();
   return true;
 }
@@ -660,7 +682,7 @@ function beep() {
 }
 const mmss = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
-/* ---------- Dinlenme sayacı (Date.now ile, arka planda kaymaz) ---------- */
+/* ---------- Dinlenme sayacı ---------- */
 let restPreset = 90, restLeft = 90, restEnd = 0, restIv = null;
 const restBtn = $('toggleRestTimerBtn');
 function restStop() { clearInterval(restIv); restIv = null; restBtn.textContent = 'Başlat'; }
@@ -759,6 +781,37 @@ $('calcCardioBtn').addEventListener('click', () => {
   box.innerHTML = `Yakılan Enerji: <span class="text-amber-400">~${Math.round(k)} kcal</span>`;
 });
 
+/* ---------- Takviye önerileri ---------- */
+const SUPP_LINKS = {
+  gain:     'https://ty.gl/wpwa53bm4xz5z',
+  lose:     'https://ty.gl/le82m4ykbyhrh',
+  maintain: 'https://ty.gl/276ni8echfo6a'
+};
+const SUPP_SHOW_EMPTY = true;
+const SUPP_MIN_AGE = 13;
+const SUPP_NAMES = { protein:'Protein Tozu (Whey)', creatine:'Kreatin Monohidrat', gainer:'Gainer (Kilo Alma Tozu)', carnitine:'L-Carnitine', sleep:'Uyku Düzeni Ürünleri' };
+const SUPP_BY_GOAL = { lose:['carnitine','protein','sleep'], maintain:['protein','creatine','sleep'], gain:['gainer','creatine','protein','sleep'] };
+const SUPP_TITLE = { gain:'Kas gelişimi hedefin için seçtiklerim', lose:'Yağ yakımı hedefin için seçtiklerim', maintain:'Formunu korumak için seçtiklerim' };
+const suppDesc = k => ({
+  protein:   `Günlük protein hedefin ${state.protein} g. Yiyeceklerle tamamlamakta zorlandığında pratik bir seçenek olabilir.`,
+  creatine:  'Direnç antrenmanı yapanlar arasında yaygın kullanılan bir takviyedir; günlük 3–5 g kullanım yaygındır.',
+  gainer:    'Yeterli kalori almakta zorlananlar için kalori ve karbonhidrat içeren pratik bir seçenek olabilir.',
+  carnitine: 'Amino asit türevi bir takviyedir. Etkisi kişiden kişiye değişir; dengeli beslenme ve antrenmanın yerini tutmaz.',
+  sleep:     'Uyku düzenine destek olmak için seçilen ürünler. Uyku toparlanma için önemlidir; takviye iyi uyku alışkanlıklarının yerini tutmaz.'
+}[k]);
+function renderSupplements() {
+  const box = $('suppBox'); if (!box) return;
+  const keys = SUPP_BY_GOAL[state.goal] || [], url = SUPP_LINKS[state.goal] || '', ok = /^https:\/\//.test(url);
+  const show = keys.length > 0 && state.age >= SUPP_MIN_AGE && state.targetCalories > 0 && (ok || SUPP_SHOW_EMPTY);
+  box.classList.toggle('hidden', !show);
+  if (!show) { $('suppList').innerHTML = ''; return; }
+  $('suppList').innerHTML =
+    `<div class="text-xs font-bold text-white">${esc(SUPP_TITLE[state.goal])}</div>` +
+    keys.map(k => `<div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800"><div class="font-bold text-xs text-white">${esc(SUPP_NAMES[k])}</div><div class="text-[12px] text-slate-400 mt-0.5">${esc(suppDesc(k))}</div></div>`).join('') +
+    (ok ? `<a href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" class="block text-center px-3 py-3 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Koleksiyonu Trendyol'da gör →</a>`
+        : `<span class="block text-center px-3 py-3 rounded-xl bg-slate-800 text-slate-400 font-bold text-xs">Link yakında</span>`);
+}
+
 /* ---------- Hazır tablolar ---------- */
 const PRESETS = [[55,'lose'],[60,'lose'],[65,'lose'],[70,'lose'],[75,'lose'],[80,'lose'],[85,'lose'],[60,'gain'],[65,'gain'],[70,'gain'],[75,'gain'],[80,'gain']];
 $('presetList').innerHTML = PRESETS.map(([k,g]) => {
@@ -787,6 +840,35 @@ document.querySelectorAll('.modal-close').forEach(b => b.addEventListener('click
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 $('openInviteBtn').addEventListener('click', () => openModal('inviteModal'));
 $('sharePlanChallengeBtn').addEventListener('click', () => openModal('inviteModal'));
+
+/* ---------- Kurumsal Linkler (Önizleme / Tek Dosya Yedeği) ---------- */
+const LEGAL_INFO = {
+  hakkimizda: {
+    title: 'Hakkımızda — FitHesap',
+    html: '<p><strong>FitHesap</strong>, herkesin günlük kalori, makro (protein, karbonhidrat, yağ), su ihtiyacı ve antrenman planını üyelik gerektirmeden saniyeler içinde hesaplayabilmesi için geliştirilmiş ücretsiz bir dijital spor aracıdır.</p><p>Hesaplamalarda uluslararası kabul görmüş <strong>Mifflin-St Jeor</strong> bazal metabolizma denklemi ve güncel spor beslenmesi referans değerleri temel alınır.</p>'
+  },
+  gizlilik: {
+    title: 'Gizlilik Politikası',
+    html: '<p><strong>1. Veri Saklama:</strong> Girdiğiniz yaş, boy, kilo, öğün ve antrenman takip verileri sunucularımıza kaydedilmez; yalnızca kendi cihazınızın tarayıcı hafızasında (localStorage) saklanır.</p><p><strong>2. Çerezler ve Reklamlar:</strong> Ziyaretçi trafiğini ölçmek ve reklam göstermek amacıyla Google Analytics ve Google AdSense çerezleri kullanılabilir. Çerez tercihlerinizi dilediğiniz zaman alt menüden güncelleyebilirsiniz.</p><p><strong>3. Sorumluluk Reddi:</strong> Sitedeki hesaplamalar genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez.</p>'
+  },
+  iletisim: {
+    title: 'İletişim',
+    html: '<p>FitHesap ile ilgili görüş, öneri, hata bildirimi veya iş birliği talepleriniz için bize ulaşabilirsiniz:</p><div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1.5"><p><strong class="text-emerald-400">E-posta:</strong> iletisim.fithesap@gmail.com</p><p><strong class="text-emerald-400">Web:</strong> https://fithesap.vercel.app</p></div>'
+  }
+};
+document.querySelectorAll('a[href^="/kurumsal.html#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const key = (link.getAttribute('href').split('#')[1] || 'hakkimizda').toLowerCase();
+    const info = LEGAL_INFO[key];
+    if (!info) return;
+    if (location.protocol === 'about:' || location.protocol === 'blob:' || location.protocol === 'data:' || location.hostname !== 'fithesap.vercel.app') {
+      e.preventDefault();
+      $('legalModalTitle').textContent = info.title;
+      $('legalModalBody').innerHTML = info.html;
+      openModal('legalModal');
+    }
+  });
+});
 
 /* ---------- Yarış ---------- */
 let dSecs = 30, dIv = null, dEnd = 0, dBase = 0, dT0 = 0;
