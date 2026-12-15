@@ -1,38 +1,165 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 <title>Hakkımızda, Gizlilik Politikası ve İletişim | FitHesap</title>
-<meta name="description" content="FitHesap hakkında bilgi, gizlilik politikası ve iletişim bilgileri.">
-<meta name="robots" content="index, follow"><link rel="canonical" href="https://fithesap.vercel.app/kurumsal.html">
-<link href="/favicon.svg" rel="icon" type="image/svg+xml"><meta name="theme-color" content="#020617">
+<meta name="description" content="FitHesap hakkında bilgi, çerez ve gizlilik politikası, reklam açıklaması ve iletişim bilgileri." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://fithesap.vercel.app/kurumsal.html" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5V8MS1KHC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('fh_consent')==='1')gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}catch(e){}
+gtag('js',new Date());gtag('config','G-Q5V8MS1KHC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4025339495685363" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Plus Jakarta Sans','sans-serif']}}}};</script>
+
 <style>
-html{scroll-behavior:smooth}body{margin:0;background:#020617;color:#cbd5e1;font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:24px 16px 48px}h1{color:#fff;font-size:1.6rem;margin:0 0 8px}h2{color:#fff;font-size:1.25rem;margin:0 0 8px}
-a{color:#34d399}section{scroll-margin-top:16px;margin-top:32px;padding-top:24px;border-top:1px solid #1e293b}
-.top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:.9rem}.box{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:12px 16px}
-</style></head>
-<body><main>
-<nav class="top" aria-label="Sayfa menüsü"><a href="/">← FitHesap</a><a href="#hakkimizda">Hakkımızda</a><a href="#gizlilik">Gizlilik Politikası</a><a href="#iletisim">İletişim</a></nav>
-<h1>Kurumsal</h1>
+html,body{background-color:#f8fafc!important;color:#0f172a;margin:0;padding:0;min-height:100%;-webkit-tap-highlight-color:transparent;font-feature-settings:"cv02","cv03","cv04","cv11"}
+header{padding-top:env(safe-area-inset-top,0px)}
+footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+.surface-card{background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.03),0 8px 24px -16px rgba(15,23,42,.08)}
+button:focus-visible,a:focus-visible{outline:2px solid #059669;outline-offset:2px}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
-<section id="hakkimizda" style="border-top:0;margin-top:8px;padding-top:0">
-<h2>Hakkımızda</h2>
-<p><strong>FitHesap</strong>, spora yeni başlayanlardan deneyimli sporculara kadar herkesin günlük kalori, makro (protein, karbonhidrat, yağ), su ihtiyacı ve antrenman planını üyelik veya ücret olmadan saniyeler içinde hesaplayabilmesi için geliştirilmiş ücretsiz bir spor aracıdır.</p>
-<p>Hesaplamalarda <strong>Mifflin-St Jeor</strong> bazal metabolizma denklemi, yağ oranı tahmininde <strong>US Navy</strong> yöntemi, 1RM tahmininde <strong>Epley</strong> formülü kullanılır. Tüm sonuçlar tahmindir; tıbbi tavsiye yerine geçmez.</p>
-<p>18 yaş altı bireyler, hamileler ve kronik rahatsızlığı olanlar beslenme planını bir doktor veya diyetisyenle belirlemelidir.</p>
-</section>
+<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+  <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
+      </div>
+      <div class="leading-none">
+        <div class="font-display font-extrabold text-base tracking-tight text-slate-900">FitHesap</div>
+        <div class="text-[10px] font-medium text-slate-500 mt-0.5">Beslenme &amp; Antrenman</div>
+      </div>
+    </a>
+    <a href="/" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors shrink-0">← Hesaplayıcıya Dön</a>
+  </div>
+  <div class="max-w-2xl mx-auto px-4 pb-3">
+    <nav class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80" aria-label="Kurumsal Bölümler">
+      <a href="#hakkimizda" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-center text-slate-700 hover:bg-white hover:text-slate-900 transition-colors">Hakkımızda</a>
+      <a href="#gizlilik" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-center text-slate-700 hover:bg-white hover:text-slate-900 transition-colors">Gizlilik Politikası</a>
+      <a href="#iletisim" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-center text-slate-700 hover:bg-white hover:text-slate-900 transition-colors">İletişim</a>
+    </nav>
+  </div>
+</header>
 
-<section id="gizlilik">
-<h2>Gizlilik Politikası</h2>
-<p><strong>1. Veri saklama:</strong> Yaş, boy, kilo, öğün, su ve antrenman verilerin sunucularımıza gönderilmez; yalnızca kendi cihazındaki tarayıcı hafızasında (localStorage) saklanır. Tarayıcı verilerini silersen bu bilgiler de silinir.</p>
-<p><strong>2. Çerezler ve analiz:</strong> Ziyaretçi sayısını ölçmek için Google Analytics, reklam göstermek için Google AdSense kullanılır. Bu hizmetler çerez ve benzeri teknolojilerle veri toplayabilir. Çerez onayı vermezsen analiz ve reklam çerezleri için izin kapalı kalır; tercihini ana sayfanın altındaki "Çerez Tercihleri" bağlantısından değiştirebilirsin.</p>
-<p><strong>3. Üçüncü taraflar:</strong> Google’ın verileri nasıl kullandığını <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> adresinden inceleyebilir, kişiselleştirilmiş reklamları <a href="https://adssettings.google.com">adssettings.google.com</a> üzerinden kapatabilirsin.</p>
-<p><strong>4. Haklar (KVKK):</strong> Kişisel verilerinle ilgili taleplerin için <a href="mailto:iletisim.fithesap@gmail.com">iletisim.fithesap@gmail.com</a> adresine yazabilirsin.</p>
-<p><strong>5. Sorumluluk reddi:</strong> Sitedeki tüm hesaplamalar genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez.</p>
-</section>
+<main class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 space-y-6">
+  <div class="space-y-1.5">
+    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Kurumsal &amp; Yasal Bilgilendirme</p>
+    <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">Hakkımızda, Gizlilik Politikası ve İletişim</h1>
+    <p class="text-sm text-slate-500">FitHesap'ın çalışma prensipleri, veri gizliliği yaklaşımı ve iletişim kanalları.</p>
+  </div>
 
-<section id="iletisim">
-<h2>İletişim</h2>
-<p>Görüş, öneri, hata bildirimi veya iş birliği için:</p>
-<div class="box"><p><strong>E-posta:</strong> <a href="mailto:iletisim.fithesap@gmail.com">iletisim.fithesap@gmail.com</a></p><p><strong>Web:</strong> <a href="https://fithesap.vercel.app">fithesap.vercel.app</a></p></div>
-</section>
-</main></body></html>
+  <!-- Hakkımızda -->
+  <section id="hakkimizda" class="surface-card rounded-2xl p-5 sm:p-6 space-y-3 scroll-mt-28">
+    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold">01</span>
+      <h2 class="font-display font-bold text-lg text-slate-900">Hakkımızda</h2>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <strong>FitHesap</strong>, günlük kalori ihtiyacı, makro besin dağılımı (protein, karbonhidrat, yağ), su tüketimi, vücut yağ oranı ve antrenman planlaması konularında herkesin ücretsiz ve üyeliksiz şekilde faydalanabileceği pratik hesaplama araçları sunmak amacıyla geliştirilmiş bağımsız bir web uygulamasıdır.
+    </p>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      Hesaplamalarda spor bilimleri ve beslenme literatüründe yaygın olarak kabul gören bilimsel formüller (Mifflin-St Jeor bazal metabolizma denklemi, US Navy çevre ölçümü yöntemi ve Epley 1RM formülü) temel alınır.
+    </p>
+    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+      <strong>Tıbbi Uyarı:</strong> FitHesap üzerinde sunulan tüm hesaplamalar ve rehber içerikleri genel bilgilendirme ve eğitim amaçlıdır. Kişisel tanı, tedavi, tıbbi beslenme terapisi veya profesyonel sağlık danışmanlığı yerine geçmez. Özel sağlık durumunuz varsa mutlaka bir hekime veya uzman diyetisyene danışınız.
+    </div>
+  </section>
+
+  <!-- Gizlilik Politikası -->
+  <section id="gizlilik" class="surface-card rounded-2xl p-5 sm:p-6 space-y-3 scroll-mt-28">
+    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+      <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center text-xs font-extrabold">02</span>
+      <h2 class="font-display font-bold text-lg text-slate-900">Gizlilik Politikası ve Çerezler</h2>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <strong>Yerel Veri Saklama (LocalStorage):</strong> FitHesap üyelik gerektirmez ve girdiğiniz boy, kilo, yaş, günlük öğün veya su takibi verilerini kendi sunucularında toplamaz. Bu bilgiler yalnızca sizin cihazınızdaki tarayıcı belleğinde (LocalStorage) saklanır; tarayıcı verilerinizi temizlediğinizde veya sitedeki "Temizle / Sıfırla" butonlarını kullandığınızda tamamen silinir.
+    </p>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <strong>Analitik ve Reklam Çerezleri:</strong> Site trafiğini anonim olarak ölçmek için Google Analytics ve hizmetimizi ücretsiz sürdürebilmek amacıyla Google AdSense reklam teknolojileri kullanılmaktadır. Çerez onayı vermediğiniz sürece reklam ve analiz çerezleri devre dışı tutulur; tercihinizi sayfa altındaki <em>"Çerez Tercihleri"</em> bağlantısından dilediğiniz zaman değiştirebilirsiniz.
+    </p>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <strong>İş Ortaklığı Bağlantıları:</strong> Sitedeki takviye önerileri bölümünde yer alan dış bağlantılar yönlendirme (affiliate) bağlantıları içerebilir; bu bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımaz.
+    </p>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="surface-card rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-28">
+    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold">03</span>
+      <h2 class="font-display font-bold text-lg text-slate-900">İletişim</h2>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      Hata bildirimi, öneri, içerik geri bildirimi veya iş birliği talepleriniz için bizimle doğrudan e-posta yoluyla iletişime geçebilirsiniz. Mesajlarınız en kısa sürede incelenerek yanıtlanır.
+    </p>
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Resmi E-Posta Adresi</div>
+        <a href="mailto:iletisim.fithesap@gmail.com" class="font-display font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-700 transition-colors">iletisim.fithesap@gmail.com</a>
+      </div>
+      <a href="mailto:iletisim.fithesap@gmail.com?subject=FitHesap%20İletişim" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition-colors shrink-0">E-Posta Gönder</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-slate-200 bg-white py-8 px-4 mt-6">
+  <div class="max-w-2xl mx-auto flex flex-col items-center text-center gap-4">
+    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500" aria-label="Alt menü">
+      <a href="/" class="hover:text-slate-900">Ana Sayfa</a>
+      <a href="/araclar.html" class="hover:text-slate-900">Vücut Yağ Oranı &amp; 1RM</a>
+      <a href="/rehber.html" class="hover:text-slate-900">Kalori &amp; Makro Rehberi</a>
+      <a href="/kurumsal.html#hakkimizda" class="hover:text-slate-900">Hakkımızda</a>
+      <a href="/kurumsal.html#gizlilik" class="hover:text-slate-900">Gizlilik Politikası</a>
+      <a href="/kurumsal.html#iletisim" class="hover:text-slate-900">İletişim</a>
+      <button type="button" id="cookieSettingsBtn" class="hover:text-slate-900">Çerez Tercihleri</button>
+    </nav>
+    <p class="text-xs text-slate-500 max-w-xl leading-relaxed">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır; kişisel sağlık değerlendirmesi veya tıbbi tavsiye yerine geçmez.</p>
+    <p class="text-xs text-slate-500">© 2026 FitHesap — Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<div id="consentBar" class="hidden fixed bottom-0 inset-x-0 z-50 p-3" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
+  <div class="max-w-lg mx-auto surface-card rounded-2xl p-4 space-y-3 border-slate-300 shadow-xl">
+    <p class="text-xs text-slate-600 leading-relaxed">Trafiği ölçmek ve reklam göstermek için çerezler kullanıyoruz. İzin vermezsen site yine tam çalışır. Ayrıntılar <a href="/kurumsal.html#gizlilik" class="underline text-slate-900 font-semibold">Gizlilik Politikası</a>’nda.</p>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" id="consentNo" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Reddet</button>
+      <button type="button" id="consentYes" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Kabul Et</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const bar = document.getElementById('consentBar');
+  function setConsent(v) {
+    try { localStorage.setItem('fh_consent', v ? '1' : '0'); } catch (e) {}
+    const s = v ? 'granted' : 'denied';
+    gtag('consent', 'update', { ad_storage:s, analytics_storage:s, ad_user_data:s, ad_personalization:s });
+    bar.classList.add('hidden');
+  }
+  try { if (localStorage.getItem('fh_consent') === null) bar.classList.remove('hidden'); } catch (e) {}
+  document.getElementById('consentYes').onclick = () => setConsent(true);
+  document.getElementById('consentNo').onclick = () => setConsent(false);
+  document.getElementById('cookieSettingsBtn').onclick = () => bar.classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
