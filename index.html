@@ -5,26 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<title>FitHesap | Günlük Kalori, Makro, Protein, Su İhtiyacı Hesaplama & Antrenman Programı</title>
+<title>Kalori ve Makro Hesaplama Aracı — Antrenman Planı | FitHesap</title>
 <meta name="description" content="FitHesap ile ücretsiz günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), BMR, TDEE, BMI, vücut yağ oranı ve su ihtiyacı hesapla. Hazır PPL, Full Body ve Üst/Alt antrenman programlarını kullan." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://fithesap.vercel.app/" />
-<link rel="manifest" href="/manifest.json" />
-<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-<link href="/icons/icon-192.png" rel="apple-touch-icon" />
 <meta name="theme-color" content="#ffffff" />
 <meta property="og:title" content="FitHesap — Günlük Kalori, Makro, Su ve Antrenman Planlayıcı" />
 <meta property="og:description" content="Ücretsiz günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacını hesapla; haftalık fitness antrenman programını oluştur." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://fithesap.vercel.app/" />
-<meta property="og:image" content="https://fithesap.vercel.app/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="FitHesap ücretsiz kalori, makro ve antrenman hesaplama araçları" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="FitHesap — Kalori, Makro ve Antrenman Planlayıcı" />
 <meta name="twitter:description" content="Günlük kalori, protein, makro ve su hedefini hesapla." />
-<meta name="twitter:image" content="https://fithesap.vercel.app/og-image.png" />
 
 <!-- Google tag: çerez onayı gelene kadar izin kapalı -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5V8MS1KHC"></script>
@@ -34,18 +26,15 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 try{if(localStorage.getItem('fh_consent')==='1')gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}catch(e){}
 gtag('js',new Date());gtag('config','G-Q5V8MS1KHC');
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4025339495685363" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://fithesap.vercel.app/#organization","name":"FitHesap","url":"https://fithesap.vercel.app/","email":"iletisim.fithesap@gmail.com","logo":{"@type":"ImageObject","url":"https://fithesap.vercel.app/favicon.svg"}},
+{"@type":"Organization","@id":"https://fithesap.vercel.app/#organization","name":"FitHesap","url":"https://fithesap.vercel.app/","email":"iletisim.fithesap@gmail.com","sameAs":[]},
 {"@type":"WebSite","name":"FitHesap","url":"https://fithesap.vercel.app/","inLanguage":"tr-TR","@id":"https://fithesap.vercel.app/#website","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
-{"@type":"SoftwareApplication","name":"FitHesap","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://fithesap.vercel.app/","description":"Günlük kalori ihtiyacı, makro besinler, protein, su ihtiyacı, BMR, TDEE, 1RM, vücut yağ oranı hesaplama ve antrenman planlama araçları.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"inLanguage":"tr-TR","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
+{"@type":"SoftwareApplication","name":"FitHesap","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://fithesap.vercel.app/","description":"FitHesap, kullanıcıların günlük kalori, makro ve su ihtiyacını hesaplayıp antrenman ve takviye planı oluşturmasına yardımcı olan çevrimiçi bir fitness hesaplama ve planlama web uygulamasıdır.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"inLanguage":"tr-TR","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
 {"@type":"FAQPage","@id":"https://fithesap.vercel.app/#faq","mainEntity":[
-{"@type":"Question","name":"FitHesap hangi hesaplamaları sunar?","acceptedAnswer":{"@type":"Answer","text":"FitHesap günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), bazal metabolizma hızı (BMR), TDEE ve su ihtiyacı tahminleri ile PPL ve Üst/Alt antrenman planlama ve günlük kalori takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI, ideal kilo ve 1RM tahminleri de bulunur."}},
-{"@type":"Question","name":"Kilo vermek veya yağ yakmak için günde kaç kalori almalıyım?","acceptedAnswer":{"@type":"Answer","text":"Sağlıklı yağ yakımı (definasyon) için günlük toplam enerji harcamanızın (TDEE) 350 ile 500 kcal altında kalori açığı oluşturmak önerilir. FitHesap yaş, boy, kilo ve aktivite düzeyinize göre güvenli günlük kalori açığını otomatik hesaplar."}},
-{"@type":"Question","name":"Kas yapmak için günde kaç gram protein tüketmeliyim?","acceptedAnswer":{"@type":"Answer","text":"Hipertrofi ve kas kütlesi kazanımı (bulk) için vücut ağırlığının kilogramı başına günlük 1.6 ile 2.2 gram protein tüketimi önerilir."}},
-{"@type":"Question","name":"FitHesap ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. FitHesap tüm kalori hesaplama, makro hesaplama, besin kalori bulucu ve antrenman planlama araçlarını ücretsiz ve üyeliksiz olarak sunar."}},
+{"@type":"Question","name":"Kilo vermek veya yağ yakmak için günde kaç kalori almalıyım?","acceptedAnswer":{"@type":"Answer","text":"Sağlıklı yağ yakımı için günlük harcamanızın (TDEE) 350–500 kcal altında beslenmek önerilir. FitHesap boy, kilo, yaş ve aktivite düzeyinize göre güvenli günlük kalori hedefini otomatik belirler."}},
+{"@type":"Question","name":"Kas yapmak için günde kaç gram protein tüketmeliyim?","acceptedAnswer":{"@type":"Answer","text":"Düzenli direnç antrenmanı yapan kişilerde kas onarımı, kas sentezi ve hipertrofi için kilo başına 1.6g – 2.2g protein alımı bilimsel olarak desteklenen ideal aralıktır."}},
 {"@type":"Question","name":"Kalori ve makro sonuçları kesin midir?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Sonuçlar girilen bilgilere ve bilimsel denklemlere (Mifflin-St Jeor, US Navy, Epley) dayalı tahminlerdir. Gerçek ihtiyaç kişisel metabolizma ve günlük fiziksel aktiviteye göre değişebilir."}}]}]}
 </script>
 
@@ -77,6 +66,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
+<!-- Üst Başlık ve Sekme Navigasyonu -->
 <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
   <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
     <a href="#makro" id="brandLogoBtn" class="flex items-center gap-2.5 shrink-0">
@@ -104,6 +94,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </header>
 
+<!-- Genel Hata Bildirim Kutusu -->
 <div id="errBanner" class="hidden fixed bottom-3 inset-x-3 z-[60] max-w-md mx-auto p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between gap-2 shadow-lg" role="alert">
   <span>Bir şeyler ters gitti. Sayfayı yenilersen düzelebilir.</span>
   <button type="button" id="errClose" class="px-2 py-1 rounded bg-rose-100 text-rose-900" aria-label="Kapat">✕</button>
@@ -111,12 +102,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <main id="ana-sayfa" class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 space-y-6">
 
-<!-- SAYFA 1 -->
+<!-- SAYFA 1: Kalori & Makro Hesaplayıcı -->
 <section id="page1View" class="space-y-6">
   <div class="space-y-1.5">
     <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Ücretsiz Kalori &amp; Makro Hesaplayıcı</p>
     <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">Günlük kalori, makro, protein ve su ihtiyacını belirle</h1>
-    <p class="text-sm text-slate-500">Vücut ölçülerini ve hedefini gir; sana özel bazal metabolizma hızı (BMR), TDEE, günlük kalori açığı veya kas kazanımı (bulk) planın anında oluşsun.</p>
+    <p class="text-sm text-slate-600 leading-relaxed">FitHesap, kullanıcıların günlük kalori, makro ve su ihtiyacını hesaplayıp kişiye özel antrenman ve takviye planı oluşturmasına yardımcı olan çevrimiçi bir fitness hesaplama ve planlama web uygulamasıdır.</p>
+    <p class="text-xs text-slate-500">Vücut ölçülerini ve hedefini gir; bazal metabolizma hızı (BMR), TDEE, günlük kalori açığı veya kas kazanımı (bulk) planın anında oluşsun. Referans çerçeveler için <a href="https://jissn.biomedcentral.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">ISSN</a> ve <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">WHO</a> yayınları incelenebilir.</p>
   </div>
 
   <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
@@ -248,7 +240,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </section>
 
-<!-- SAYFA 2 -->
+<!-- SAYFA 2: Antrenman Programı -->
 <section id="page2View" class="hidden space-y-5">
   <div class="space-y-1">
     <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Haftalık Fitness &amp; Vücut Geliştirme Antrenman Programı</h2>
@@ -269,7 +261,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div id="workoutPlanContainer" class="space-y-3"></div>
 </section>
 
-<!-- SAYFA 3 -->
+<!-- SAYFA 3: Öğün & Su Takibi -->
 <section id="page3View" class="hidden space-y-5">
   <div class="flex items-center justify-between gap-2">
     <div><h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Günlük Kalori, Öğün &amp; Su Takibi</h2><p class="text-xs text-slate-500">Yediklerini ekle, kalan makronu ve suyunu takip et. Kayıtlar her gün sıfırlanır.</p></div>
@@ -319,7 +311,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </section>
 
-<!-- SAYFA 4 -->
+<!-- SAYFA 4: Ek Araçlar -->
 <section id="page4View" class="hidden space-y-4">
   <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Ek Spor &amp; Fitness Hesaplayıcıları</h2>
   <div class="surface-card rounded-2xl p-5 space-y-3">
@@ -356,11 +348,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </section>
 
-<!-- SAYFA 5 -->
+<!-- SAYFA 5: Rehber -->
 <section id="page5View" class="hidden space-y-4">
   <div class="surface-card rounded-2xl p-5 space-y-3">
     <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Spor Beslenmesi, Makro &amp; Antrenman Rehberi</h2>
-    <p class="text-sm text-slate-600 leading-relaxed">FitHesap, günlük kalori ve makro hedeflerini tahmin etmek, antrenman programı oluşturmak ve öğün ile su tüketimini takip etmek için hazırlanmış ücretsiz bir fitness aracıdır. Hesaplama sonuçları girdiğin vücut bilgilerine, aktivite düzeyine ve seçtiğin hedefe göre oluşturulan yaklaşık değerlerdir.</p>
+    <p class="text-sm text-slate-600 leading-relaxed">FitHesap, günlük kalori ve makro hedeflerini tahmin etmek, antrenman programı oluşturmak ve öğün ile su tüketimini takip etmek için hazırlanmış ücretsiz bir fitness aracıdır. Hesaplama sonuçları girdiğin vücut bilgilerine, aktivite düzeyine ve seçtiğin hedefe göre oluşturulan yaklaşık değerlerdir. Temel referanslar için <a href="https://jissn.biomedcentral.com/" target="_blank" rel="noopener noreferrer" class="underline text-slate-900 font-medium">ISSN</a> ve <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer" class="underline text-slate-900 font-medium">WHO</a> kaynaklarına bakabilirsin.</p>
     <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
       <li>Yaş, boy ve kilo bilgilerini gir.</li><li>Haftalık hareket düzeyini seç.</li><li>Hedefini belirleyip hesaplamayı başlat.</li><li>Günlük hedeflerini öğün, su ve antrenman takibinde kullan.</li>
     </ol>
@@ -392,10 +384,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <span class="text-xs font-semibold text-slate-500 group-open:rotate-180 transition-transform">▼</span>
   </summary>
   <div class="px-4 sm:px-6 pb-5 space-y-1 border-t border-slate-100">
-    <div class="py-3 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">FitHesap hangi hesaplamaları sunar?</h3><p class="text-xs leading-relaxed text-slate-600">FitHesap günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), BMR, TDEE ve su ihtiyacı tahminleri ile PPL ve Üst/Alt antrenman planlama ve günlük kalori takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI, ideal kilo ve 1RM tahminleri de bulunur.</p></div>
-    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Kilo vermek için günde kaç kalori almalıyım?</h3><p class="text-xs leading-relaxed text-slate-600">Sağlıklı yağ yakımı için günlük harcamanızın (TDEE) 350–500 kcal altında beslenmek önerilir. FitHesap boy, kilo, yaş ve aktivite düzeyinize göre güvenli günlük kalori hedefini otomatik belirler.</p></div>
+    <div class="py-3 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Kilo vermek veya yağ yakmak için günde kaç kalori almalıyım?</h3><p class="text-xs leading-relaxed text-slate-600">Sağlıklı yağ yakımı için günlük harcamanızın (TDEE) 350–500 kcal altında beslenmek önerilir. FitHesap boy, kilo, yaş ve aktivite düzeyinize göre güvenli günlük kalori hedefini otomatik belirler.</p></div>
+    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Kas yapmak için günde kaç gram protein tüketmeliyim?</h3><p class="text-xs leading-relaxed text-slate-600">Düzenli direnç antrenmanı yapan kişilerde kas onarımı, kas sentezi ve hipertrofi için kilo başına 1.6g – 2.2g protein alımı bilimsel olarak desteklenen ideal aralıktır.</p></div>
+    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Kalori ve makro sonuçları kesin midir?</h3><p class="text-xs leading-relaxed text-slate-600">Hayır. Sonuçlar girilen bilgilere ve bilimsel denklemlere (Mifflin-St Jeor, US Navy, Epley) dayalı tahminlerdir. Gerçek ihtiyaç kişisel metabolizma ve günlük fiziksel aktiviteye göre değişebilir.</p></div>
     <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Günde kaç litre su içmeliyim ve 10.000 adım kaç kalori yakar?</h3><p class="text-xs leading-relaxed text-slate-600">Günlük su ihtiyacı ortalama kilo başına 33–35 ml + antrenman kaybı olarak hesaplanır. 10.000 adım yürüyüş ise vücut ağırlığına bağlı olarak ortalama 350–450 kcal enerji harcaması sağlar.</p></div>
-    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">FitHesap ücretsiz mi ve sonuçlar tıbbi tavsiye midir?</h3><p class="text-xs leading-relaxed text-slate-600">Evet, tüm araçlar tamamen ücretsiz ve üyeliksizdir. Sonuçlar genel bilgilendirme ve planlama amaçlı tahmini değerlerdir; tanı, tedavi veya kişiye özel tıbbi diyetisyenlik hizmeti yerine geçmez.</p></div>
   </div>
 </details>
 
@@ -429,22 +421,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       </div>
     </div>
     <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2 text-[11px] font-medium text-slate-600">
-      <a href="/rehber.html" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100">Detaylı Kalori &amp; Makro Rehberi (250+ Terim) →</a>
-      <a href="/araclar.html" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-semibold hover:bg-slate-200">Vücut Yağ Oranı, BMI &amp; 1RM Araçları →</a>
+      <button type="button" data-goto="5" class="footer-nav px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100">Detaylı Kalori &amp; Makro Rehberi →</button>
+      <button type="button" data-goto="4" class="footer-nav px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-semibold hover:bg-slate-200">Vücut Yağ Oranı, BMI &amp; 1RM Araçları →</button>
     </div>
   </div>
 </details>
 </main>
 
+<!-- Alt Bilgi Alanı -->
 <footer class="border-t border-slate-200 bg-white py-8 px-4">
   <div class="max-w-2xl mx-auto flex flex-col items-center text-center gap-4">
     <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500" aria-label="Alt menü">
       <button type="button" data-goto="1" class="footer-nav hover:text-slate-900">Ana Sayfa</button>
-      <a href="/araclar.html" class="hover:text-slate-900">Vücut Yağ Oranı &amp; 1RM</a>
-      <a href="/rehber.html" class="hover:text-slate-900">Kalori &amp; Makro Rehberi</a>
-      <a href="/kurumsal.html#hakkimizda" class="hover:text-slate-900">Hakkımızda</a>
-      <a href="/kurumsal.html#gizlilik" class="hover:text-slate-900">Gizlilik Politikası</a>
-      <a href="/kurumsal.html#iletisim" class="hover:text-slate-900">İletişim</a>
+      <button type="button" data-goto="4" class="footer-nav hover:text-slate-900">Vücut Yağ Oranı &amp; 1RM</button>
+      <button type="button" data-goto="5" class="footer-nav hover:text-slate-900">Kalori &amp; Makro Rehberi</button>
+      <button type="button" data-goto="5" class="footer-nav hover:text-slate-900">Hakkımızda</button>
       <button type="button" id="cookieSettingsBtn" class="hover:text-slate-900">Çerez Tercihleri</button>
     </nav>
     <p class="text-xs text-slate-500 max-w-xl leading-relaxed">Bu sayfadaki hesaplamalar genel bilgilendirme amaçlıdır; kişisel sağlık değerlendirmesi veya tıbbi tavsiye yerine geçmez.</p>
@@ -452,9 +443,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </footer>
 
+<!-- Çerez Tercihi Çubuğu -->
 <div id="consentBar" class="hidden fixed bottom-0 inset-x-0 z-[55] p-3" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
   <div class="max-w-lg mx-auto surface-card rounded-2xl p-4 space-y-3 border-slate-300 shadow-xl">
-    <p class="text-xs text-slate-600 leading-relaxed">Trafiği ölçmek ve reklam göstermek için çerezler kullanıyoruz. İzin vermezsen site yine tam çalışır. Ayrıntılar <a href="/kurumsal.html#gizlilik" class="underline text-slate-900 font-semibold">Gizlilik Politikası</a>’nda.</p>
+    <p class="text-xs text-slate-600 leading-relaxed">Trafiği ölçmek ve reklam göstermek için çerezler kullanıyoruz. İzin vermezsen site yine tam çalışır.</p>
     <div class="grid grid-cols-2 gap-2">
       <button type="button" id="consentNo" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Reddet</button>
       <button type="button" id="consentYes" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Kabul Et</button>
@@ -462,7 +454,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </div>
 
-<!-- Arkadaşınla Yarış -->
+<!-- Arkadaşınla Yarış Modalı -->
 <div id="inviteModal" class="modal hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Arkadaşınla Yarış">
   <div class="surface-card rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="flex items-center justify-between">
@@ -491,6 +483,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="space-y-1"><label id="duelScoreLabel" for="duelScoreInput" class="block text-[11px] font-semibold text-slate-600">Şınav Sayın</label><input id="duelScoreInput" type="number" inputmode="decimal" min="0" placeholder="Skor" class="field-input w-full py-2.5 px-3 rounded-xl text-center text-slate-900 font-extrabold tabular-nums" /></div>
     </div>
     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"><span class="text-slate-500">Gönderilecek Skorun:</span><strong id="duelPreviewText" class="text-emerald-700 font-display text-sm tabular-nums">0 şınav</strong></div>
+    <p id="duelFeedbackMsg" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center" role="status"></p>
     <div class="grid grid-cols-2 gap-2.5">
       <button type="button" id="whatsappInviteBtn" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">WhatsApp'tan At</button>
       <button type="button" id="copyInviteLinkBtn" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Linki Kopyala</button>
@@ -498,7 +491,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </div>
 
-<!-- Story -->
+<!-- Story Özet Kartı Modalı -->
 <div id="storyModal" class="modal hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Story özet kartı">
   <div class="surface-card rounded-2xl p-5 max-w-sm w-full space-y-4 text-center shadow-2xl">
     <div class="flex items-center justify-between"><span class="font-display font-bold text-sm text-slate-900">Story Özet Kartı</span><button type="button" class="modal-close w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center" aria-label="Kapat">✕</button></div>
@@ -913,6 +906,13 @@ let dSecs = 30, dIv = null, dEnd = 0, dBase = 0, dT0 = 0;
 const dBtn = $('duelTimerStartBtn');
 const dRender = () => { $('duelTimerDisplay').textContent = mmss(dSecs); };
 const setScore = v => { $('duelScoreInput').value = v; updateRival(); };
+function showDuelFeedback(text) {
+  const el = $('duelFeedbackMsg');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 2600);
+}
 function stopDuelTimer() { clearInterval(dIv); dIv = null; dBtn.textContent = 'Başlat'; }
 function updateRival() {
   const c = DUEL[duelCat], v = parseFloat($('duelScoreInput').value) || 0, box = $('modalRivalBox');
@@ -965,6 +965,7 @@ $('copyInviteLinkBtn').addEventListener('click', async () => {
     else { const t = document.createElement('input'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
   } catch (e) { ok = false; }
   btn.textContent = ok ? 'Kopyalandı!' : 'Kopyalanamadı';
+  showDuelFeedback(ok ? `Davet bağlantısı kopyalandı: ${url}` : 'Bağlantı kopyalanamadı.');
   setTimeout(() => { btn.textContent = 'Linki Kopyala'; }, 2000);
 });
 
@@ -1018,8 +1019,6 @@ if (params.get('duel') === '1' && params.get('rival') && DUEL[params.get('cat')]
 }
 switchPage(urlKilo || urlHedef ? 1 : pageFromHash(), false);
 ready = true; save();
-
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 } catch (err) { showErr(err); }
 })();
 </script>
