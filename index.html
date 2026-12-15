@@ -137,11 +137,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
     <div class="grid grid-cols-3 gap-3">
       <div class="space-y-1.5"><label for="ageInput" class="block text-xs font-semibold text-slate-600">Yaş</label>
-        <input id="ageInput" type="number" inputmode="numeric" placeholder="25" min="10" max="99" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+        <input id="ageInput" type="number" inputmode="numeric" placeholder="25" min="1" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
       <div class="space-y-1.5"><label for="heightInput" class="block text-xs font-semibold text-slate-600">Boy (cm)</label>
-        <input id="heightInput" type="number" inputmode="numeric" placeholder="175" min="130" max="225" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+        <input id="heightInput" type="number" inputmode="decimal" placeholder="175" min="1" step="0.1" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
       <div class="space-y-1.5"><label for="weightInput" class="block text-xs font-semibold text-slate-600">Kilo (kg)</label>
-        <input id="weightInput" type="number" inputmode="decimal" placeholder="75" min="35" max="220" step="0.1" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+        <input id="weightInput" type="number" inputmode="decimal" placeholder="75" min="1" step="0.1" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
     </div>
 
     <div class="space-y-1.5">
@@ -223,7 +223,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="font-display font-bold text-sm text-slate-900">Hedef Kilo &amp; Tahmini Süre</div>
       <p class="text-xs text-slate-500">Ulaşmak istediğin kiloyu gir; mevcut kalorine göre tahmini haftayı hesaplayalım.</p>
       <div class="flex items-center gap-2">
-        <input id="goalWeightInput" type="number" inputmode="decimal" placeholder="Hedef kg" aria-label="Hedef kilo (kg)" class="field-input w-32 py-2 px-3 rounded-xl text-center font-bold tabular-nums" />
+        <input id="goalWeightInput" type="number" inputmode="decimal" min="1" step="0.1" placeholder="Hedef kg" aria-label="Hedef kilo (kg)" class="field-input w-32 py-2 px-3 rounded-xl text-center font-bold tabular-nums" />
         <button type="button" id="calcGoalDateBtn" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors">Tarihi Hesapla</button>
       </div>
       <div id="goalDateResult" class="hidden text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></div>
@@ -312,7 +312,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="flex gap-2">
       <input id="foodSearchInput" type="search" placeholder="Besin ara (tavuk, pilav, yumurta, yulaf...)" aria-label="Besin ara" class="field-input flex-1 min-w-0 py-2.5 px-3 rounded-xl font-medium" />
       <div class="flex items-center gap-1 bg-slate-50 border border-slate-300 rounded-xl px-2.5">
-        <input id="foodGramInput" type="number" inputmode="decimal" value="100" min="10" max="2000" aria-label="Gram" class="w-14 bg-transparent text-center text-slate-900 font-bold tabular-nums focus:outline-none" /><span class="text-xs text-slate-500 font-semibold">gr</span>
+        <input id="foodGramInput" type="number" inputmode="decimal" value="100" min="1" aria-label="Gram" class="w-14 bg-transparent text-center text-slate-900 font-bold tabular-nums focus:outline-none" /><span class="text-xs text-slate-500 font-semibold">gr</span>
       </div>
     </div>
     <div id="foodSearchResults" class="space-y-2"></div>
@@ -326,8 +326,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <h3 class="font-display font-bold text-base text-slate-900">1RM (Maksimum Tekrar) Hesaplayıcı</h3>
     <p class="text-xs text-slate-500">Bench Press, Squat veya Deadlift kaldırış ağırlığını ve tekrar sayısını gir, Epley formülüyle tek tekrardaki tahmini maksimum gücünü öğren.</p>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="rmWeightInput" type="number" inputmode="decimal" min="1" max="500" aria-label="Kaldırılan ağırlık (kg)" placeholder="Ağırlık (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="rmRepsInput" type="number" inputmode="numeric" min="1" max="30" aria-label="Tekrar sayısı" placeholder="Tekrar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="rmWeightInput" type="number" inputmode="decimal" min="1" aria-label="Kaldırılan ağırlık (kg)" placeholder="Ağırlık (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="rmRepsInput" type="number" inputmode="numeric" min="1" aria-label="Tekrar sayısı" placeholder="Tekrar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <button type="button" id="calcRmBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">1RM Hesapla</button>
     <div id="rmResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Tahmini 1RM: <span class="text-emerald-700">0 kg</span></div>
@@ -336,10 +336,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <h3 class="font-display font-bold text-base text-slate-900">Vücut Yağ Oranı Hesaplama (US Navy)</h3>
     <p class="text-xs text-slate-500">Mezura ile boyun, bel çevresi ve kadınlarda kalça ölçüsü gerekir. Boyun için Makro sekmesinde boyunu girmiş olmalısın.</p>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="waistInput" type="number" inputmode="decimal" min="45" max="180" aria-label="Bel çevresi (cm)" placeholder="Bel (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="neckInput" type="number" inputmode="decimal" min="25" max="65" aria-label="Boyun çevresi (cm)" placeholder="Boyun (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="waistInput" type="number" inputmode="decimal" min="1" aria-label="Bel çevresi (cm)" placeholder="Bel (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="neckInput" type="number" inputmode="decimal" min="1" aria-label="Boyun çevresi (cm)" placeholder="Boyun (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
-    <div id="hipInputWrap" class="hidden"><input id="hipInput" type="number" inputmode="decimal" min="55" max="180" aria-label="Kalça çevresi (cm)" placeholder="Kalça (cm)" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+    <div id="hipInputWrap" class="hidden"><input id="hipInput" type="number" inputmode="decimal" min="1" aria-label="Kalça çevresi (cm)" placeholder="Kalça (cm)" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
     <button type="button" id="calcBfBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Yağ Oranını Hesapla</button>
     <div id="bfResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Tahmini Yağ Oranı: <span class="text-emerald-700">%0.0</span></div>
   </div>
@@ -349,7 +349,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <select id="cardioTypeSelect" aria-label="Aktivite türü" class="field-input py-2.5 px-3 rounded-xl font-medium">
         <option value="steps">Günlük Adım Sayısı</option><option value="walk">Tempolu Yürüyüş (dk)</option><option value="run">Orta Tempo Koşu (dk)</option><option value="rope">İp Atlama (dk)</option>
       </select>
-      <input id="cardioAmountInput" type="number" inputmode="numeric" placeholder="Adım / dk" aria-label="Miktar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="cardioAmountInput" type="number" inputmode="numeric" min="1" placeholder="Adım / dk" aria-label="Miktar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <button type="button" id="calcCardioBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Yakılan Kaloriyi Gör</button>
     <div id="cardioResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Yakılan Enerji: <span class="text-emerald-700">0 kcal</span></div>
@@ -640,11 +640,11 @@ function calculateAll({ showWarning = false } = {}) {
   const aR = $('ageInput').value, hR = $('heightInput').value, wR = $('weightInput').value;
   if (hR === '' || wR === '') return bad('Lütfen önce boy (cm) ve kilo (kg) değerlerini gir.');
   const h = Number(hR), w = Number(wR);
-  if (!(h >= 130 && h <= 225) || !(w >= 35 && w <= 220)) return bad('Boyu 130–225 cm, kiloyu 35–220 kg aralığında gir.');
+  if (!(h > 0) || !(w > 0)) return bad('Boy ve kilo sıfırdan büyük pozitif bir sayı olmalı.');
   const notes = [];
   let age = 25;
   if (aR === '') notes.push('Yaş girilmediği için 25 varsayıldı.');
-  else { age = Number(aR); if (!(age >= 10 && age <= 99)) return bad('Yaşı 10–99 arasında gir.'); }
+  else { age = Number(aR); if (!(age > 0)) return bad('Yaş sıfırdan büyük pozitif bir sayı olmalı.'); }
   if (age < 18) notes.push('18 yaş altı için bu tahminler uygun değildir; beslenme planını doktor veya diyetisyenle belirle.');
 
   state.age = age; state.height = h; state.weight = w; state.activity = parseFloat($('activitySelect').value) || 1.55;
@@ -693,7 +693,7 @@ $('calcGoalDateBtn').addEventListener('click', () => {
   const box = $('goalDateResult'); box.classList.remove('hidden');
   const tw = parseFloat($('goalWeightInput').value);
   if (!state.weight) { box.textContent = 'Önce mevcut kilonu girip hesaplama yap.'; return; }
-  if (!tw || tw < 35 || tw > 220) { box.textContent = 'Lütfen 35–220 kg arasında geçerli bir hedef kilo gir.'; return; }
+  if (!tw || tw <= 0) { box.textContent = 'Lütfen sıfırdan büyük geçerli bir hedef kilo gir.'; return; }
   const diff = Math.abs(state.weight - tw);
   if (diff < 0.1) { box.textContent = 'Zaten hedef kilondasın.'; return; }
   const lose = tw < state.weight; let rate, extra = '';
@@ -793,7 +793,6 @@ const mealMsg = m => { const e = $('mealMsg'); e.textContent = m || ''; e.classL
 $('addMealBtn').addEventListener('click', () => {
   const cal = Math.max(0, parseFloat($('mealCalInput').value) || 0), pro = Math.max(0, parseFloat($('mealProInput').value) || 0);
   if (!cal && !pro) { mealMsg('Kalori veya protein değerinden en az birini gir.'); return; }
-  if (cal > 5000 || pro > 500) { mealMsg('Değerler çok yüksek görünüyor; kalori ≤ 5000, protein ≤ 500 olmalı.'); return; }
   mealMsg('');
   state.meals.push({ name:$('mealNameInput').value.trim().slice(0,60) || 'Öğün', cal, pro });
   ['mealNameInput','mealCalInput','mealProInput'].forEach(i => $(i).value = '');
@@ -805,7 +804,7 @@ $('resetTrackerBtn').addEventListener('click', () => { state.meals = []; state.c
 
 function renderFoodSearch() {
   const q = norm($('foodSearchInput').value.trim()), box = $('foodSearchResults');
-  const g = Math.min(2000, Math.max(10, parseFloat($('foodGramInput').value) || 100));
+  const g = Math.max(1, parseFloat($('foodGramInput').value) || 100);
   if (!q) { box.innerHTML = ''; return; }
   const hits = FOODS_DB.filter(f => norm(f.name).includes(q));
   if (!hits.length) { box.innerHTML = '<div class="text-xs text-slate-500 py-2">Eşleşen besin bulunamadı. Öğünü elle ekleyebilirsin.</div>'; return; }
@@ -825,7 +824,7 @@ $('foodGramInput').addEventListener('input', renderFoodSearch);
 /* ---------- Ek hesaplayıcılar ---------- */
 $('calcRmBtn').addEventListener('click', () => {
   const w = Number($('rmWeightInput').value), r = Number($('rmRepsInput').value), box = $('rmResultBox');
-  if (!(w >= 1 && w <= 500 && Number.isInteger(r) && r >= 1 && r <= 30)) { box.innerHTML = 'Tahmini 1RM: <span class="text-emerald-700">0 kg</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Ağırlık 1–500 kg, tekrar 1–30 tam sayı olmalı.</span>'; return; }
+  if (!(w > 0 && Number.isInteger(r) && r >= 1)) { box.innerHTML = 'Tahmini 1RM: <span class="text-emerald-700">0 kg</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Ağırlık ve tekrar sayısı sıfırdan büyük olmalı.</span>'; return; }
   const rm = r === 1 ? w : Math.round(w*(1 + r/30));
   box.innerHTML = `Tahmini 1RM: <span class="text-emerald-700">${rm} kg</span>` + (r > 10 ? '<span class="block text-xs text-slate-500 font-normal mt-0.5">10 tekrarın üstünde tahmin güvenilirliği düşer.</span>' : '');
 });
@@ -833,7 +832,7 @@ $('calcBfBtn').addEventListener('click', () => {
   const waist = Number($('waistInput').value), neck = Number($('neckInput').value), hip = Number($('hipInput').value), box = $('bfResultBox'), f = state.gender === 'female';
   const msg = m => { box.innerHTML = `Tahmini Yağ Oranı: <span class="text-emerald-700">%0.0</span><span class="block text-xs text-slate-500 font-normal mt-0.5">${esc(m)}</span>`; };
   if (!state.height) return msg('Önce Makro sekmesinde boyunu girip hesapla.');
-  if (!(waist >= 45 && waist <= 180 && neck >= 25 && neck <= 65) || (f && !(hip >= 55 && hip <= 180))) return msg(f ? 'Bel, boyun ve kalça ölçüsünü gir.' : 'Bel ve boyun ölçüsünü gir.');
+  if (!(waist > 0 && neck > 0) || (f && !(hip > 0))) return msg(f ? 'Bel, boyun ve kalça ölçüsünü gir.' : 'Bel ve boyun ölçüsünü gir.');
   const d = f ? waist + hip - neck : waist - neck;
   if (d <= 0) return msg('Bel ölçün boyun ölçünden büyük olmalı; ölçümleri kontrol et.');
   let bf = f ? 495/(1.29579 - 0.35004*Math.log10(d) + 0.22100*Math.log10(state.height)) - 450
@@ -842,9 +841,9 @@ $('calcBfBtn').addEventListener('click', () => {
   box.innerHTML = `Tahmini Yağ Oranı: <span class="text-emerald-700">%${bf}</span>`;
 });
 $('calcCardioBtn').addEventListener('click', () => {
-  const t = $('cardioTypeSelect').value, a = Number($('cardioAmountInput').value), box = $('cardioResultBox'), max = t === 'steps' ? 100000 : 600;
+  const t = $('cardioTypeSelect').value, a = Number($('cardioAmountInput').value), box = $('cardioResultBox');
   if (!state.weight) { box.innerHTML = 'Yakılan Enerji: <span class="text-emerald-700">0 kcal</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Önce Makro sekmesinde kilonu girip hesapla.</span>'; return; }
-  if (!(a > 0 && a <= max)) { box.innerHTML = `Yakılan Enerji: <span class="text-emerald-700">0 kcal</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Değer 0 ile ${tr(max)} arasında olmalı.</span>`; return; }
+  if (!(a > 0)) { box.innerHTML = 'Yakılan Enerji: <span class="text-emerald-700">0 kcal</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Sıfırdan büyük bir değer gir.</span>'; return; }
   const k = { steps:0.042, walk:4.5, run:10.5, rope:11.5 }[t] * a * (state.weight/80);
   box.innerHTML = `Yakılan Enerji: <span class="text-emerald-700">~${Math.round(k)} kcal</span>`;
 });
@@ -888,7 +887,7 @@ $('presetList').innerHTML = PRESETS.map(([k,g]) => {
     ${k} kg ${g === 'lose' ? 'Yağ Yakımı' : 'Kas Yapımı'}<span class="block text-xs font-medium text-emerald-700 mt-0.5 tabular-nums">${tr(r.target)} kcal • ${r.protein} g protein</span></a></li>`;
 }).join('');
 function loadPresetPlan(kilo, hedef) {
-  if (kilo >= 35 && kilo <= 220) $('weightInput').value = kilo;
+  if (kilo > 0) $('weightInput').value = kilo;
   if (!$('heightInput').value) $('heightInput').value = 175;
   if (!$('ageInput').value) $('ageInput').value = 25;
   if (['lose','maintain','gain'].includes(hedef)) setGoal(hedef);
