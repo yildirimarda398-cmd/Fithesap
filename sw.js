@@ -1,19 +1,25 @@
-const CACHE_NAME = 'fithesap-v2026-clean';
-
-self.addEventListener('install', event => {
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.map(key => caches.delete(key)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
-});
+{
+"name": "FitHesap — Kalori, Makro ve Antrenman Planlayıcı",
+"short_name": "FitHesap",
+"description": "Ücretsiz günlük kalori, protein, karbonhidrat, yağ, su ihtiyacı hesaplama ve antrenman planlama aracı.",
+"start_url": "/",
+"display": "standalone",
+"background_color": "#f8fafc",
+"theme_color": "#ffffff",
+"orientation": "portrait-primary",
+"lang": "tr-TR",
+"icons": [
+{
+"src": "/icons/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any maskable"
+},
+{
+"src": "/icons/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
+}
