@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="tr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>FitHesap | Günlük Kalori, Protein, Su İhtiyacı Hesaplama ve Antrenman Programı</title>
-<meta name="description" content="FitHesap ile ücretsiz günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacını saniyeler içinde hesapla. Hazır PPL ve Üst/Alt antrenman programlarını kullan." />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>FitHesap | Günlük Kalori, Makro, Protein, Su İhtiyacı Hesaplama & Antrenman Programı</title>
+<meta name="description" content="FitHesap ile ücretsiz günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), BMR, TDEE, BMI, vücut yağ oranı ve su ihtiyacı hesapla. Hazır PPL, Full Body ve Üst/Alt antrenman programlarını kullan." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://fithesap.vercel.app/" />
 <link rel="manifest" href="/manifest.json" />
 <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 <link href="/icons/icon-192.png" rel="apple-touch-icon" />
-<meta name="theme-color" content="#020617" />
-<meta property="og:title" content="FitHesap — Günlük Makro, Su ve Antrenman Planlayıcı" />
-<meta property="og:description" content="Ücretsiz günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacını hesapla; haftalık antrenman programını oluştur." />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:title" content="FitHesap — Günlük Kalori, Makro, Su ve Antrenman Planlayıcı" />
+<meta property="og:description" content="Ücretsiz günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacını hesapla; haftalık fitness antrenman programını oluştur." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://fithesap.vercel.app/" />
 <meta property="og:image" content="https://fithesap.vercel.app/og-image.png" />
@@ -40,182 +40,210 @@ gtag('js',new Date());gtag('config','G-Q5V8MS1KHC');
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://fithesap.vercel.app/#organization","name":"FitHesap","url":"https://fithesap.vercel.app/","email":"iletisim.fithesap@gmail.com","logo":{"@type":"ImageObject","url":"https://fithesap.vercel.app/favicon.svg"}},
 {"@type":"WebSite","name":"FitHesap","url":"https://fithesap.vercel.app/","inLanguage":"tr-TR","@id":"https://fithesap.vercel.app/#website","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
-{"@type":"SoftwareApplication","name":"FitHesap","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://fithesap.vercel.app/","description":"Kalori, makro, su ihtiyacı ve antrenman planlama araçları.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"inLanguage":"tr-TR","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
+{"@type":"SoftwareApplication","name":"FitHesap","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://fithesap.vercel.app/","description":"Günlük kalori ihtiyacı, makro besinler, protein, su ihtiyacı, BMR, TDEE, 1RM, vücut yağ oranı hesaplama ve antrenman planlama araçları.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"inLanguage":"tr-TR","publisher":{"@id":"https://fithesap.vercel.app/#organization"}},
 {"@type":"FAQPage","@id":"https://fithesap.vercel.app/#faq","mainEntity":[
-{"@type":"Question","name":"FitHesap hangi hesaplamaları sunar?","acceptedAnswer":{"@type":"Answer","text":"FitHesap günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacı tahminleri ile antrenman planlama ve günlük takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI ve 1RM tahminleri de bulunur."}},
-{"@type":"Question","name":"FitHesap ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. FitHesap hesaplama ve planlama araçlarını ücretsiz olarak sunar; hesaplamaları kullanmak için üyelik gerekmez."}},
-{"@type":"Question","name":"Kalori ve makro sonuçları kesin midir?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Sonuçlar girilen bilgilere ve kullanılan denklemlere dayalı tahminlerdir. Gerçek ihtiyaç kişisel farklılıklara ve günlük aktiviteye göre değişebilir."}},
-{"@type":"Question","name":"FitHesap tıbbi veya diyetisyenlik hizmeti verir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. FitHesap genel bilgilendirme ve planlama aracıdır; tanı, tedavi veya kişiye özel tıbbi beslenme önerisi sunmaz."}}]}]}
+{"@type":"Question","name":"FitHesap hangi hesaplamaları sunar?","acceptedAnswer":{"@type":"Answer","text":"FitHesap günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), bazal metabolizma hızı (BMR), TDEE ve su ihtiyacı tahminleri ile PPL ve Üst/Alt antrenman planlama ve günlük kalori takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI, ideal kilo ve 1RM tahminleri de bulunur."}},
+{"@type":"Question","name":"Kilo vermek veya yağ yakmak için günde kaç kalori almalıyım?","acceptedAnswer":{"@type":"Answer","text":"Sağlıklı yağ yakımı (definasyon) için günlük toplam enerji harcamanızın (TDEE) 350 ile 500 kcal altında kalori açığı oluşturmak önerilir. FitHesap yaş, boy, kilo ve aktivite düzeyinize göre güvenli günlük kalori açığını otomatik hesaplar."}},
+{"@type":"Question","name":"Kas yapmak için günde kaç gram protein tüketmeliyim?","acceptedAnswer":{"@type":"Answer","text":"Hipertrofi ve kas kütlesi kazanımı (bulk) için vücut ağırlığının kilogramı başına günlük 1.6 ile 2.2 gram protein tüketimi önerilir."}},
+{"@type":"Question","name":"FitHesap ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. FitHesap tüm kalori hesaplama, makro hesaplama, besin kalori bulucu ve antrenman planlama araçlarını ücretsiz ve üyeliksiz olarak sunar."}},
+{"@type":"Question","name":"Kalori ve makro sonuçları kesin midir?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Sonuçlar girilen bilgilere ve bilimsel denklemlere (Mifflin-St Jeor, US Navy, Epley) dayalı tahminlerdir. Gerçek ihtiyaç kişisel metabolizma ve günlük fiziksel aktiviteye göre değişebilir."}}]}]}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Plus Jakarta Sans','sans-serif']}}}};</script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Plus Jakarta Sans','sans-serif']}}}};</script>
 
 <style>
-html,body{background-color:#020617!important;color:#f8fafc;margin:0;padding:0;min-height:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+html,body{background-color:#f8fafc!important;color:#0f172a;margin:0;padding:0;min-height:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden;font-feature-settings:"cv02","cv03","cv04","cv11"}
 header{padding-top:env(safe-area-inset-top,0px)}
 footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
-.glass-card{background:rgba(15,23,42,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(51,65,85,.55);box-shadow:0 20px 40px -15px rgba(0,0,0,.55)}
-.input-dark{background:rgba(2,6,23,.88);border:1px solid rgba(51,65,85,.8);color:#f8fafc;transition:all .2s ease}
-.input-dark::placeholder{color:rgba(148,163,184,.55);font-weight:700}
-.input-dark:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
-/* iOS Safari 16px altı inputlara zoom yapar */
+.tabular-nums{font-variant-numeric:tabular-nums}
+.surface-card{background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.03),0 8px 24px -16px rgba(15,23,42,.08)}
+.field-input{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.field-input::placeholder{color:#738196;font-weight:500}
+.field-input:focus{outline:none;border-color:#0f172a;background:#ffffff;box-shadow:0 0 0 3px rgba(15,23,42,.06)}
 input,select{font-size:16px!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #34d399;outline-offset:2px}
-.nav-pill{transition:all .2s ease;color:#94a3b8}
-.nav-pill.active{background:#10b981;color:#020617;font-weight:800;box-shadow:0 4px 14px rgba(16,185,129,.35)}
-.gender-btn.active,.goal-btn.active{background:rgba(16,185,129,.15);border-color:#10b981;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #059669;outline-offset:2px}
+.nav-pill{transition:all .15s ease;color:#64748b}
+.nav-pill:hover{color:#0f172a}
+.nav-pill.active{background:#ffffff;color:#0f172a;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.08),0 1px 1px rgba(15,23,42,.04)}
+.seg-btn{transition:all .15s ease;border:1px solid #e2e8f0;background:#f8fafc;color:#475569}
+.seg-btn:hover{border-color:#cbd5e1;color:#0f172a}
+.seg-btn.active{background:#0f172a;border-color:#0f172a;color:#ffffff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+<body class="min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
-<header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
-  <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-    <a href="#makro" id="brandLogoBtn" class="flex items-center gap-2.5 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shrink-0">
-      <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#e4e4e7" stroke-width="3.2" fill="#091512"/>
-        <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" stroke="#52525b" stroke-width="1.3" fill="none"/>
-        <rect x="15" y="25" width="3.5" height="14" rx="1.5" fill="#fff"/><rect x="20.5" y="20" width="5" height="24" rx="2" fill="#fff"/>
-        <rect x="25.5" y="30" width="13" height="4" rx="1" fill="#fff"/><rect x="38.5" y="20" width="5" height="24" rx="2" fill="#fff"/>
-        <rect x="45.5" y="25" width="3.5" height="14" rx="1.5" fill="#fff"/>
-      </svg>
-      <div class="leading-tight">
-        <div class="font-display font-black text-sm tracking-tight text-white">FİTHESAP</div>
-        <div class="text-[10px] font-bold tracking-widest text-emerald-400">SPOR • MAKRO • FORM</div>
+<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+  <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="#makro" id="brandLogoBtn" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
+      </div>
+      <div class="leading-none">
+        <div class="font-display font-extrabold text-base tracking-tight text-slate-900">FitHesap</div>
+        <div class="text-[10px] font-medium text-slate-500 mt-0.5">Beslenme &amp; Antrenman</div>
       </div>
     </a>
-    <button type="button" id="openInviteBtn" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[12px] flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all active:scale-95 shrink-0"><span aria-hidden="true">⚔️</span><span>Arkadaşınla Yarış</span></button>
+    <button type="button" id="openInviteBtn" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors shrink-0">
+      <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg>
+      <span>Arkadaşınla Yarış</span>
+    </button>
   </div>
-  <div class="max-w-3xl mx-auto px-3 pb-2.5">
-    <nav class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-slate-900/95 border border-slate-800/90" aria-label="Ana Menü">
-      <button type="button" data-page="1" class="nav-pill active py-2 px-1 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 truncate"><span aria-hidden="true">🔥</span><span>Makro</span></button>
-      <button type="button" data-page="2" class="nav-pill py-2 px-1 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 truncate"><span aria-hidden="true">🏋️</span><span>Program</span></button>
-      <button type="button" data-page="3" class="nav-pill py-2 px-1 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 truncate"><span aria-hidden="true">🍽️</span><span>Takip</span></button>
-      <button type="button" data-page="4" class="nav-pill py-2 px-1 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 truncate"><span aria-hidden="true">⚡</span><span>Hesaplar</span></button>
-      <button type="button" data-page="5" class="nav-pill py-2 px-1 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 truncate"><span aria-hidden="true">📚</span><span>Rehber</span></button>
+  <div class="max-w-2xl mx-auto px-4 pb-3">
+    <nav class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80" aria-label="Ana Menü">
+      <button type="button" data-page="1" class="nav-pill active py-1.5 px-1 rounded-lg text-xs font-semibold truncate">Makro</button>
+      <button type="button" data-page="2" class="nav-pill py-1.5 px-1 rounded-lg text-xs font-semibold truncate">Program</button>
+      <button type="button" data-page="3" class="nav-pill py-1.5 px-1 rounded-lg text-xs font-semibold truncate">Takip</button>
+      <button type="button" data-page="4" class="nav-pill py-1.5 px-1 rounded-lg text-xs font-semibold truncate">Araçlar</button>
+      <button type="button" data-page="5" class="nav-pill py-1.5 px-1 rounded-lg text-xs font-semibold truncate">Rehber</button>
     </nav>
   </div>
 </header>
 
-<div id="errBanner" class="hidden fixed bottom-3 inset-x-3 z-[60] max-w-md mx-auto p-3 rounded-2xl bg-rose-950 border border-rose-500/50 text-rose-200 text-xs font-semibold flex items-center justify-between gap-2" role="alert">
+<div id="errBanner" class="hidden fixed bottom-3 inset-x-3 z-[60] max-w-md mx-auto p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between gap-2 shadow-lg" role="alert">
   <span>Bir şeyler ters gitti. Sayfayı yenilersen düzelebilir.</span>
-  <button type="button" id="errClose" class="px-2 py-1 rounded-lg bg-rose-900" aria-label="Kapat">✕</button>
+  <button type="button" id="errClose" class="px-2 py-1 rounded bg-rose-100 text-rose-900" aria-label="Kapat">✕</button>
 </div>
 
-<main id="ana-sayfa" class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-5 space-y-6">
+<main id="ana-sayfa" class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 space-y-6">
 
 <!-- SAYFA 1 -->
-<section id="page1View" class="space-y-5">
-  <div class="text-center space-y-1.5 px-2">
-    <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-white leading-tight">Günlük <span class="text-emerald-400">Makro, Su ve Adım</span> Planını Oluştur</h1>
-    <p class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">Bilgilerini gir, günlük kalori ve protein hedefini saniyeler içinde hesapla.</p>
+<section id="page1View" class="space-y-6">
+  <div class="space-y-1.5">
+    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Ücretsiz Kalori &amp; Makro Hesaplayıcı</p>
+    <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">Günlük kalori, makro, protein ve su ihtiyacını belirle</h1>
+    <p class="text-sm text-slate-500">Vücut ölçülerini ve hedefini gir; sana özel bazal metabolizma hızı (BMR), TDEE, günlük kalori açığı veya kas kazanımı (bulk) planın anında oluşsun.</p>
   </div>
 
-  <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-emerald-400"></span><h2 class="font-display font-extrabold text-base sm:text-lg text-white">Vücut Bilgilerin</h2></div>
-      <button type="button" id="resetBtn" class="text-xs font-semibold text-slate-400 hover:text-emerald-400 transition-colors">Sıfırla</button>
+  <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+      <h2 class="font-display font-bold text-base text-slate-900">Vücut Bilgileri</h2>
+      <button type="button" id="resetBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors">Temizle</button>
     </div>
-    <div id="formWarningBox" class="hidden p-3 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-semibold" role="alert"></div>
-    <div id="formNote" class="hidden p-3 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-amber-200 text-xs font-semibold space-y-1"></div>
+    <div id="formWarningBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold" role="alert"></div>
+    <div id="formNote" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium space-y-1"></div>
 
-    <div class="space-y-1.5">
-      <span class="block text-[12px] font-bold uppercase tracking-wider text-slate-400">Cinsiyet</span>
+    <div class="space-y-2">
+      <span class="block text-xs font-semibold text-slate-600">Cinsiyet</span>
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" data-gender="male" aria-pressed="true" class="gender-btn active py-3 px-4 rounded-2xl border border-slate-700/80 bg-slate-950/70 font-bold text-sm text-slate-300 flex items-center justify-center gap-2 transition-all"><span aria-hidden="true">♂</span><span>Erkek</span></button>
-        <button type="button" data-gender="female" aria-pressed="false" class="gender-btn py-3 px-4 rounded-2xl border border-slate-700/80 bg-slate-950/70 font-bold text-sm text-slate-300 flex items-center justify-center gap-2 transition-all"><span aria-hidden="true">♀</span><span>Kadın</span></button>
+        <button type="button" data-gender="male" aria-pressed="true" class="gender-btn seg-btn active py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">Erkek</button>
+        <button type="button" data-gender="female" aria-pressed="false" class="gender-btn seg-btn py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">Kadın</button>
       </div>
     </div>
 
-    <div class="grid grid-cols-3 gap-2">
-      <div class="space-y-1"><label for="ageInput" class="block text-[12px] font-semibold text-slate-400">Yaş</label>
-        <input id="ageInput" type="number" inputmode="numeric" placeholder="25" min="10" max="99" class="input-dark w-full py-3 px-2 rounded-2xl text-center font-display font-extrabold" /></div>
-      <div class="space-y-1"><label for="heightInput" class="block text-[12px] font-semibold text-slate-400">Boy (cm)</label>
-        <input id="heightInput" type="number" inputmode="numeric" placeholder="175" min="130" max="225" class="input-dark w-full py-3 px-2 rounded-2xl text-center font-display font-extrabold" /></div>
-      <div class="space-y-1"><label for="weightInput" class="block text-[12px] font-semibold text-slate-400">Kilo (kg)</label>
-        <input id="weightInput" type="number" inputmode="decimal" placeholder="75" min="35" max="220" step="0.1" class="input-dark w-full py-3 px-2 rounded-2xl text-center font-display font-extrabold" /></div>
+    <div class="grid grid-cols-3 gap-3">
+      <div class="space-y-1.5"><label for="ageInput" class="block text-xs font-semibold text-slate-600">Yaş</label>
+        <input id="ageInput" type="number" inputmode="numeric" placeholder="25" min="10" max="99" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+      <div class="space-y-1.5"><label for="heightInput" class="block text-xs font-semibold text-slate-600">Boy (cm)</label>
+        <input id="heightInput" type="number" inputmode="numeric" placeholder="175" min="130" max="225" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+      <div class="space-y-1.5"><label for="weightInput" class="block text-xs font-semibold text-slate-600">Kilo (kg)</label>
+        <input id="weightInput" type="number" inputmode="decimal" placeholder="75" min="35" max="220" step="0.1" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
     </div>
 
     <div class="space-y-1.5">
-      <label for="activitySelect" class="block text-[12px] font-bold uppercase tracking-wider text-slate-400">Haftalık Antrenman / Hareket</label>
-      <select id="activitySelect" class="input-dark w-full py-3 px-3.5 rounded-2xl font-semibold">
+      <label for="activitySelect" class="block text-xs font-semibold text-slate-600">Haftalık Aktivite Düzeyi</label>
+      <select id="activitySelect" class="field-input w-full py-2.5 px-3.5 rounded-xl font-medium">
         <option value="1.2">Hareketsiz (Masa başı, spor yok)</option>
-        <option value="1.375">Az Aktif (Haftada 1-2 gün hafif spor)</option>
-        <option value="1.55" selected>Orta Aktif (Haftada 3-5 gün antrenman)</option>
-        <option value="1.725">Çok Aktif (Haftada 6-7 gün yoğun spor)</option>
+        <option value="1.375">Az Aktif (Haftada 1–2 gün hafif spor)</option>
+        <option value="1.55" selected>Orta Aktif (Haftada 3–5 gün antrenman)</option>
+        <option value="1.725">Çok Aktif (Haftada 6–7 gün yoğun spor)</option>
       </select>
     </div>
 
-    <div class="space-y-1.5">
-      <span class="block text-[12px] font-bold uppercase tracking-wider text-slate-400">Hedefin Nedir?</span>
+    <div class="space-y-2">
+      <span class="block text-xs font-semibold text-slate-600">Hedef</span>
       <div class="grid grid-cols-3 gap-2">
-        <button type="button" data-goal="lose" aria-pressed="false" class="goal-btn py-3 px-2 rounded-2xl border border-slate-700/80 bg-slate-950/70 flex flex-col items-center gap-1 text-slate-300 transition-all"><span class="text-base" aria-hidden="true">🔥</span><span class="font-bold text-xs">Yağ Yakımı</span></button>
-        <button type="button" data-goal="maintain" aria-pressed="true" class="goal-btn active py-3 px-2 rounded-2xl border border-slate-700/80 bg-slate-950/70 flex flex-col items-center gap-1 text-slate-300 transition-all"><span class="text-base" aria-hidden="true">⚖️</span><span class="font-bold text-xs">Form Koru</span></button>
-        <button type="button" data-goal="gain" aria-pressed="false" class="goal-btn py-3 px-2 rounded-2xl border border-slate-700/80 bg-slate-950/70 flex flex-col items-center gap-1 text-slate-300 transition-all"><span class="text-base" aria-hidden="true">💪</span><span class="font-bold text-xs">Kas Yap</span></button>
+        <button type="button" data-goal="lose" aria-pressed="false" class="goal-btn seg-btn py-2.5 px-2 rounded-xl font-semibold text-xs">Yağ Yakımı</button>
+        <button type="button" data-goal="maintain" aria-pressed="true" class="goal-btn seg-btn active py-2.5 px-2 rounded-xl font-semibold text-xs">Form Koru</button>
+        <button type="button" data-goal="gain" aria-pressed="false" class="goal-btn seg-btn py-2.5 px-2 rounded-xl font-semibold text-xs">Kas Yap</button>
       </div>
     </div>
 
-    <button type="button" id="calculateBtn" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-black text-sm tracking-wide shadow-lg shadow-emerald-500/25 transition-all active:scale-[0.99]">HESAPLA &amp; PLANI OLUŞTUR →</button>
+    <button type="button" id="calculateBtn" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm tracking-tight transition-colors">Planı Hesapla</button>
   </div>
 
-  <p id="emptyHint" class="text-center text-xs text-slate-400 px-4">Boy ve kilonu girip hesapla; kalori, makro ve su hedefin burada görünecek.</p>
+  <p id="emptyHint" class="text-center text-xs text-slate-500">Boy ve kilonu girip hesapladığında günlük kalori ve makro dağılımın burada açılır.</p>
 
-  <div id="resultsContainer" class="hidden space-y-4">
-    <div class="glass-card rounded-3xl p-5 sm:p-6 text-center space-y-4">
-      <div id="goalBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold text-[12px] tracking-wider uppercase">FORM KORUMA PLANI</div>
-      <div>
-        <div class="flex items-baseline justify-center gap-2"><span id="targetCaloriesEl" class="font-display font-black text-4xl sm:text-5xl text-white">0</span><span class="text-sm font-bold text-slate-400">kcal / gün</span></div>
-        <p class="text-xs text-slate-400 mt-1">Bazal Metabolizma: <strong id="bmrEl" class="text-slate-200">0</strong> kcal • Günlük Harcama: <strong id="tdeeEl" class="text-slate-200">0</strong> kcal</p>
-      </div>
-      <div class="flex justify-center py-1">
-        <div class="relative w-28 h-28 flex items-center justify-center">
-          <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#1e293b" stroke-width="8" fill="none"/><circle id="bmiCircle" cx="50" cy="50" r="42" stroke="#10b981" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Vücut Kitle</span><span id="bmiValueEl" class="font-display font-black text-lg text-white">0.0</span><span id="bmiCategoryEl" class="text-[11px] font-bold text-emerald-400">-</span></div>
+  <div id="resultsContainer" class="hidden space-y-5">
+    <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span id="goalBadge" class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[11px] tracking-wide uppercase">FORM KORUMA PLANI</span>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="targetCaloriesEl" class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 tabular-nums">0</span>
+            <span class="text-sm font-semibold text-slate-500">kcal / gün</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5 tabular-nums">BMR: <strong id="bmrEl" class="text-slate-800">0</strong> kcal<br>Günlük Harcama: <strong id="tdeeEl" class="text-slate-800">0</strong> kcal</p>
+        </div>
+        <div class="relative w-24 h-24 flex items-center justify-center shrink-0">
+          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#e2e8f0" stroke-width="8" fill="none"/><circle id="bmiCircle" cx="50" cy="50" r="42" stroke="#059669" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">BMI</span><span id="bmiValueEl" class="font-display font-extrabold text-sm text-slate-900 tabular-nums">0.0</span><span id="bmiCategoryEl" class="text-[10px] font-semibold text-emerald-700 text-center leading-tight px-2">-</span></div>
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80">
-        <div class="p-3 rounded-2xl bg-slate-950/75 border border-emerald-500/25"><div class="text-[11px] font-extrabold text-emerald-400 uppercase">Protein</div><div id="proteinGramsEl" class="font-display font-black text-xl text-white mt-0.5">0g</div><div id="proteinPctEl" class="text-[12px] text-slate-400">%0</div></div>
-        <div class="p-3 rounded-2xl bg-slate-950/75 border border-sky-500/25"><div class="text-[11px] font-extrabold text-sky-400 uppercase truncate">Karbonhidrat</div><div id="carbGramsEl" class="font-display font-black text-xl text-white mt-0.5">0g</div><div id="carbPctEl" class="text-[12px] text-slate-400">%0</div></div>
-        <div class="p-3 rounded-2xl bg-slate-950/75 border border-amber-500/25"><div class="text-[11px] font-extrabold text-amber-400 uppercase leading-tight">Sağlıklı Yağ</div><div id="fatGramsEl" class="font-display font-black text-xl text-white mt-0.5">0g</div><div id="fatPctEl" class="text-[12px] text-slate-400">%0</div></div>
+
+      <!-- Makro Dağılımı -->
+      <div class="space-y-3">
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden flex">
+          <div id="macroBarP" class="bg-emerald-600 h-full transition-all" style="width:30%"></div>
+          <div id="macroBarC" class="bg-emerald-400 h-full transition-all" style="width:45%"></div>
+          <div id="macroBarF" class="bg-emerald-200 h-full transition-all" style="width:25%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-2.5 pt-2 rounded-xl bg-slate-50 border border-slate-200/70 border-t-[3px] border-t-emerald-600">
+            <div class="flex items-center text-[12px] font-semibold text-slate-600 whitespace-nowrap"><span>Protein</span></div>
+            <div id="proteinGramsEl" class="font-display font-extrabold text-xl text-slate-900 tabular-nums mt-1">0g</div>
+            <div id="proteinPctEl" class="text-xs text-slate-500 tabular-nums">%0</div>
+          </div>
+          <div class="p-2.5 pt-2 rounded-xl bg-slate-50 border border-slate-200/70 border-t-[3px] border-t-emerald-400">
+            <div class="flex items-center text-[12px] font-semibold text-slate-600 whitespace-nowrap"><span>Karbonhidrat</span></div>
+            <div id="carbGramsEl" class="font-display font-extrabold text-xl text-slate-900 tabular-nums mt-1">0g</div>
+            <div id="carbPctEl" class="text-xs text-slate-500 tabular-nums">%0</div>
+          </div>
+          <div class="p-2.5 pt-2 rounded-xl bg-slate-50 border border-slate-200/70 border-t-[3px] border-t-emerald-200">
+            <div class="flex items-center text-[12px] font-semibold text-slate-600 whitespace-nowrap"><span>Yağ</span></div>
+            <div id="fatGramsEl" class="font-display font-extrabold text-xl text-slate-900 tabular-nums mt-1">0g</div>
+            <div id="fatPctEl" class="text-xs text-slate-500 tabular-nums">%0</div>
+          </div>
+        </div>
       </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+        <div class="p-2.5 rounded-xl bg-slate-50/70"><div class="text-[11px] text-slate-500 font-medium">Günlük Su</div><div id="waterNeedEl" class="font-display font-bold text-sm text-slate-900 tabular-nums mt-0.5">0.0 Litre</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-50/70"><div class="text-[11px] text-slate-500 font-medium">Adım Hedefi</div><div id="stepGoalEl" class="font-display font-bold text-sm text-slate-900 tabular-nums mt-0.5">0</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-50/70"><div class="text-[11px] text-slate-500 font-medium">Kreatin (Ops.)</div><div id="creatineEl" class="font-display font-bold text-sm text-slate-900 tabular-nums mt-0.5">0.0 gr/gün</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-50/70"><div class="text-[11px] text-slate-500 font-medium">Öğün Düzeni</div><div id="mealAdviceEl" class="font-display font-bold text-sm text-slate-900 mt-0.5">-</div></div>
+      </div>
+    </div>
+
+    <div class="surface-card rounded-2xl p-5 space-y-3">
+      <div class="font-display font-bold text-sm text-slate-900">Hedef Kilo &amp; Tahmini Süre</div>
+      <p class="text-xs text-slate-500">Ulaşmak istediğin kiloyu gir; mevcut kalorine göre tahmini haftayı hesaplayalım.</p>
+      <div class="flex items-center gap-2">
+        <input id="goalWeightInput" type="number" inputmode="decimal" placeholder="Hedef kg" aria-label="Hedef kilo (kg)" class="field-input w-32 py-2 px-3 rounded-xl text-center font-bold tabular-nums" />
+        <button type="button" id="calcGoalDateBtn" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors">Tarihi Hesapla</button>
+      </div>
+      <div id="goalDateResult" class="hidden text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></div>
+    </div>
+
+    <div id="suppBox" class="hidden surface-card rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-display font-bold text-sm text-slate-900">Hedefine Göre Sık Tercih Edilen Takviyeler</div>
+        <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600 shrink-0">Reklam</span>
+      </div>
+      <p class="text-xs text-slate-500">Bu bölümdeki bağlantılar iş ortaklığı bağlantılarıdır.</p>
+      <div id="suppList" class="space-y-2"></div>
+      <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed">Takviyeler dengeli beslenmenin yerini tutmaz. Böbrek rahatsızlığın varsa, hamileysen veya emziriyorsan ya da düzenli ilaç kullanıyorsan takviye kullanmadan önce doktoruna danış.</p>
     </div>
 
     <div class="grid grid-cols-2 gap-2.5">
-      <div class="glass-card rounded-2xl p-3.5 space-y-1"><div class="text-base" aria-hidden="true">💧</div><div class="text-[12px] text-slate-400">Günlük Su</div><div id="waterNeedEl" class="font-display font-black text-base text-white">0.0 Litre</div></div>
-      <div class="glass-card rounded-2xl p-3.5 space-y-1"><div class="text-base" aria-hidden="true">👟</div><div class="text-[12px] text-slate-400">Adım Hedefi</div><div id="stepGoalEl" class="font-display font-black text-base text-white">0</div></div>
-      <div class="glass-card rounded-2xl p-3.5 space-y-1"><div class="text-base" aria-hidden="true">⚡</div><div class="text-[12px] text-slate-400">Kreatin (Ops.)</div><div id="creatineEl" class="font-display font-black text-base text-white">0.0 gr/gün</div></div>
-      <div class="glass-card rounded-2xl p-3.5 space-y-1"><div class="text-base" aria-hidden="true">⏱️</div><div class="text-[12px] text-slate-400">Öğün Önerisi</div><div id="mealAdviceEl" class="font-display font-black text-base text-white">-</div></div>
-    </div>
-
-    <div class="glass-card rounded-2xl p-4 space-y-3">
-      <div class="font-display font-extrabold text-sm text-emerald-400 flex items-center gap-1.5"><span aria-hidden="true">🎯</span><span>Hedef Kilo &amp; Tahmini Tarih</span></div>
-      <p class="text-xs text-slate-400">Hedef kilonu yaz, tahmini kaç haftada ulaşacağını hesaplayalım.</p>
-      <div class="flex items-center gap-2">
-        <input id="goalWeightInput" type="number" inputmode="decimal" placeholder="Hedef kg" aria-label="Hedef kilo (kg)" class="input-dark w-32 py-2.5 px-3 rounded-xl text-center font-bold" />
-        <button type="button" id="calcGoalDateBtn" class="py-2.5 px-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs hover:bg-emerald-500/30 transition-all">Tarihi Gör</button>
-      </div>
-      <div id="goalDateResult" class="hidden text-xs text-slate-200 bg-slate-950/75 border border-slate-800 rounded-xl p-3"></div>
-    </div>
-
-    <div id="suppBox" class="hidden glass-card rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="font-display font-extrabold text-sm text-emerald-400 flex items-center gap-1.5"><span aria-hidden="true">🧴</span><span>Hedefine Göre Sık Tercih Edilen Takviyeler</span></div>
-        <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-bold text-slate-300 shrink-0">Reklam</span>
-      </div>
-      <p class="text-[12px] text-slate-400">Bu bölümdeki bağlantılar iş ortaklığı bağlantılarıdır.</p>
-      <div id="suppList" class="space-y-2"></div>
-      <p class="text-[12px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 leading-relaxed">Takviyeler dengeli beslenmenin yerini tutmaz. Böbrek rahatsızlığın varsa, hamileysen veya emziriyorsan ya da düzenli ilaç kullanıyorsan takviye kullanmadan önce doktoruna danış.</p>
-    </div>
-
-    <div class="space-y-2.5 pt-1">
-      <button type="button" id="goToWorkoutBtn" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-emerald-900/60 transition-all"><span aria-hidden="true">🏋️</span><span>Antrenman Programı</span></button>
-      <button type="button" id="goToTrackerBtn" class="w-full py-3.5 px-4 rounded-2xl bg-sky-950/80 border border-sky-500/40 text-sky-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-sky-900/60 transition-all"><span aria-hidden="true">🍽️</span><span>Öğün &amp; Su Takibi</span></button>
-      <button type="button" id="openStoryModalBtn" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-800 transition-all"><span aria-hidden="true">📸</span><span>Story Kartı</span></button>
-      <button type="button" id="sharePlanChallengeBtn" class="w-full py-3.5 px-4 rounded-2xl bg-amber-950/70 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-amber-900/50 transition-all"><span aria-hidden="true">⚔️</span><span>Arkadaşınla Yarış</span></button>
+      <button type="button" id="goToWorkoutBtn" class="py-3 px-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-800 font-semibold text-xs transition-colors">Antrenman Programı →</button>
+      <button type="button" id="goToTrackerBtn" class="py-3 px-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-800 font-semibold text-xs transition-colors">Öğün &amp; Su Takibi →</button>
+      <button type="button" id="openStoryModalBtn" class="py-3 px-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-800 font-semibold text-xs transition-colors">Story Özet Kartı</button>
+      <button type="button" id="sharePlanChallengeBtn" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors">Arkadaşınla Yarış</button>
     </div>
   </div>
 </section>
@@ -223,68 +251,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- SAYFA 2 -->
 <section id="page2View" class="hidden space-y-5">
   <div class="space-y-1">
-    <h2 class="font-display font-black text-xl sm:text-2xl text-white">Haftalık Antrenman Programı</h2>
-    <p class="text-xs text-slate-400">Bir split seç, yaptığın egzersizlere tik at ve dinlenme sayacını kullan. PPL’yi haftada 3 gün ya da iki tur (6 gün) uygulayabilirsin.</p>
+    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Haftalık Fitness &amp; Vücut Geliştirme Antrenman Programı</h2>
+    <p class="text-xs sm:text-sm text-slate-500">Hipertrofi ve güç artışı için PPL (Push Pull Legs) veya Üst/Alt (Upper Lower) split seç, tamamladığın hareketleri işaretle ve set arası dinlenme sayacını kullan.</p>
   </div>
   <div class="grid grid-cols-2 gap-2.5">
-    <button type="button" data-split="ppl" aria-pressed="true" class="split-btn py-3 px-3 rounded-2xl border border-emerald-500 bg-emerald-500/15 text-white font-bold text-xs">🔥 İtiş - Çekiş - Bacak (PPL)</button>
-    <button type="button" data-split="ul" aria-pressed="false" class="split-btn py-3 px-3 rounded-2xl border border-slate-700 bg-slate-900/80 text-slate-300 font-bold text-xs">⚡ Üst / Alt Vücut (4 Gün)</button>
+    <button type="button" data-split="ppl" aria-pressed="true" class="split-btn seg-btn active py-2.5 px-3 rounded-xl font-semibold text-xs">İtiş – Çekiş – Bacak (PPL)</button>
+    <button type="button" data-split="ul" aria-pressed="false" class="split-btn seg-btn py-2.5 px-3 rounded-xl font-semibold text-xs">Üst / Alt Vücut (4 Gün)</button>
   </div>
-  <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-    <div><div class="text-[12px] font-bold text-emerald-400 uppercase">⏱️ Set Arası Dinlenme</div><div id="restTimerDisplay" class="font-display font-black text-2xl text-white" aria-live="off">01:30</div></div>
+  <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
+    <div><div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Set Arası Dinlenme</div><div id="restTimerDisplay" class="font-display font-extrabold text-2xl text-slate-900 tabular-nums mt-0.5" aria-live="off">01:30</div></div>
     <div class="flex items-center gap-1.5">
-      <button type="button" data-rest="60" class="rest-preset px-2.5 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">60sn</button>
-      <button type="button" data-rest="90" class="rest-preset px-2.5 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">90sn</button>
-      <button type="button" id="toggleRestTimerBtn" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Başlat</button>
+      <button type="button" data-rest="60" class="rest-preset px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">60 sn</button>
+      <button type="button" data-rest="90" class="rest-preset px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">90 sn</button>
+      <button type="button" id="toggleRestTimerBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Başlat</button>
     </div>
   </div>
   <div id="workoutPlanContainer" class="space-y-3"></div>
 </section>
 
 <!-- SAYFA 3 -->
-<section id="page3View" class="hidden space-y-4">
+<section id="page3View" class="hidden space-y-5">
   <div class="flex items-center justify-between gap-2">
-    <div><h2 class="font-display font-black text-xl sm:text-2xl text-white">Günlük Öğün &amp; Su Takibi</h2><p class="text-xs text-slate-400">Yediklerini ekle, kalan makronu ve suyunu takip et. Veriler her gün otomatik sıfırlanır.</p></div>
-    <button type="button" id="resetTrackerBtn" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 hover:text-rose-400 shrink-0">Tümünü Sıfırla</button>
+    <div><h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Günlük Kalori, Öğün &amp; Su Takibi</h2><p class="text-xs text-slate-500">Yediklerini ekle, kalan makronu ve suyunu takip et. Kayıtlar her gün sıfırlanır.</p></div>
+    <button type="button" id="resetTrackerBtn" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:text-rose-600 shrink-0">Sıfırla</button>
   </div>
-  <div class="glass-card rounded-3xl p-4 space-y-3">
-    <h3 class="font-display font-extrabold text-sm text-white">➕ Öğün Ekle</h3>
+  <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+    <h3 class="font-display font-bold text-sm text-slate-900">Öğün Ekle</h3>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <input id="mealNameInput" type="text" maxlength="60" placeholder="Öğün adı (örn: Tavuk Pilav)" aria-label="Öğün adı" class="input-dark py-2.5 px-3 rounded-xl font-semibold" />
-      <input id="mealCalInput" type="number" inputmode="decimal" min="0" placeholder="Kalori (kcal)" aria-label="Kalori" class="input-dark py-2.5 px-3 rounded-xl font-semibold" />
-      <input id="mealProInput" type="number" inputmode="decimal" min="0" placeholder="Protein (gr)" aria-label="Protein" class="input-dark py-2.5 px-3 rounded-xl font-semibold" />
+      <input id="mealNameInput" type="text" maxlength="60" placeholder="Öğün adı (Tavuk Pilav)" aria-label="Öğün adı" class="field-input py-2.5 px-3 rounded-xl font-medium" />
+      <input id="mealCalInput" type="number" inputmode="decimal" min="0" placeholder="Kalori (kcal)" aria-label="Kalori" class="field-input py-2.5 px-3 rounded-xl font-medium tabular-nums" />
+      <input id="mealProInput" type="number" inputmode="decimal" min="0" placeholder="Protein (gr)" aria-label="Protein" class="field-input py-2.5 px-3 rounded-xl font-medium tabular-nums" />
     </div>
-    <p id="mealMsg" class="hidden text-xs text-rose-300 font-semibold" role="alert"></p>
-    <button type="button" id="addMealBtn" class="w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Öğünü Listeye Ekle</button>
+    <p id="mealMsg" class="hidden text-xs text-rose-600 font-semibold" role="alert"></p>
+    <button type="button" id="addMealBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Listeye Ekle</button>
     <div id="mealLogList" class="space-y-2 pt-1"></div>
   </div>
   <div class="space-y-3">
-    <div class="glass-card rounded-2xl p-4 space-y-2">
-      <div class="flex justify-between text-xs font-bold"><span class="text-slate-400 uppercase">Kalori Durumu</span><span id="calProgressText" class="text-emerald-400">0 / 0 kcal</span></div>
-      <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden"><div id="calProgressBar" class="h-full bg-emerald-400 transition-all" style="width:0%"></div></div>
-      <div id="calRemainingText" class="text-[12px] text-slate-400">Önce Makro sekmesinde hedefini hesapla.</div>
+    <div class="surface-card rounded-2xl p-4 space-y-2">
+      <div class="flex justify-between text-xs font-semibold"><span class="text-slate-500">Kalori Durumu</span><span id="calProgressText" class="text-slate-900 tabular-nums">0 / 0 kcal</span></div>
+      <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div id="calProgressBar" class="h-full bg-emerald-600 transition-all" style="width:0%"></div></div>
+      <div id="calRemainingText" class="text-xs text-slate-500">Önce Makro sekmesinde hedefini hesapla.</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 space-y-2">
-      <div class="flex justify-between text-xs font-bold"><span class="text-slate-400 uppercase">Protein Durumu</span><span id="proProgressText" class="text-sky-400">0 / 0 gr</span></div>
-      <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden"><div id="proProgressBar" class="h-full bg-sky-400 transition-all" style="width:0%"></div></div>
-      <div id="proRemainingText" class="text-[12px] text-slate-400">Hedefe 0 gr protein kaldı</div>
+    <div class="surface-card rounded-2xl p-4 space-y-2">
+      <div class="flex justify-between text-xs font-semibold"><span class="text-slate-500">Protein Durumu</span><span id="proProgressText" class="text-slate-900 tabular-nums">0 / 0 gr</span></div>
+      <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div id="proProgressBar" class="h-full bg-emerald-600 transition-all" style="width:0%"></div></div>
+      <div id="proRemainingText" class="text-xs text-slate-500">Hedefe 0 gr protein kaldı</div>
     </div>
-    <div class="glass-card rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between text-xs font-bold"><span class="text-slate-400 uppercase">Su Tüketimi</span>
-        <div class="flex items-center gap-2.5"><span id="waterProgressText" class="text-cyan-400">0.0 / 0.0 L</span><button type="button" id="resetWaterBtn" class="text-[12px] font-bold text-rose-400 hover:text-rose-300 underline underline-offset-2">Sıfırla</button></div></div>
-      <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden"><div id="waterProgressBar" class="h-full bg-cyan-400 transition-all" style="width:0%"></div></div>
+    <div class="surface-card rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between text-xs font-semibold"><span class="text-slate-500">Su Tüketimi</span>
+        <div class="flex items-center gap-2.5"><span id="waterProgressText" class="text-slate-900 tabular-nums">0.0 / 0.0 L</span><button type="button" id="resetWaterBtn" class="text-xs font-semibold text-rose-600 hover:underline">Sıfırla</button></div></div>
+      <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div id="waterProgressBar" class="h-full bg-emerald-600 transition-all" style="width:0%"></div></div>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" data-water="0.25" class="add-water-btn py-2.5 rounded-xl bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 font-bold text-xs">+250 ml</button>
-        <button type="button" data-water="0.5" class="add-water-btn py-2.5 rounded-xl bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 font-bold text-xs">+500 ml</button>
+        <button type="button" data-water="0.25" class="add-water-btn py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 text-slate-800 font-semibold text-xs">+250 ml Bardak</button>
+        <button type="button" data-water="0.5" class="add-water-btn py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 text-slate-800 font-semibold text-xs">+500 ml Şişe</button>
       </div>
     </div>
   </div>
-  <div class="glass-card rounded-3xl p-4 space-y-3">
-    <div><h3 class="font-display font-extrabold text-sm text-white flex items-center gap-1.5"><span aria-hidden="true">🔍</span><span>Besin Kalori &amp; Protein Bulucu</span></h3><p class="text-[12px] text-slate-400 mt-0.5">Besin adını yaz, gramajı seçip tek tıkla öğünlerine ekle. Değerler pişmiş/hazır haliyle 100 g içindir.</p></div>
+  <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+    <div><h3 class="font-display font-bold text-sm text-slate-900">Besin Kalori &amp; Protein Cetveli</h3><p class="text-xs text-slate-500 mt-0.5">Tavuk göğsü, pirinç pilavı, yumurta, yulaf, somon, lor peyniri ve whey protein gibi besinlerin kaç kalori olduğunu ara (100 g baz alınır).</p></div>
     <div class="flex gap-2">
-      <input id="foodSearchInput" type="search" placeholder="Besin ara (tavuk, pilav...)" aria-label="Besin ara" class="input-dark flex-1 min-w-0 py-2.5 px-3 rounded-xl font-semibold" />
-      <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-xl px-2.5">
-        <input id="foodGramInput" type="number" inputmode="decimal" value="100" min="10" max="2000" aria-label="Gram" class="w-14 bg-transparent text-center text-emerald-400 font-extrabold focus:outline-none" /><span class="text-[12px] text-slate-400 font-bold">gr</span>
+      <input id="foodSearchInput" type="search" placeholder="Besin ara (tavuk, pilav, yumurta, yulaf...)" aria-label="Besin ara" class="field-input flex-1 min-w-0 py-2.5 px-3 rounded-xl font-medium" />
+      <div class="flex items-center gap-1 bg-slate-50 border border-slate-300 rounded-xl px-2.5">
+        <input id="foodGramInput" type="number" inputmode="decimal" value="100" min="10" max="2000" aria-label="Gram" class="w-14 bg-transparent text-center text-slate-900 font-bold tabular-nums focus:outline-none" /><span class="text-xs text-slate-500 font-semibold">gr</span>
       </div>
     </div>
     <div id="foodSearchResults" class="space-y-2"></div>
@@ -293,144 +321,189 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <!-- SAYFA 4 -->
 <section id="page4View" class="hidden space-y-4">
-  <h2 class="font-display font-black text-xl sm:text-2xl text-white">Ek Spor Hesaplayıcıları</h2>
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-    <h3 class="font-display font-extrabold text-base text-emerald-400">🏋️‍♂️ 1RM (Maksimum Tekrar) Hesaplayıcı</h3>
-    <p class="text-xs text-slate-400">Kaldırdığın ağırlığı ve tekrar sayısını gir, tek tekrarda maksimum gücünü öğren.</p>
+  <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Ek Spor &amp; Fitness Hesaplayıcıları</h2>
+  <div class="surface-card rounded-2xl p-5 space-y-3">
+    <h3 class="font-display font-bold text-base text-slate-900">1RM (Maksimum Tekrar) Hesaplayıcı</h3>
+    <p class="text-xs text-slate-500">Bench Press, Squat veya Deadlift kaldırış ağırlığını ve tekrar sayısını gir, Epley formülüyle tek tekrardaki tahmini maksimum gücünü öğren.</p>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="rmWeightInput" type="number" inputmode="decimal" min="1" max="500" aria-label="Kaldırılan ağırlık (kg)" placeholder="Ağırlık (kg)" class="input-dark py-2.5 px-2.5 rounded-xl text-center font-bold" />
-      <input id="rmRepsInput" type="number" inputmode="numeric" min="1" max="30" aria-label="Tekrar sayısı" placeholder="Tekrar" class="input-dark py-2.5 px-2.5 rounded-xl text-center font-bold" />
+      <input id="rmWeightInput" type="number" inputmode="decimal" min="1" max="500" aria-label="Kaldırılan ağırlık (kg)" placeholder="Ağırlık (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="rmRepsInput" type="number" inputmode="numeric" min="1" max="30" aria-label="Tekrar sayısı" placeholder="Tekrar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
-    <button type="button" id="calcRmBtn" class="w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">1RM Hesapla</button>
-    <div id="rmResultBox" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-display font-extrabold text-sm text-white" aria-live="polite">Tahmini 1RM: <span class="text-emerald-400">0 kg</span></div>
+    <button type="button" id="calcRmBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">1RM Hesapla</button>
+    <div id="rmResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Tahmini 1RM: <span class="text-emerald-700">0 kg</span></div>
   </div>
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-    <h3 class="font-display font-extrabold text-base text-sky-400">📏 Vücut Yağ Oranı (US Navy)</h3>
-    <p class="text-[12px] text-slate-400">Boyun, bel (göbek hizası) ve kadınlarda kalça ölçüsü gerekir. Boyun için Makro sekmesinde boyunu girmen lazım. Sonuç yalnızca yaklaşık tahmindir.</p>
+  <div class="surface-card rounded-2xl p-5 space-y-3">
+    <h3 class="font-display font-bold text-base text-slate-900">Vücut Yağ Oranı Hesaplama (US Navy)</h3>
+    <p class="text-xs text-slate-500">Mezura ile boyun, bel çevresi ve kadınlarda kalça ölçüsü gerekir. Boyun için Makro sekmesinde boyunu girmiş olmalısın.</p>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="waistInput" type="number" inputmode="decimal" min="45" max="180" aria-label="Bel çevresi (cm)" placeholder="Bel (cm)" class="input-dark py-2.5 px-2.5 rounded-xl text-center font-bold" />
-      <input id="neckInput" type="number" inputmode="decimal" min="25" max="65" aria-label="Boyun çevresi (cm)" placeholder="Boyun (cm)" class="input-dark py-2.5 px-2.5 rounded-xl text-center font-bold" />
+      <input id="waistInput" type="number" inputmode="decimal" min="45" max="180" aria-label="Bel çevresi (cm)" placeholder="Bel (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="neckInput" type="number" inputmode="decimal" min="25" max="65" aria-label="Boyun çevresi (cm)" placeholder="Boyun (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
-    <div id="hipInputWrap" class="hidden"><input id="hipInput" type="number" inputmode="decimal" min="55" max="180" aria-label="Kalça çevresi (cm)" placeholder="Kalça (cm)" class="input-dark w-full py-2.5 px-2.5 rounded-xl text-center font-bold" /></div>
-    <button type="button" id="calcBfBtn" class="w-full py-2.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Yağ Oranını Hesapla</button>
-    <div id="bfResultBox" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-display font-extrabold text-sm text-white" aria-live="polite">Tahmini Yağ Oranı: <span class="text-sky-400">%0.0</span></div>
+    <div id="hipInputWrap" class="hidden"><input id="hipInput" type="number" inputmode="decimal" min="55" max="180" aria-label="Kalça çevresi (cm)" placeholder="Kalça (cm)" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" /></div>
+    <button type="button" id="calcBfBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Yağ Oranını Hesapla</button>
+    <div id="bfResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Tahmini Yağ Oranı: <span class="text-emerald-700">%0.0</span></div>
   </div>
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-    <h3 class="font-display font-extrabold text-base text-amber-400">👟 Adım &amp; Kardiyo Kalori Yakımı</h3>
+  <div class="surface-card rounded-2xl p-5 space-y-3">
+    <h3 class="font-display font-bold text-base text-slate-900">Adım &amp; Kardiyo Kalori Yakımı Hesaplama</h3>
     <div class="grid grid-cols-2 gap-2.5">
-      <select id="cardioTypeSelect" aria-label="Aktivite türü" class="input-dark py-2.5 px-2.5 rounded-xl font-bold">
+      <select id="cardioTypeSelect" aria-label="Aktivite türü" class="field-input py-2.5 px-3 rounded-xl font-medium">
         <option value="steps">Günlük Adım Sayısı</option><option value="walk">Tempolu Yürüyüş (dk)</option><option value="run">Orta Tempo Koşu (dk)</option><option value="rope">İp Atlama (dk)</option>
       </select>
-      <input id="cardioAmountInput" type="number" inputmode="numeric" placeholder="Adım / dk" aria-label="Miktar" class="input-dark py-2.5 px-2.5 rounded-xl text-center font-bold" />
+      <input id="cardioAmountInput" type="number" inputmode="numeric" placeholder="Adım / dk" aria-label="Miktar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
-    <button type="button" id="calcCardioBtn" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Yakılan Kaloriyi Gör</button>
-    <div id="cardioResultBox" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-display font-extrabold text-sm text-white" aria-live="polite">Yakılan Enerji: <span class="text-amber-400">0 kcal</span></div>
+    <button type="button" id="calcCardioBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Yakılan Kaloriyi Gör</button>
+    <div id="cardioResultBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums" aria-live="polite">Yakılan Enerji: <span class="text-emerald-700">0 kcal</span></div>
   </div>
 </section>
 
 <!-- SAYFA 5 -->
 <section id="page5View" class="hidden space-y-4">
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-    <h2 class="font-display font-black text-xl sm:text-2xl text-white">Beslenme &amp; Antrenman Rehberi</h2>
-    <p class="text-sm text-slate-300 leading-relaxed">FitHesap, günlük kalori ve makro hedeflerini tahmin etmek, antrenman programı oluşturmak ve öğün ile su tüketimini takip etmek için hazırlanmış ücretsiz bir fitness aracıdır. Hesaplama sonuçları girdiğin vücut bilgilerine, aktivite düzeyine ve seçtiğin hedefe göre oluşturulan yaklaşık değerlerdir.</p>
-    <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-300">
+  <div class="surface-card rounded-2xl p-5 space-y-3">
+    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Spor Beslenmesi, Makro &amp; Antrenman Rehberi</h2>
+    <p class="text-sm text-slate-600 leading-relaxed">FitHesap, günlük kalori ve makro hedeflerini tahmin etmek, antrenman programı oluşturmak ve öğün ile su tüketimini takip etmek için hazırlanmış ücretsiz bir fitness aracıdır. Hesaplama sonuçları girdiğin vücut bilgilerine, aktivite düzeyine ve seçtiğin hedefe göre oluşturulan yaklaşık değerlerdir.</p>
+    <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
       <li>Yaş, boy ve kilo bilgilerini gir.</li><li>Haftalık hareket düzeyini seç.</li><li>Hedefini belirleyip hesaplamayı başlat.</li><li>Günlük hedeflerini öğün, su ve antrenman takibinde kullan.</li>
     </ol>
   </div>
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-    <h3 class="font-display font-extrabold text-base text-white">Kiloya Göre Hazır Kalori &amp; Protein Tablosu</h3>
-    <p class="text-[12px] text-slate-400">Değerler 175 cm, 25 yaş, erkek ve orta aktif varsayımıyla hesaplanır. Kendi değerlerin için kartlara dokunup formu düzenleyebilirsin.</p>
+  <div class="surface-card rounded-2xl p-5 space-y-3">
+    <h3 class="font-display font-bold text-base text-slate-900">Kiloya Göre Hazır Kalori &amp; Protein Tablosu</h3>
+    <p class="text-xs text-slate-500">Değerler 175 cm, 25 yaş, erkek ve orta aktif varsayımıyla hesaplanır. Kendi değerlerin için kartlara dokunup formu düzenleyebilirsin.</p>
     <ul id="presetList" class="grid grid-cols-2 gap-2.5 list-none p-0 m-0"></ul>
   </div>
-  <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-    <h3 class="font-display font-extrabold text-base text-emerald-400">Spor Beslenmesi &amp; Antrenman Temelleri</h3>
+  <div class="surface-card rounded-2xl p-5 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+    <h3 class="font-display font-bold text-base text-slate-900">Spor Beslenmesi &amp; Antrenman Temelleri</h3>
     <div class="space-y-2.5">
-      <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800"><h4 class="font-bold text-white text-sm">Günde kaç gram protein almalıyım?</h4><p class="text-slate-400 text-xs mt-1">Düzenli direnç antrenmanı yapan kişilerde kas onarımı ve gelişimi için kilo başına 1.6g – 2.2g protein alımı bilimsel olarak desteklenen ideal aralıktır. Günlük protein ihtiyacını tavuk, yumurta, balık, yoğurt, baklagiller ve süt ürünlerine yaymak emilim ve tokluk açısından fayda sağlar.</p></div>
-      <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800"><h4 class="font-bold text-white text-sm">Yağ yakımı için kaç kalori açığı bırakılmalı?</h4><p class="text-slate-400 text-xs mt-1">Günlük toplam enerji harcamasının (TDEE) 350–500 kcal altında beslenmek, antrenman performansını ve kas kütlesini koruyarak istikrarlı yağ kaybı sağlar. Çok sert kalori kısıtlamaları enerji düşüklüğüne ve uzun vadede diyeti sürdürmekte zorlanmaya yol açabilir.</p></div>
-      <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800"><h4 class="font-bold text-white text-sm">Kreatin ne zaman ve kaç gram kullanılmalı?</h4><p class="text-slate-400 text-xs mt-1">Günde 3–5 gram kreatin monohidratın yükleme yapmadan, her gün düzenli ve yeterli su ile kullanılması kas depolarını zamanla dengeli şekilde doldurur. Yüksek yoğunluklu kısa süreli eforlarda güç ve tekrar kapasitesini destekler.</p></div>
-      <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800"><h4 class="font-bold text-white text-sm">Antrenman sıklığı ve progresif yüklenme nasıl olmalı?</h4><p class="text-slate-400 text-xs mt-1">Her kas grubunu haftada en az 2 kez çalıştırmak ve zamanla ağırlığı, tekrarı veya form kalitesini kademeli artırmak gelişimin temel taşıdır. Uyku kalitesi ve dinlenme günleri de kas gelişimi kadar kritik rol oynar.</p></div>
-      <div class="p-3 rounded-2xl bg-slate-950/75 border border-slate-800"><h4 class="font-bold text-white text-sm">Su tüketimi ve günlük adım hedefi neden önemlidir?</h4><p class="text-slate-400 text-xs mt-1">Yeterli su tüketimi metabolik süreçleri, eklem sağlığını ve antrenman verimliliğini destekler; günlük adım sayısı ise toplam enerji harcamasını yormadan artırmanın en sürdürülebilir yollarından biridir.</p></div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><h4 class="font-bold text-slate-900 text-sm">Günde kaç gram protein almalıyım?</h4><p class="text-slate-600 text-xs mt-1">Düzenli direnç antrenmanı yapan kişilerde kas onarımı, kas sentezi ve hipertrofi için kilo başına 1.6g – 2.2g protein alımı bilimsel olarak desteklenen ideal aralıktır. Günlük protein ihtiyacını tavuk göğsü, yumurta, balık, süzme yoğurt, lor peyniri, baklagiller ve whey protein gibi kaynaklara yaymak emilim ve tokluk açısından fayda sağlar.</p></div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><h4 class="font-bold text-slate-900 text-sm">Yağ yakımı (definasyon) için kaç kalori açığı bırakılmalı?</h4><p class="text-slate-600 text-xs mt-1">Günlük toplam enerji harcamasının (TDEE) 350–500 kcal altında kalori açığı oluşturmak, antrenman performansını ve kas kütlesini koruyarak istikrarlı yağ kaybı sağlar. Göbek yağı eritme ve bölgesel incelme sürecinde ketojenik diyet veya aralıklı oruç (intermittent fasting) gibi yöntemler uygulansa dahi temel belirleyici toplam kalori dengesidir.</p></div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><h4 class="font-bold text-slate-900 text-sm">Clean Bulk (temiz kas kazanımı) ve kalori fazlası nasıl olmalı?</h4><p class="text-slate-600 text-xs mt-1">Zayıf bireylerde kilo alma ve kas hacmi büyütme (hypertrophy) amacıyla günlük harcamanın 250–350 kcal üzerine çıkmak gereksiz yağlanmayı önler. Kompleks karbonhidratlar (yulaf, pirinç, bulgur, tam tahıllar) glikojen depolarını doldurarak ağırlık antrenmanı performansını artırır.</p></div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><h4 class="font-bold text-slate-900 text-sm">Kreatin, BCAA, Pre-Workout ve L-Carnitine ne işe yarar?</h4><p class="text-slate-600 text-xs mt-1">Günde 3–5 gram kreatin monohidratın yükleme yapmadan, her gün düzenli ve yeterli su ile kullanılması kas ATP depolarını destekler. Pre-workout kafein içeriğiyle odaklanmayı artırırken, whey protein pratik bir amino asit kaynağı sunar; hiçbir supplement tek başına kalori ve makro disiplininin yerine geçmez.</p></div>
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><h4 class="font-bold text-slate-900 text-sm">Antrenman sıklığı, tükenişe gitme ve progresif yüklenme</h4><p class="text-slate-600 text-xs mt-1">Her kas grubunu haftada en az 2 kez çalıştırmak (PPL, Full Body veya Upper/Lower) ve zamanla ağırlığı, tekrarı veya form kalitesini kademeli artırmak (progressive overload) gelişimin temel taşıdır. Uyku kalitesi ve dinlenme günleri (recovery) kas gelişimi kadar kritik rol oynar.</p></div>
     </div>
   </div>
 </section>
 
-<section id="sik-sorulan-sorular" class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-  <h2 class="font-display font-black text-xl sm:text-2xl text-white">Sık Sorulan Sorular</h2>
-  <div class="py-3.5 border-t border-slate-800 space-y-1.5"><h3 class="font-bold text-white text-sm">FitHesap hangi hesaplamaları sunar?</h3><p class="text-xs sm:text-sm leading-relaxed text-slate-300">FitHesap günlük kalori, protein, karbonhidrat, yağ ve su ihtiyacı tahminleri ile antrenman planlama ve günlük takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI ve 1RM tahminleri de bulunur.</p></div>
-  <div class="py-3.5 border-t border-slate-800 space-y-1.5"><h3 class="font-bold text-white text-sm">FitHesap ücretsiz mi?</h3><p class="text-xs sm:text-sm leading-relaxed text-slate-300">Evet. FitHesap hesaplama ve planlama araçlarını ücretsiz olarak sunar; hesaplamaları kullanmak için üyelik gerekmez.</p></div>
-  <div class="py-3.5 border-t border-slate-800 space-y-1.5"><h3 class="font-bold text-white text-sm">Kalori ve makro sonuçları kesin midir?</h3><p class="text-xs sm:text-sm leading-relaxed text-slate-300">Hayır. Sonuçlar girilen bilgilere ve kullanılan denklemlere dayalı tahminlerdir. Gerçek ihtiyaç kişisel farklılıklara ve günlük aktiviteye göre değişebilir.</p></div>
-  <div class="py-3.5 border-t border-slate-800 space-y-1.5"><h3 class="font-bold text-white text-sm">FitHesap tıbbi veya diyetisyenlik hizmeti verir mi?</h3><p class="text-xs sm:text-sm leading-relaxed text-slate-300">Hayır. FitHesap genel bilgilendirme ve planlama aracıdır; tanı, tedavi veya kişiye özel tıbbi beslenme önerisi sunmaz.</p></div>
-</section>
+<!-- Sık Sorulan Sorular -->
+<details id="sik-sorulan-sorular" class="surface-card rounded-2xl group overflow-hidden">
+  <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer list-none select-none font-display font-bold text-sm sm:text-base text-slate-900 hover:bg-slate-50/80 transition-colors">
+    <span class="flex items-center gap-2.5">
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold">?</span>
+      <span>Sık Sorulan Sorular (SSS)</span>
+    </span>
+    <span class="text-xs font-semibold text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+  </summary>
+  <div class="px-4 sm:px-6 pb-5 space-y-1 border-t border-slate-100">
+    <div class="py-3 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">FitHesap hangi hesaplamaları sunar?</h3><p class="text-xs leading-relaxed text-slate-600">FitHesap günlük kalori ihtiyacı, protein, karbonhidrat, yağ (makro), BMR, TDEE ve su ihtiyacı tahminleri ile PPL ve Üst/Alt antrenman planlama ve günlük kalori takip araçları sunar. Ek araçlarda vücut yağ oranı, BMI, ideal kilo ve 1RM tahminleri de bulunur.</p></div>
+    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Kilo vermek için günde kaç kalori almalıyım?</h3><p class="text-xs leading-relaxed text-slate-600">Sağlıklı yağ yakımı için günlük harcamanızın (TDEE) 350–500 kcal altında beslenmek önerilir. FitHesap boy, kilo, yaş ve aktivite düzeyinize göre güvenli günlük kalori hedefini otomatik belirler.</p></div>
+    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">Günde kaç litre su içmeliyim ve 10.000 adım kaç kalori yakar?</h3><p class="text-xs leading-relaxed text-slate-600">Günlük su ihtiyacı ortalama kilo başına 33–35 ml + antrenman kaybı olarak hesaplanır. 10.000 adım yürüyüş ise vücut ağırlığına bağlı olarak ortalama 350–450 kcal enerji harcaması sağlar.</p></div>
+    <div class="py-3 border-t border-slate-100 space-y-1"><h3 class="font-semibold text-slate-900 text-sm">FitHesap ücretsiz mi ve sonuçlar tıbbi tavsiye midir?</h3><p class="text-xs leading-relaxed text-slate-600">Evet, tüm araçlar tamamen ücretsiz ve üyeliksizdir. Sonuçlar genel bilgilendirme ve planlama amaçlı tahmini değerlerdir; tanı, tedavi veya kişiye özel tıbbi diyetisyenlik hizmeti yerine geçmez.</p></div>
+  </div>
+</details>
+
+<!-- Spor, Beslenme & Fitness Terimleri Sözlüğü -->
+<details id="fitness-sozluk" class="surface-card rounded-2xl group overflow-hidden">
+  <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer list-none select-none font-display font-bold text-sm sm:text-base text-slate-900 hover:bg-slate-50/80 transition-colors">
+    <span class="flex items-center gap-2.5">
+      <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center text-xs font-extrabold">Aa</span>
+      <span>Spor, Kalori &amp; Fitness Terimleri Rehberi</span>
+    </span>
+    <span class="text-xs font-semibold text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+  </summary>
+  <div class="px-4 sm:px-6 pb-5 pt-4 space-y-4 border-t border-slate-100">
+    <p class="text-xs text-slate-500">Vücut geliştirme, yağ yakımı, besin değerleri ve antrenman planlamasında en sık aranan kavramlar:</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 leading-relaxed">
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <h3 class="font-bold text-slate-900 mb-1">Enerji, Kalori &amp; Metabolizma</h3>
+        <p><strong>BMR (Bazal Metabolizma Hızı):</strong> Dinlenme halindeki enerji tüketimi ve metabolizma yaşı ölçütü. <strong>TDEE:</strong> Günlük toplam kalori harcaması, NEAT (günlük adım ve hareket) ile besinlerin termik etkisini kapsar. <strong>Kalori Açığı &amp; Kalori Fazlası:</strong> Yağ yakımı ve kilo verme için harcanandan az, kilo alma ve kas kütlesi kazanımı için ekstra enerji alımı. <strong>Egzersiz Kalori Yakımı:</strong> Yürüyüş, koşu, ip atlama, yüzme, bisiklet, merdiven çıkma, pilates ve ağırlık antrenmanının enerji harcaması.</p>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <h3 class="font-bold text-slate-900 mb-1">Makro Besinler, Diyet &amp; Supplementler</h3>
+        <p><strong>Makro Dağılımı:</strong> Protein (4 kcal/g), karbonhidrat (4 kcal/g) ve doymamış sağlıklı yağlar (9 kcal/g). <strong>Diyet Yaklaşımları:</strong> Definasyon diyeti, clean bulk, dirty bulk, ketojenik diyet, düşük karbonhidrat (low carb), aralıklı oruç (intermittent fasting 16:8), karbonhidrat döngüsü (carb cycling), cheat meal, refeed günü ve ödem atma. <strong>Supplementler:</strong> İzole whey protein, kazein, BCAA, EAA, glutamin, arjinin, sitrülin malat, beta alanin, kreatin monohidrat, gainer, L-Carnitine, CLA, pre-workout, kafein, kolajen, ZMA, magnezyum ve elektrolit dengesi.</p>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <h3 class="font-bold text-slate-900 mb-1">Vücut Analizi, Yağ Oranı &amp; Su</h3>
+        <p><strong>BMI (Vücut Kitle İndeksi) &amp; İdeal Kilo:</strong> Boya göre ideal kilo aralığı ve bel kalça oranı. <strong>Vücut Yağ Oranı:</strong> US Navy mezura ölçüsüyle erkek ve kadınlarda ideal yağ oranı, visseral yağ, deri altı yağı, karın kası görünürlüğü ve yağsız kas kütlesi (LBM) hesabı. <strong>Özel Durumlar:</strong> Skinny fat düzeltme, body recomposition (yağ yakarken kas yapma), tartıda kilo dalgalanması, günlük su ihtiyacı ve dehidrasyon belirtileri.</p>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <h3 class="font-bold text-slate-900 mb-1">Antrenman, Hipertrofi &amp; Egzersizler</h3>
+        <p><strong>Split Programlar:</strong> PPL (Push Pull Legs — İtiş Çekiş Bacak), Upper/Lower (Üst/Alt), Full Body, Bro Split, evde vücut ağırlığı ve kalistenik (calisthenics). <strong>Gelişim İlkeleri:</strong> Hipertrofi, progressive overload (progresif yüklenme), 1RM (bir tekrar maksimum — Epley formülü), tükenişe gitmek (failure), RPE, set arası dinlenme süresi, DOMS (kas ağrısı), overtraining (sürantrenman), deload haftası ve uyku/recovery. <strong>Egzersizler &amp; Kardiyo:</strong> Bileşik (compound) ve izole hareketler; Bench Press, Squat, Deadlift, Overhead Press, Lat Pulldown, Barfiks, Barbell Row, Lateral Raise, Incline Dumbbell Press, Romanian Deadlift, Hip Thrust, Plank, şınav, HIIT ve LISS kardiyo, ısınma, mobilite, esneklik, core ve postür egzersizleri.</p>
+      </div>
+    </div>
+    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2 text-[11px] font-medium text-slate-600">
+      <a href="/rehber.html" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100">Detaylı Kalori &amp; Makro Rehberi (250+ Terim) →</a>
+      <a href="/araclar.html" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-semibold hover:bg-slate-200">Vücut Yağ Oranı, BMI &amp; 1RM Araçları →</a>
+    </div>
+  </div>
+</details>
 </main>
 
-<footer class="border-t border-slate-800/80 bg-slate-950/90 py-8 px-4">
-  <div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-4">
-    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-400" aria-label="Alt menü">
-      <button type="button" data-goto="1" class="footer-nav hover:text-emerald-400">Ana Sayfa</button>
-      <button type="button" data-goto="4" class="footer-nav hover:text-emerald-400">Ek Araçlar</button>
-      <button type="button" data-goto="5" class="footer-nav hover:text-emerald-400">Fitness Rehberi</button>
-      <a href="/kurumsal.html#hakkimizda" class="hover:text-emerald-400">Hakkımızda</a>
-      <a href="/kurumsal.html#gizlilik" class="hover:text-emerald-400">Gizlilik Politikası</a>
-      <a href="/kurumsal.html#iletisim" class="hover:text-emerald-400">İletişim</a>
-      <button type="button" id="cookieSettingsBtn" class="hover:text-emerald-400">Çerez Tercihleri</button>
+<footer class="border-t border-slate-200 bg-white py-8 px-4">
+  <div class="max-w-2xl mx-auto flex flex-col items-center text-center gap-4">
+    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500" aria-label="Alt menü">
+      <button type="button" data-goto="1" class="footer-nav hover:text-slate-900">Ana Sayfa</button>
+      <a href="/araclar.html" class="hover:text-slate-900">Vücut Yağ Oranı &amp; 1RM</a>
+      <a href="/rehber.html" class="hover:text-slate-900">Kalori &amp; Makro Rehberi</a>
+      <a href="/kurumsal.html#hakkimizda" class="hover:text-slate-900">Hakkımızda</a>
+      <a href="/kurumsal.html#gizlilik" class="hover:text-slate-900">Gizlilik Politikası</a>
+      <a href="/kurumsal.html#iletisim" class="hover:text-slate-900">İletişim</a>
+      <button type="button" id="cookieSettingsBtn" class="hover:text-slate-900">Çerez Tercihleri</button>
     </nav>
-    <p class="text-[12px] text-slate-400 max-w-xl leading-relaxed">Bu sayfadaki hesaplamalar genel bilgilendirme amaçlıdır; kişisel sağlık değerlendirmesi veya tıbbi tavsiye yerine geçmez.</p>
-    <p class="text-[12px] text-slate-500">© 2026 FitHesap — Tüm Hakları Saklıdır.</p>
+    <p class="text-xs text-slate-500 max-w-xl leading-relaxed">Bu sayfadaki hesaplamalar genel bilgilendirme amaçlıdır; kişisel sağlık değerlendirmesi veya tıbbi tavsiye yerine geçmez.</p>
+    <p class="text-xs text-slate-500">© 2026 FitHesap — Tüm Hakları Saklıdır.</p>
   </div>
 </footer>
 
 <div id="consentBar" class="hidden fixed bottom-0 inset-x-0 z-[55] p-3" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
-  <div class="max-w-xl mx-auto glass-card rounded-2xl p-4 space-y-3">
-    <p class="text-xs text-slate-300 leading-relaxed">Trafiği ölçmek ve reklam göstermek için çerezler kullanıyoruz. İzin vermezsen site yine tam çalışır. Ayrıntılar <a href="/kurumsal.html#gizlilik" class="underline text-emerald-400">Gizlilik Politikası</a>’nda.</p>
+  <div class="max-w-lg mx-auto surface-card rounded-2xl p-4 space-y-3 border-slate-300 shadow-xl">
+    <p class="text-xs text-slate-600 leading-relaxed">Trafiği ölçmek ve reklam göstermek için çerezler kullanıyoruz. İzin vermezsen site yine tam çalışır. Ayrıntılar <a href="/kurumsal.html#gizlilik" class="underline text-slate-900 font-semibold">Gizlilik Politikası</a>’nda.</p>
     <div class="grid grid-cols-2 gap-2">
-      <button type="button" id="consentNo" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs">Reddet</button>
-      <button type="button" id="consentYes" class="py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Kabul Et</button>
+      <button type="button" id="consentNo" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Reddet</button>
+      <button type="button" id="consentYes" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Kabul Et</button>
     </div>
   </div>
 </div>
 
 <!-- Arkadaşınla Yarış -->
-<div id="inviteModal" class="modal hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Arkadaşınla Yarış">
-  <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 border border-amber-500/30 max-h-[90vh] overflow-y-auto">
+<div id="inviteModal" class="modal hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Arkadaşınla Yarış">
+  <div class="surface-card rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="flex items-center justify-between">
-      <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-[11px] tracking-wider uppercase">⚔️ Arkadaşınla Yarış</span>
-      <button type="button" class="modal-close w-9 h-9 rounded-full bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center" aria-label="Kapat">✕</button>
+      <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-bold text-[11px] tracking-wider uppercase">Arkadaşınla Yarış</span>
+      <button type="button" class="modal-close w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center" aria-label="Kapat">✕</button>
     </div>
-    <div><h3 class="font-display font-extrabold text-lg text-white">Hangi Kategoride Yarışacaksınız?</h3><p class="text-xs text-slate-400 mt-0.5">Kategoriyi seç, skorunu gir ve linki arkadaşına gönder!</p></div>
-    <div id="modalRivalBox" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex items-center justify-between gap-2">
-      <div><div id="modalRivalStatus" class="font-display font-extrabold text-xs text-amber-300">Rakibin meydan okudu!</div><div class="text-[12px] text-slate-300">Skorunu girip güncel linki geri gönder.</div></div>
-      <div class="text-right shrink-0"><div class="text-[10px] text-slate-400 uppercase font-bold">Rakip Skoru</div><div id="modalRivalScoreText" class="font-display font-black text-sm text-amber-400">0</div></div>
+    <div><h3 class="font-display font-bold text-lg text-slate-900">Hangi Kategoride Yarışacaksınız?</h3><p class="text-xs text-slate-500 mt-0.5">Kategoriyi seç, skorunu gir ve linki arkadaşına gönder.</p></div>
+    <div id="modalRivalBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+      <div><div id="modalRivalStatus" class="font-display font-bold text-xs text-amber-900">Rakibin meydan okudu!</div><div class="text-xs text-amber-800">Skorunu girip güncel linki geri gönder.</div></div>
+      <div class="text-right shrink-0"><div class="text-[10px] text-amber-700 uppercase font-bold">Rakip Skoru</div><div id="modalRivalScoreText" class="font-display font-extrabold text-sm text-amber-900 tabular-nums">0</div></div>
     </div>
     <div class="grid grid-cols-3 gap-2">
-      <button type="button" data-duel-cat="pushup" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">💪</span><span>30sn Şınav</span></button>
-      <button type="button" data-duel-cat="plank" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">🧘</span><span>Plank Süre</span></button>
-      <button type="button" data-duel-cat="strength" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">🏋️</span><span>Güç Ligi</span></button>
-      <button type="button" data-duel-cat="steps" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">👟</span><span>Adım Yarışı</span></button>
-      <button type="button" data-duel-cat="water" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">💧</span><span>Su Yarışı</span></button>
-      <button type="button" data-duel-cat="discipline" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1"><span aria-hidden="true">🔥</span><span>Disiplin</span></button>
+      <button type="button" data-duel-cat="pushup" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">30sn Şınav</button>
+      <button type="button" data-duel-cat="plank" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">Plank Süre</button>
+      <button type="button" data-duel-cat="strength" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">Güç Ligi</button>
+      <button type="button" data-duel-cat="steps" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">Adım Yarışı</button>
+      <button type="button" data-duel-cat="water" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">Su Yarışı</button>
+      <button type="button" data-duel-cat="discipline" class="duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs">Disiplin</button>
     </div>
-    <div id="duelTimerBox" class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
-      <div><div id="duelTimerLabel" class="text-[12px] font-bold text-emerald-400">⏱️ 30 Saniye Şınav Sayacı</div><div id="duelTimerDisplay" class="font-display font-black text-2xl text-white">00:30</div></div>
-      <div class="flex gap-1.5"><button type="button" id="duelTimerStartBtn" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Başlat</button><button type="button" id="duelTimerResetBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Sıfırla</button></div>
+    <div id="duelTimerBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+      <div><div id="duelTimerLabel" class="text-xs font-semibold text-slate-600">30 Saniye Şınav Sayacı</div><div id="duelTimerDisplay" class="font-display font-extrabold text-2xl text-slate-900 tabular-nums">00:30</div></div>
+      <div class="flex gap-1.5"><button type="button" id="duelTimerStartBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Başlat</button><button type="button" id="duelTimerResetBtn" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs">Sıfırla</button></div>
     </div>
     <div class="grid grid-cols-2 gap-2.5">
-      <div class="space-y-1"><label for="duelUserNameInput" class="block text-[11px] font-bold uppercase text-slate-400">Senin Adın</label><input id="duelUserNameInput" type="text" maxlength="20" placeholder="Adın" class="input-dark w-full py-2.5 px-3 rounded-xl font-bold" /></div>
-      <div class="space-y-1"><label id="duelScoreLabel" for="duelScoreInput" class="block text-[11px] font-bold uppercase text-slate-400">Şınav Sayın</label><input id="duelScoreInput" type="number" inputmode="decimal" min="0" placeholder="Skor" class="input-dark w-full py-2.5 px-3 rounded-xl text-center text-amber-400 font-extrabold" /></div>
+      <div class="space-y-1"><label for="duelUserNameInput" class="block text-[11px] font-semibold text-slate-600">Senin Adın</label><input id="duelUserNameInput" type="text" maxlength="20" placeholder="Adın" class="field-input w-full py-2.5 px-3 rounded-xl font-semibold" /></div>
+      <div class="space-y-1"><label id="duelScoreLabel" for="duelScoreInput" class="block text-[11px] font-semibold text-slate-600">Şınav Sayın</label><input id="duelScoreInput" type="number" inputmode="decimal" min="0" placeholder="Skor" class="field-input w-full py-2.5 px-3 rounded-xl text-center text-slate-900 font-extrabold tabular-nums" /></div>
     </div>
-    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between text-xs"><span class="text-slate-400">Gönderilecek Skorun:</span><strong id="duelPreviewText" class="text-emerald-400 font-display text-sm">0 şınav</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"><span class="text-slate-500">Gönderilecek Skorun:</span><strong id="duelPreviewText" class="text-emerald-700 font-display text-sm tabular-nums">0 şınav</strong></div>
     <div class="grid grid-cols-2 gap-2.5">
-      <button type="button" id="whatsappInviteBtn" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5"><span aria-hidden="true">📱</span><span>WhatsApp'tan At</span></button>
-      <button type="button" id="copyInviteLinkBtn" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5"><span aria-hidden="true">🔗</span><span>Linki Kopyala</span></button>
+      <button type="button" id="whatsappInviteBtn" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">WhatsApp'tan At</button>
+      <button type="button" id="copyInviteLinkBtn" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Linki Kopyala</button>
     </div>
   </div>
 </div>
 
 <!-- Story -->
-<div id="storyModal" class="modal hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Story özet kartı">
-  <div class="glass-card rounded-3xl p-5 max-w-sm w-full space-y-4 text-center">
-    <div class="flex items-center justify-between"><span class="font-display font-extrabold text-sm text-white">📸 Story Özet Kartı</span><button type="button" class="modal-close w-9 h-9 rounded-full bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center" aria-label="Kapat">✕</button></div>
-    <canvas id="storyCanvas" width="540" height="960" class="w-48 mx-auto rounded-2xl border border-slate-700 shadow-xl" role="img" aria-label="Günlük plan özet kartı"></canvas>
-    <button type="button" id="downloadStoryBtn" class="w-full py-3 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-xs disabled:opacity-40">⬇ Paylaş / İndir (PNG)</button>
+<div id="storyModal" class="modal hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Story özet kartı">
+  <div class="surface-card rounded-2xl p-5 max-w-sm w-full space-y-4 text-center shadow-2xl">
+    <div class="flex items-center justify-between"><span class="font-display font-bold text-sm text-slate-900">Story Özet Kartı</span><button type="button" class="modal-close w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center" aria-label="Kapat">✕</button></div>
+    <canvas id="storyCanvas" width="540" height="960" class="w-48 mx-auto rounded-2xl border border-slate-200 shadow-lg" role="img" aria-label="Günlük plan özet kartı"></canvas>
+    <button type="button" id="downloadStoryBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs disabled:opacity-40">Paylaş / İndir (PNG)</button>
   </div>
 </div>
 
@@ -443,7 +516,7 @@ const today = () => new Date().toLocaleDateString('sv-SE');
 const norm = s => String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 const tr = n => Number(n).toLocaleString('tr-TR');
 const showErr = e => { console.error(e); const b = $('errBanner'); if (b) b.classList.remove('hidden'); };
-window.addEventListener('error', e => { if (!e.error || e.message === 'Script error.') return; showErr(e.error); }); // GA / AdSense / CDN kaynaklı hatalar uyarı göstermez
+window.addEventListener('error', e => { if (!e.error || e.message === 'Script error.') return; showErr(e.error); });
 window.addEventListener('unhandledrejection', e => { if (e.reason instanceof Error) console.error(e.reason); });
 
 try {
@@ -457,7 +530,10 @@ const FOODS_DB = [
  ['Somon (Pişmiş)',208,20],['Makarna (Pişmiş)',158,6],['Bulgur Pilavı (Pişmiş)',83,3],['Mercimek (Pişmiş)',116,9],
  ['Nohut (Haşlanmış)',164,9],['Kuru Fasulye (Pişmiş)',127,9],['Patates (Haşlanmış)',87,2],['Tam Buğday Ekmeği',247,13],
  ['Muz',89,1],['Elma',52,0],['Badem',579,21],['Fıstık Ezmesi',588,25],['Süt (Tam Yağlı)',61,3],['Beyaz Peynir',264,14],
- ['Tavuk But (Derisiz, Pişmiş)',209,26],['Hindi Göğsü (Pişmiş)',135,30],['Whey Protein (1 ölçek ≈ 30 g)',400,80]
+ ['Tavuk But (Derisiz, Pişmiş)',209,26],['Hindi Göğsü (Pişmiş)',135,30],['Whey Protein (1 ölçek ≈ 30 g)',400,80],
+ ['Avokado',160,2],['Zeytinyağı (1 Yemek Kaşığı ≈ 10g)',884,0],['Ceviz İçi',654,15],['Kinoa (Pişmiş)',120,4],
+ ['Karabuğday / Greçka (Pişmiş)',92,3],['Tatlı Patates (Haşlanmış)',86,2],['Kefir',60,3],['Yumurta Beyazı (1 Adet ≈ 33g)',52,11],
+ ['Levrek / Çipura (Izgara)',124,24],['Kuru İncir',249,3],['Hurma (Medine)',277,2],['Yaban Mersini',57,1]
 ].map(([name,cal,pro]) => ({name,cal,pro}));
 
 const WORKOUT_PLANS = {
@@ -489,7 +565,9 @@ const PAGES = ['makro','program','takip','hesaplar','rehber'];
 function switchPage(n, push = true) {
   document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.page) === n));
   [1,2,3,4,5].forEach(i => $('page'+i+'View').classList.toggle('hidden', i !== n));
-  if (push && location.hash !== '#'+PAGES[n-1]) history.pushState(null, '', '#'+PAGES[n-1]);
+  if (push && location.hash !== '#'+PAGES[n-1]) {
+    try { history.pushState(null, '', '#'+PAGES[n-1]); } catch (e) {}
+  }
   window.scrollTo({top:0, behavior:'smooth'});
 }
 const pageFromHash = () => { const i = PAGES.indexOf(location.hash.slice(1)); return i >= 0 ? i+1 : 1; };
@@ -534,12 +612,12 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) roll
 function compute(p) {
   const bmr = 10*p.weight + 6.25*p.height - 5*p.age + (p.gender === 'male' ? 5 : -161);
   const tdee = bmr * p.activity;
-  let t = tdee, badge = 'FORM KORUMA PLANI', pm = 1.9, steps = '8.500', meals = '3-4 Öğün', floored = false;
+  let t = tdee, badge = 'FORM KORUMA PLANI', pm = 1.9, steps = '8.500', meals = '3–4 Öğün', floored = false;
   const floor = p.gender === 'male' ? 1500 : 1200;
   if (p.goal === 'lose') {
     t = tdee - Math.min(450, tdee*0.20); badge = 'YAĞ YAKIMI (DEFİNASYON)'; pm = 2.0; steps = '10.000'; meals = '3 Ana Öğün';
     if (t < floor) { t = Math.min(floor, tdee); floored = true; }
-  } else if (p.goal === 'gain') { t = tdee + 320; badge = 'TEMİZ KAS KAZANIMI (BULK)'; steps = '8.000'; meals = '4-5 Öğün'; }
+  } else if (p.goal === 'gain') { t = tdee + 320; badge = 'TEMİZ KAS KAZANIMI (BULK)'; steps = '8.000'; meals = '4–5 Öğün'; }
   const protein = Math.round(Math.min(p.weight*pm, (t*0.35)/4));
   const fat = Math.round((t*0.26)/9);
   const carbs = Math.max(0, Math.round((t - (protein*4 + fat*9))/4));
@@ -578,10 +656,11 @@ function calculateAll({ showWarning = false } = {}) {
   $('targetCaloriesEl').textContent = tr(r.target); $('bmrEl').textContent = tr(Math.round(r.bmr)); $('tdeeEl').textContent = tr(Math.round(r.tdee));
   $('bmiValueEl').textContent = r.bmi.toFixed(1); $('bmiCategoryEl').textContent = r.bmiCat;
   $('bmiCircle').setAttribute('stroke-dashoffset', Math.max(20, Math.min(240, 264 - (Math.min(r.bmi,40)/40)*240)));
-  const pp = Math.round(r.protein*4/r.target*100), fp = Math.round(r.fat*9/r.target*100);
+  const pp = Math.round(r.protein*4/r.target*100), fp = Math.round(r.fat*9/r.target*100), cp = Math.max(0,100-pp-fp);
   $('proteinGramsEl').textContent = r.protein+'g'; $('proteinPctEl').textContent = '%'+pp;
-  $('carbGramsEl').textContent = r.carbs+'g'; $('carbPctEl').textContent = '%'+Math.max(0,100-pp-fp);
+  $('carbGramsEl').textContent = r.carbs+'g'; $('carbPctEl').textContent = '%'+cp;
   $('fatGramsEl').textContent = r.fat+'g'; $('fatPctEl').textContent = '%'+fp;
+  $('macroBarP').style.width = pp+'%'; $('macroBarC').style.width = cp+'%'; $('macroBarF').style.width = fp+'%';
   $('waterNeedEl').textContent = r.water+' Litre'; $('stepGoalEl').textContent = r.steps;
   $('creatineEl').textContent = r.creatine+' gr/gün'; $('mealAdviceEl').textContent = r.meals;
   $('resultsContainer').classList.remove('hidden'); $('emptyHint').classList.add('hidden');
@@ -616,7 +695,7 @@ $('calcGoalDateBtn').addEventListener('click', () => {
   if (!state.weight) { box.textContent = 'Önce mevcut kilonu girip hesaplama yap.'; return; }
   if (!tw || tw < 35 || tw > 220) { box.textContent = 'Lütfen 35–220 kg arasında geçerli bir hedef kilo gir.'; return; }
   const diff = Math.abs(state.weight - tw);
-  if (diff < 0.1) { box.textContent = 'Zaten hedef kilondasın. 🎉'; return; }
+  if (diff < 0.1) { box.textContent = 'Zaten hedef kilondasın.'; return; }
   const lose = tw < state.weight; let rate, extra = '';
   if (lose) {
     if (state.goal === 'lose') rate = Math.max(0.2, (state.tdee - state.targetCalories)*7/7700);
@@ -628,7 +707,7 @@ $('calcGoalDateBtn').addEventListener('click', () => {
   }
   const weeks = Math.max(1, Math.ceil(diff/rate));
   const d = new Date(); d.setDate(d.getDate() + weeks*7);
-  box.innerHTML = `<strong>${tw} kg</strong> hedefine haftada yaklaşık ${rate.toFixed(2)} kg ilerlemeyle <strong class="text-emerald-400">${weeks} hafta</strong> içinde (tahmini <strong>${esc(d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}))}</strong>) ulaşabilirsin.${esc(extra)}`;
+  box.innerHTML = `<strong>${tw} kg</strong> hedefine haftada yaklaşık ${rate.toFixed(2)} kg ilerlemeyle <strong class="text-emerald-700">${weeks} hafta</strong> içinde (tahmini <strong>${esc(d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}))}</strong>) ulaşabilirsin.${esc(extra)}`;
   save();
 });
 
@@ -636,24 +715,24 @@ $('calcGoalDateBtn').addEventListener('click', () => {
 function renderWorkouts() {
   const c = $('workoutPlanContainer');
   c.innerHTML = WORKOUT_PLANS[state.split].map((d, di) => `
-    <div class="glass-card rounded-2xl p-4 space-y-2.5">
-      <div class="font-display font-extrabold text-sm text-emerald-400">${esc(d.day)}</div>
+    <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+      <div class="font-display font-bold text-sm text-slate-900">${esc(d.day)}</div>
       <div class="space-y-1.5">${d.items.map((ex, ei) => {
         const key = `${state.split}_${di}_${ei}`, on = !!state.checkedExercises[key];
-        return `<label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 cursor-pointer">
-          <input type="checkbox" data-k="${key}" ${on?'checked':''} class="w-5 h-5 accent-emerald-400 rounded" />
-          <span class="text-xs font-semibold ${on?'line-through text-slate-500':'text-slate-200'}">${esc(ex)}</span></label>`; }).join('')}</div>
+        return `<label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 cursor-pointer hover:border-slate-300">
+          <input type="checkbox" data-k="${key}" ${on?'checked':''} class="w-4 h-4 accent-emerald-600 rounded" />
+          <span class="text-xs font-medium ${on?'line-through text-slate-400':'text-slate-800'}">${esc(ex)}</span></label>`; }).join('')}</div>
     </div>`).join('');
   c.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
     state.checkedExercises[cb.dataset.k] = cb.checked; save();
-    const sp = cb.nextElementSibling; sp.className = 'text-xs font-semibold ' + (cb.checked ? 'line-through text-slate-500' : 'text-slate-200');
+    const sp = cb.nextElementSibling; sp.className = 'text-xs font-medium ' + (cb.checked ? 'line-through text-slate-400' : 'text-slate-800');
   }));
 }
 function setSplit(s) {
   state.split = s;
   document.querySelectorAll('.split-btn').forEach(b => {
     const a = b.dataset.split === s; b.setAttribute('aria-pressed', a);
-    b.className = 'split-btn py-3 px-3 rounded-2xl border font-bold text-xs ' + (a ? 'border-emerald-500 bg-emerald-500/15 text-white' : 'border-slate-700 bg-slate-900/80 text-slate-300');
+    b.classList.toggle('active', a);
   });
   renderWorkouts();
 }
@@ -671,7 +750,7 @@ function beep() {
 }
 const mmss = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
-/* ---------- Dinlenme sayacı (Date.now ile, arka planda kaymaz) ---------- */
+/* ---------- Dinlenme sayacı ---------- */
 let restPreset = 90, restLeft = 90, restEnd = 0, restIv = null;
 const restBtn = $('toggleRestTimerBtn');
 function restStop() { clearInterval(restIv); restIv = null; restBtn.textContent = 'Başlat'; }
@@ -704,9 +783,9 @@ function updateTrackerUI() {
   $('waterProgressBar').style.width = pct(state.consumedWater, state.waterGoal)+'%';
   const list = $('mealLogList');
   list.innerHTML = state.meals.map((m, i) => `
-    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
-      <div><div class="font-bold text-white">${esc(m.name)}</div><div class="text-[12px] text-slate-400">${Math.round(m.cal)} kcal • ${Math.round(m.pro)}g protein</div></div>
-      <button type="button" data-del="${i}" class="text-rose-400 font-bold px-3 py-2" aria-label="${esc(m.name)} öğününü sil">Sil</button></div>`).join('');
+    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+      <div><div class="font-semibold text-slate-900">${esc(m.name)}</div><div class="text-xs text-slate-500 tabular-nums">${Math.round(m.cal)} kcal • ${Math.round(m.pro)}g protein</div></div>
+      <button type="button" data-del="${i}" class="text-rose-600 font-semibold px-2.5 py-1.5" aria-label="${esc(m.name)} öğününü sil">Sil</button></div>`).join('');
   list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { state.meals.splice(Number(b.dataset.del), 1); updateTrackerUI(); }));
   save();
 }
@@ -729,12 +808,12 @@ function renderFoodSearch() {
   const g = Math.min(2000, Math.max(10, parseFloat($('foodGramInput').value) || 100));
   if (!q) { box.innerHTML = ''; return; }
   const hits = FOODS_DB.filter(f => norm(f.name).includes(q));
-  if (!hits.length) { box.innerHTML = '<div class="text-xs text-slate-400 py-2">Eşleşen besin bulunamadı. Öğünü elle ekleyebilirsin.</div>'; return; }
+  if (!hits.length) { box.innerHTML = '<div class="text-xs text-slate-500 py-2">Eşleşen besin bulunamadı. Öğünü elle ekleyebilirsin.</div>'; return; }
   box.innerHTML = hits.map((f, i) => {
     const cal = Math.round(f.cal*g/100), pro = Math.round(f.pro*g/100);
-    return `<div class="flex items-center justify-between p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-      <div><div class="font-bold text-xs text-white">${esc(f.name)}</div><div class="text-[12px] text-slate-400">${g}g • <span class="text-emerald-400 font-bold">${cal} kcal</span> • <span class="text-sky-400 font-bold">${pro}g P</span></div></div>
-      <button type="button" data-add="${i}" class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-base" aria-label="${esc(f.name)} ekle">+</button></div>`;
+    return `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+      <div><div class="font-semibold text-xs text-slate-900">${esc(f.name)}</div><div class="text-xs text-slate-500 tabular-nums">${g}g • <span class="text-emerald-700 font-semibold">${cal} kcal</span> • <span class="text-slate-700 font-semibold">${pro}g P</span></div></div>
+      <button type="button" data-add="${i}" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-base" aria-label="${esc(f.name)} ekle">+</button></div>`;
   }).join('');
   box.querySelectorAll('[data-add]').forEach((b, i) => b.addEventListener('click', () => {
     const f = hits[i]; state.meals.push({ name:`${f.name} (${g}g)`, cal:Math.round(f.cal*g/100), pro:Math.round(f.pro*g/100) }); updateTrackerUI();
@@ -746,13 +825,13 @@ $('foodGramInput').addEventListener('input', renderFoodSearch);
 /* ---------- Ek hesaplayıcılar ---------- */
 $('calcRmBtn').addEventListener('click', () => {
   const w = Number($('rmWeightInput').value), r = Number($('rmRepsInput').value), box = $('rmResultBox');
-  if (!(w >= 1 && w <= 500 && Number.isInteger(r) && r >= 1 && r <= 30)) { box.innerHTML = 'Tahmini 1RM: <span class="text-emerald-400">0 kg</span><span class="block text-[12px] text-slate-400 font-normal mt-0.5">Ağırlık 1–500 kg, tekrar 1–30 tam sayı olmalı.</span>'; return; }
+  if (!(w >= 1 && w <= 500 && Number.isInteger(r) && r >= 1 && r <= 30)) { box.innerHTML = 'Tahmini 1RM: <span class="text-emerald-700">0 kg</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Ağırlık 1–500 kg, tekrar 1–30 tam sayı olmalı.</span>'; return; }
   const rm = r === 1 ? w : Math.round(w*(1 + r/30));
-  box.innerHTML = `Tahmini 1RM: <span class="text-emerald-400">${rm} kg</span>` + (r > 10 ? '<span class="block text-[12px] text-slate-400 font-normal mt-0.5">10 tekrarın üstünde tahmin güvenilirliği düşer.</span>' : '');
+  box.innerHTML = `Tahmini 1RM: <span class="text-emerald-700">${rm} kg</span>` + (r > 10 ? '<span class="block text-xs text-slate-500 font-normal mt-0.5">10 tekrarın üstünde tahmin güvenilirliği düşer.</span>' : '');
 });
 $('calcBfBtn').addEventListener('click', () => {
   const waist = Number($('waistInput').value), neck = Number($('neckInput').value), hip = Number($('hipInput').value), box = $('bfResultBox'), f = state.gender === 'female';
-  const msg = m => { box.innerHTML = `Tahmini Yağ Oranı: <span class="text-sky-400">%0.0</span><span class="block text-[12px] text-slate-400 font-normal mt-0.5">${esc(m)}</span>`; };
+  const msg = m => { box.innerHTML = `Tahmini Yağ Oranı: <span class="text-emerald-700">%0.0</span><span class="block text-xs text-slate-500 font-normal mt-0.5">${esc(m)}</span>`; };
   if (!state.height) return msg('Önce Makro sekmesinde boyunu girip hesapla.');
   if (!(waist >= 45 && waist <= 180 && neck >= 25 && neck <= 65) || (f && !(hip >= 55 && hip <= 180))) return msg(f ? 'Bel, boyun ve kalça ölçüsünü gir.' : 'Bel ve boyun ölçüsünü gir.');
   const d = f ? waist + hip - neck : waist - neck;
@@ -760,25 +839,24 @@ $('calcBfBtn').addEventListener('click', () => {
   let bf = f ? 495/(1.29579 - 0.35004*Math.log10(d) + 0.22100*Math.log10(state.height)) - 450
              : 495/(1.0324 - 0.19077*Math.log10(d) + 0.15456*Math.log10(state.height)) - 450;
   bf = Math.max(2, Math.min(60, bf)).toFixed(1);
-  box.innerHTML = `Tahmini Yağ Oranı: <span class="text-sky-400">%${bf}</span>`;
+  box.innerHTML = `Tahmini Yağ Oranı: <span class="text-emerald-700">%${bf}</span>`;
 });
 $('calcCardioBtn').addEventListener('click', () => {
   const t = $('cardioTypeSelect').value, a = Number($('cardioAmountInput').value), box = $('cardioResultBox'), max = t === 'steps' ? 100000 : 600;
-  if (!state.weight) { box.innerHTML = 'Yakılan Enerji: <span class="text-amber-400">0 kcal</span><span class="block text-[12px] text-slate-400 font-normal mt-0.5">Önce Makro sekmesinde kilonu girip hesapla.</span>'; return; }
-  if (!(a > 0 && a <= max)) { box.innerHTML = `Yakılan Enerji: <span class="text-amber-400">0 kcal</span><span class="block text-[12px] text-slate-400 font-normal mt-0.5">Değer 0 ile ${tr(max)} arasında olmalı.</span>`; return; }
+  if (!state.weight) { box.innerHTML = 'Yakılan Enerji: <span class="text-emerald-700">0 kcal</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Önce Makro sekmesinde kilonu girip hesapla.</span>'; return; }
+  if (!(a > 0 && a <= max)) { box.innerHTML = `Yakılan Enerji: <span class="text-emerald-700">0 kcal</span><span class="block text-xs text-slate-500 font-normal mt-0.5">Değer 0 ile ${tr(max)} arasında olmalı.</span>`; return; }
   const k = { steps:0.042, walk:4.5, run:10.5, rope:11.5 }[t] * a * (state.weight/80);
-  box.innerHTML = `Yakılan Enerji: <span class="text-amber-400">~${Math.round(k)} kcal</span>`;
+  box.innerHTML = `Yakılan Enerji: <span class="text-emerald-700">~${Math.round(k)} kcal</span>`;
 });
 
 /* ---------- Takviye önerileri ---------- */
-// Trendyol koleksiyon linkleri (hedefe göre). Link boşsa "Link yakında" görünür.
 const SUPP_LINKS = {
   gain:     'https://ty.gl/wpwa53bm4xz5z',
   lose:     'https://ty.gl/le82m4ykbyhrh',
   maintain: 'https://ty.gl/276ni8echfo6a'
 };
-const SUPP_SHOW_EMPTY = true; // linksiz hedefte bölümü gizlemek istersen false yap
-const SUPP_MIN_AGE = 13;      // bu yaşın altında bölüm gizlenir
+const SUPP_SHOW_EMPTY = true;
+const SUPP_MIN_AGE = 13;
 const SUPP_NAMES = { protein:'Protein Tozu (Whey)', creatine:'Kreatin Monohidrat', gainer:'Gainer (Kilo Alma Tozu)', carnitine:'L-Carnitine', sleep:'Uyku Düzeni Ürünleri' };
 const SUPP_BY_GOAL = { lose:['carnitine','protein','sleep'], maintain:['protein','creatine','sleep'], gain:['gainer','creatine','protein','sleep'] };
 const SUPP_TITLE = { gain:'Kas gelişimi hedefin için seçtiklerim', lose:'Yağ yakımı hedefin için seçtiklerim', maintain:'Formunu korumak için seçtiklerim' };
@@ -796,18 +874,18 @@ function renderSupplements() {
   box.classList.toggle('hidden', !show);
   if (!show) { $('suppList').innerHTML = ''; return; }
   $('suppList').innerHTML =
-    `<div class="text-xs font-bold text-white">${esc(SUPP_TITLE[state.goal])}</div>` +
-    keys.map(k => `<div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800"><div class="font-bold text-xs text-white">${esc(SUPP_NAMES[k])}</div><div class="text-[12px] text-slate-400 mt-0.5">${esc(suppDesc(k))}</div></div>`).join('') +
-    (ok ? `<a href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" class="block text-center px-3 py-3 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">Koleksiyonu Trendyol'da gör →</a>`
-        : `<span class="block text-center px-3 py-3 rounded-xl bg-slate-800 text-slate-400 font-bold text-xs">Link yakında</span>`);
+    `<div class="text-xs font-bold text-slate-900">${esc(SUPP_TITLE[state.goal])}</div>` +
+    keys.map(k => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-xs text-slate-900">${esc(SUPP_NAMES[k])}</div><div class="text-xs text-slate-600 mt-0.5">${esc(suppDesc(k))}</div></div>`).join('') +
+    (ok ? `<a href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" class="block text-center px-3 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Koleksiyonu Trendyol'da gör →</a>`
+        : `<span class="block text-center px-3 py-3 rounded-xl bg-slate-100 text-slate-500 font-semibold text-xs">Link yakında</span>`);
 }
 
 /* ---------- Hazır tablolar ---------- */
 const PRESETS = [[55,'lose'],[60,'lose'],[65,'lose'],[70,'lose'],[75,'lose'],[80,'lose'],[85,'lose'],[60,'gain'],[65,'gain'],[70,'gain'],[75,'gain'],[80,'gain']];
 $('presetList').innerHTML = PRESETS.map(([k,g]) => {
   const r = compute({ gender:'male', age:25, height:175, weight:k, activity:1.55, goal:g });
-  return `<li><a href="?kilo=${k}&hedef=${g}" data-k="${k}" data-g="${g}" class="block p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 text-xs font-bold text-slate-200 transition-all">
-    ${k} kg ${g === 'lose' ? 'Yağ Yakımı' : 'Kas Yapımı'}<span class="block text-[12px] font-semibold text-emerald-300 mt-0.5">${tr(r.target)} kcal • ${r.protein} g protein</span></a></li>`;
+  return `<li><a href="?kilo=${k}&hedef=${g}" data-k="${k}" data-g="${g}" class="block p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-400 text-xs font-semibold text-slate-900 transition-colors">
+    ${k} kg ${g === 'lose' ? 'Yağ Yakımı' : 'Kas Yapımı'}<span class="block text-xs font-medium text-emerald-700 mt-0.5 tabular-nums">${tr(r.target)} kcal • ${r.protein} g protein</span></a></li>`;
 }).join('');
 function loadPresetPlan(kilo, hedef) {
   if (kilo >= 35 && kilo <= 220) $('weightInput').value = kilo;
@@ -842,18 +920,18 @@ function updateRival() {
   $('duelPreviewText').textContent = `${v} ${c.unit}`;
   if (rival && rival.cat === duelCat) {
     box.classList.remove('hidden'); $('modalRivalScoreText').textContent = `${rival.score} ${c.unit}`;
-    $('modalRivalStatus').textContent = v >= rival.score && v > 0 ? `${rival.name} karşısında öndesin! 🔥` : `${rival.name} şu an önde! Geçmeye çalış 💪`;
+    $('modalRivalStatus').textContent = v >= rival.score && v > 0 ? `${rival.name} karşısında öndesin!` : `${rival.name} şu an önde! Geçmeye çalış.`;
   } else box.classList.add('hidden');
 }
 function updateDuelUI() {
   const c = DUEL[duelCat];
   document.querySelectorAll('.duel-cat-btn').forEach(b => {
     const a = b.dataset.duelCat === duelCat; b.setAttribute('aria-pressed', a);
-    b.className = 'duel-cat-btn py-2.5 px-2 rounded-xl border font-bold text-[12px] flex flex-col items-center gap-1 ' + (a ? 'border-emerald-500 bg-emerald-500/15 text-white' : 'border-slate-700 bg-slate-900/80 text-slate-300');
+    b.className = 'duel-cat-btn py-2.5 px-2 rounded-xl border font-semibold text-xs ' + (a ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-700');
   });
   $('duelScoreLabel').textContent = c.input; stopDuelTimer();
   $('duelTimerBox').classList.toggle('hidden', !c.timer);
-  if (c.timer) { dSecs = c.secs; $('duelTimerLabel').textContent = c.timer === 'countdown' ? '⏱️ 30 Saniye Şınav Sayacı' : '⏱️ Canlı Plank Kronometresi'; dRender(); }
+  if (c.timer) { dSecs = c.secs; $('duelTimerLabel').textContent = c.timer === 'countdown' ? '30 Saniye Şınav Sayacı' : 'Canlı Plank Kronometresi'; dRender(); }
   updateRival();
 }
 document.querySelectorAll('.duel-cat-btn').forEach(b => b.addEventListener('click', () => { duelCat = b.dataset.duelCat; updateDuelUI(); }));
@@ -879,7 +957,7 @@ function duelUrl() {
 }
 $('whatsappInviteBtn').addEventListener('click', () => {
   const c = DUEL[duelCat], s = parseFloat($('duelScoreInput').value) || 0;
-  window.open('https://wa.me/?text=' + encodeURIComponent(`⚔️ FitHesap'ta sana meydan okuyorum! Kategori: ${c.label} — Skorum: ${s} ${c.unit}. Beni geçebilecek misin? 👉 ${duelUrl()}`), '_blank', 'noopener');
+  window.open('https://wa.me/?text=' + encodeURIComponent(`FitHesap'ta sana meydan okuyorum! Kategori: ${c.label} — Skorum: ${s} ${c.unit}. Beni geçebilecek misin? ${duelUrl()}`), '_blank', 'noopener');
 });
 $('copyInviteLinkBtn').addEventListener('click', async () => {
   const btn = $('copyInviteLinkBtn'), url = duelUrl(); let ok = true;
@@ -887,26 +965,26 @@ $('copyInviteLinkBtn').addEventListener('click', async () => {
     if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(url);
     else { const t = document.createElement('input'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
   } catch (e) { ok = false; }
-  btn.innerHTML = ok ? '<span>✅</span><span>Kopyalandı!</span>' : '<span>⚠️</span><span>Kopyalanamadı</span>';
-  setTimeout(() => { btn.innerHTML = '<span aria-hidden="true">🔗</span><span>Linki Kopyala</span>'; }, 2000);
+  btn.textContent = ok ? 'Kopyalandı!' : 'Kopyalanamadı';
+  setTimeout(() => { btn.textContent = 'Linki Kopyala'; }, 2000);
 });
 
 /* ---------- Story kartı ---------- */
 async function drawStory() {
   const cv = $('storyCanvas'), x = cv.getContext('2d'), ok = state.targetCalories > 0;
-  try { await Promise.all([document.fonts.load('800 22px Inter'), document.fonts.load('900 76px "Plus Jakarta Sans"')]); } catch (e) {}
-  x.fillStyle = '#020617'; x.fillRect(0,0,540,960); x.strokeStyle = '#10b981'; x.lineWidth = 4; x.strokeRect(28,28,484,904);
-  x.textAlign = 'center'; x.fillStyle = '#10b981'; x.font = '800 22px Inter, sans-serif'; x.fillText('FİTHESAP GÜNLÜK PLANIM', 270, 110);
+  try { await Promise.all([document.fonts.load('700 22px Inter'), document.fonts.load('800 76px "Plus Jakarta Sans"')]); } catch (e) {}
+  x.fillStyle = '#0f172a'; x.fillRect(0,0,540,960); x.strokeStyle = '#10b981'; x.lineWidth = 4; x.strokeRect(28,28,484,904);
+  x.textAlign = 'center'; x.fillStyle = '#34d399'; x.font = '700 22px Inter, sans-serif'; x.fillText('FİTHESAP GÜNLÜK PLANIM', 270, 110);
   $('downloadStoryBtn').disabled = !ok;
-  if (!ok) { x.fillStyle = '#94a3b8'; x.font = '700 24px Inter, sans-serif'; x.fillText('Önce Makro sekmesinde', 270, 440); x.fillText('planını hesapla.', 270, 480); return; }
-  x.fillStyle = '#fff'; x.font = '900 76px "Plus Jakarta Sans", sans-serif'; x.fillText(tr(state.targetCalories), 270, 260);
-  x.fillStyle = '#94a3b8'; x.font = '700 24px Inter, sans-serif'; x.fillText('KCAL / GÜN', 270, 305);
-  [['PROTEİN',`${state.protein}g`,'#10b981',420],['KARBONHİDRAT',`${state.carbs}g`,'#38bdf8',520],['SAĞLIKLI YAĞ',`${state.fat}g`,'#fbbf24',620],['SU HEDEFİ',`${state.waterGoal} L`,'#22d3ee',720]].forEach(([l,v,col,y]) => {
-    x.fillStyle = '#0f172a'; x.fillRect(60, y-45, 420, 72);
-    x.textAlign = 'left'; x.fillStyle = '#94a3b8'; x.font = '700 20px Inter, sans-serif'; x.fillText(l, 85, y);
-    x.textAlign = 'right'; x.fillStyle = col; x.font = '900 28px "Plus Jakarta Sans", sans-serif'; x.fillText(v, 455, y+3);
+  if (!ok) { x.fillStyle = '#94a3b8'; x.font = '600 24px Inter, sans-serif'; x.fillText('Önce Makro sekmesinde', 270, 440); x.fillText('planını hesapla.', 270, 480); return; }
+  x.fillStyle = '#fff'; x.font = '800 76px "Plus Jakarta Sans", sans-serif'; x.fillText(tr(state.targetCalories), 270, 260);
+  x.fillStyle = '#94a3b8'; x.font = '600 24px Inter, sans-serif'; x.fillText('KCAL / GÜN', 270, 305);
+  [['PROTEİN',`${state.protein}g`,'#34d399',420],['KARBONHİDRAT',`${state.carbs}g`,'#e2e8f0',520],['SAĞLIKLI YAĞ',`${state.fat}g`,'#e2e8f0',620],['SU HEDEFİ',`${state.waterGoal} L`,'#e2e8f0',720]].forEach(([l,v,col,y]) => {
+    x.fillStyle = '#1e293b'; x.fillRect(60, y-45, 420, 72);
+    x.textAlign = 'left'; x.fillStyle = '#cbd5e1'; x.font = '600 20px Inter, sans-serif'; x.fillText(l, 85, y);
+    x.textAlign = 'right'; x.fillStyle = col; x.font = '800 28px "Plus Jakarta Sans", sans-serif'; x.fillText(v, 455, y+3);
   });
-  x.textAlign = 'center'; x.fillStyle = '#64748b'; x.font = '700 20px Inter, sans-serif'; x.fillText('fithesap.vercel.app', 270, 875);
+  x.textAlign = 'center'; x.fillStyle = '#64748b'; x.font = '600 20px Inter, sans-serif'; x.fillText('fithesap.vercel.app', 270, 875);
 }
 $('openStoryModalBtn').addEventListener('click', async () => { openModal('storyModal'); await drawStory(); });
 $('downloadStoryBtn').addEventListener('click', () => {
