@@ -1,25 +1,42 @@
-{
-"name": "FitHesap — Kalori, Makro ve Antrenman Planlayıcı",
-"short_name": "FitHesap",
-"description": "Ücretsiz günlük kalori, protein, karbonhidrat, yağ, su ihtiyacı hesaplama ve antrenman planlama aracı.",
-"start_url": "/",
-"display": "standalone",
-"background_color": "#f8fafc",
-"theme_color": "#ffffff",
-"orientation": "portrait-primary",
-"lang": "tr-TR",
-"icons": [
-{
-"src": "/icons/icon-192.png",
-"sizes": "192x192",
-"type": "image/png",
-"purpose": "any maskable"
-},
-{
-"src": "/icons/icon-512.png",
-"sizes": "512x512",
-"type": "image/png",
-"purpose": "any maskable"
-}
-]
-}
+const CACHE_NAME = 'fithesap-v2026-offline-2';
+const CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/araclar.html',
+  '/rehber.html',
+  '/kurumsal.html',
+  '/manifest.json',
+  '/favicon.svg'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
