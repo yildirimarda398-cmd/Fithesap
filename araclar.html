@@ -8,6 +8,7 @@
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#ffffff" />
 <link rel="canonical" href="https://fithesap.vercel.app/araclar.html" />
+<link rel="manifest" href="/manifest.json" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
@@ -75,12 +76,12 @@ input,select{font-size:16px!important}
       <button type="button" data-g="female" class="bf-gender seg-btn py-2 rounded-xl font-semibold text-xs">Kadın</button>
     </div>
     <div class="grid grid-cols-3 gap-2.5">
-      <input id="bfHeight" type="number" inputmode="numeric" placeholder="Boy (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="bfWaist" type="number" inputmode="decimal" placeholder="Bel (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="bfNeck" type="number" inputmode="decimal" placeholder="Boyun (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bfHeight" type="number" inputmode="decimal" min="1" placeholder="Boy (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bfWaist" type="number" inputmode="decimal" min="1" placeholder="Bel (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bfNeck" type="number" inputmode="decimal" min="1" placeholder="Boyun (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <div id="bfHipWrap" class="hidden">
-      <input id="bfHip" type="number" inputmode="decimal" placeholder="Kalça çevresi (cm)" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bfHip" type="number" inputmode="decimal" min="1" placeholder="Kalça çevresi (cm)" class="field-input w-full py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <button type="button" id="bfCalcBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs">Yağ Oranını Hesapla</button>
     <div id="bfOut" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums">Tahmini Vücut Yağ Oranı: <span class="text-emerald-700">%0.0</span></div>
@@ -93,8 +94,8 @@ input,select{font-size:16px!important}
       <p class="text-xs text-slate-500 mt-0.5">Boy ve kilonu girerek BMI değerini ve sağlıklı kilo aralığını öğren.</p>
     </div>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="bmiHeight" type="number" inputmode="numeric" placeholder="Boy (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="bmiWeight" type="number" inputmode="decimal" placeholder="Kilo (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bmiHeight" type="number" inputmode="decimal" min="1" placeholder="Boy (cm)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="bmiWeight" type="number" inputmode="decimal" min="1" placeholder="Kilo (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <button type="button" id="bmiCalcBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">BMI &amp; İdeal Kilo Hesapla</button>
     <div id="bmiOut" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums">BMI: <span class="text-emerald-700">0.0</span></div>
@@ -107,8 +108,8 @@ input,select{font-size:16px!important}
       <p class="text-xs text-slate-500 mt-0.5">Bench Press, Squat veya Deadlift kaldırış ağırlığını ve tekrar sayısını gir (Epley formülü).</p>
     </div>
     <div class="grid grid-cols-2 gap-2.5">
-      <input id="rmW" type="number" inputmode="decimal" placeholder="Ağırlık (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
-      <input id="rmR" type="number" inputmode="numeric" placeholder="Tekrar (1–30)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="rmW" type="number" inputmode="decimal" min="1" placeholder="Ağırlık (kg)" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
+      <input id="rmR" type="number" inputmode="numeric" min="1" placeholder="Tekrar" class="field-input py-2.5 px-3 rounded-xl text-center font-bold tabular-nums" />
     </div>
     <button type="button" id="rmBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">1RM Hesapla</button>
     <div id="rmOut" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center font-display font-bold text-sm text-slate-900 tabular-nums">Tahmini 1RM: <span class="text-emerald-700">0 kg</span></div>
@@ -153,8 +154,8 @@ input,select{font-size:16px!important}
 
   $('bfCalcBtn').onclick = () => {
     const h = Number($('bfHeight').value), w = Number($('bfWaist').value), n = Number($('bfNeck').value), hip = Number($('bfHip').value);
-    if (!(h >= 130 && h <= 225 && w >= 45 && w <= 180 && n >= 25 && n <= 65) || (g === 'female' && !(hip >= 55 && hip <= 180))) {
-      $('bfOut').innerHTML = '<span class="text-rose-600 text-xs">Lütfen geçerli santimetre ölçüleri gir.</span>'; return;
+    if (!(h > 0 && w > 0 && n > 0) || (g === 'female' && !(hip > 0))) {
+      $('bfOut').innerHTML = '<span class="text-rose-600 text-xs">Lütfen sıfırdan büyük geçerli santimetre ölçüleri gir.</span>'; return;
     }
     const d = g === 'female' ? w + hip - n : w - n;
     if (d <= 0) { $('bfOut').innerHTML = '<span class="text-rose-600 text-xs">Bel ölçüsü boyun ölçüsünden büyük olmalı.</span>'; return; }
@@ -166,8 +167,8 @@ input,select{font-size:16px!important}
 
   $('bmiCalcBtn').onclick = () => {
     const h = Number($('bmiHeight').value), w = Number($('bmiWeight').value);
-    if (!(h >= 130 && h <= 225 && w >= 35 && w <= 220)) {
-      $('bmiOut').innerHTML = '<span class="text-rose-600 text-xs">Geçerli boy (cm) ve kilo (kg) gir.</span>'; return;
+    if (!(h > 0 && w > 0)) {
+      $('bmiOut').innerHTML = '<span class="text-rose-600 text-xs">Sıfırdan büyük geçerli boy (cm) ve kilo (kg) gir.</span>'; return;
     }
     const hm = h / 100, bmi = w / (hm * hm);
     const cat = bmi < 18.5 ? 'Zayıf' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Fazla Kilolu' : 'Yüksek';
@@ -177,8 +178,8 @@ input,select{font-size:16px!important}
 
   $('rmBtn').onclick = () => {
     const w = Number($('rmW').value), r = Number($('rmR').value);
-    if (!(w >= 1 && w <= 500 && Number.isInteger(r) && r >= 1 && r <= 30)) {
-      $('rmOut').innerHTML = '<span class="text-rose-600 text-xs">Ağırlık 1–500 kg, tekrar 1–30 arası olmalı.</span>'; return;
+    if (!(w > 0 && Number.isInteger(r) && r >= 1)) {
+      $('rmOut').innerHTML = '<span class="text-rose-600 text-xs">Ağırlık ve tekrar sayısı sıfırdan büyük olmalı.</span>'; return;
     }
     const rm = r === 1 ? w : Math.round(w * (1 + r / 30));
     $('rmOut').innerHTML = `Tahmini 1RM: <span class="text-emerald-700">${rm} kg</span>`;
@@ -192,9 +193,9 @@ input,select{font-size:16px!important}
     bar.classList.add('hidden');
   }
   try { if (localStorage.getItem('fh_consent') === null) bar.classList.remove('hidden'); } catch (e) {}
-  $('consentYes').onclick = () => setConsent(true);
-  $('consentNo').onclick = () => setConsent(false);
-  $('cookieSettingsBtn').onclick = () => bar.classList.remove('hidden');
+  document.getElementById('consentYes').onclick = () => setConsent(true);
+  document.getElementById('consentNo').onclick = () => setConsent(false);
+  document.getElementById('cookieSettingsBtn').onclick = () => bar.classList.remove('hidden');
 })();
 </script>
 </body>
