@@ -875,6 +875,7 @@ function renderSupplements() {
     `<div class="text-xs font-bold text-slate-900">${esc(SUPP_TITLE[state.goal])}</div>` +
     keys.map(k => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-xs text-slate-900">${esc(SUPP_NAMES[k])}</div><div class="text-xs text-slate-600 mt-0.5">${esc(suppDesc(k))}</div></div>`).join('') +
     (ok ? `<a href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener" class="block text-center px-3 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Koleksiyonu Trendyol'da gör →</a>`
+        + `<p class="text-[11px] text-slate-500 leading-relaxed text-center mt-1.5">İş ortaklığı (affiliate) bağlantısıdır: Bu bağlantı üzerinden yapacağınız alışverişten FitHesap komisyon kazanabilir; size ek bir maliyet yansımaz.</p>`
         : `<span class="block text-center px-3 py-3 rounded-xl bg-slate-100 text-slate-500 font-semibold text-xs">Link yakında</span>`);
 }
 
